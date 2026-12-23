@@ -1,4 +1,4 @@
-# composer 2.5 · dragon
+# Composer 2.5 · forest
 
 Serve this folder, then open the scene in a browser:
 
@@ -10,7 +10,7 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | high |
+| Effort | - |
 | Context size | 200K |
-| Tokens used | ~26.2K |
+| Tokens used | ~26.5K |
 | Window fill | 13% |

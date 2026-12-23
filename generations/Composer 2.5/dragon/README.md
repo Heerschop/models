@@ -1,4 +1,4 @@
-# opus 5.6 · forest
+# Composer 2.5 · dragon
 
 Serve this folder, then open the scene in a browser:
 
@@ -10,7 +10,7 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | extra high |
-| Context size | 400K |
-| Tokens used | ~125.2K |
-| Window fill | 31% |
+| Effort | high |
+| Context size | 200K |
+| Tokens used | ~26.2K |
+| Window fill | 13% |

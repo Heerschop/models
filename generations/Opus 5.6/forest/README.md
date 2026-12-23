@@ -1,4 +1,4 @@
-# grok 4.7 · dragon
+# Opus 5.6 · forest
 
 Serve this folder, then open the scene in a browser:
 
@@ -10,7 +10,7 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | high |
-| Context size | 500K |
-| Tokens used | ~110.9K |
-| Window fill | 22% |
+| Effort | extra high |
+| Context size | 400K |
+| Tokens used | ~125.2K |
+| Window fill | 31% |
