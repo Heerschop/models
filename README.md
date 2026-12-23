@@ -6,7 +6,7 @@ Generations live under `generations/<model>/<prompt>/`. Each folder has a `READM
 
 ## Gallery
 
-`index.html` shows every generation as a thumbnail and opens the scenes in a viewer. There is no build step. Serve the repo root, then open <http://localhost:8080>:
+`index.html` shows every generation as a thumbnail and opens the scenes in a viewer. The homepage can be filtered by model and prompt. There is no build step. Serve the repo root, then open <http://localhost:8080>:
 
 ```sh
 python3 -m http.server 8080
