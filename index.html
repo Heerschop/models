@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="The same prompt given to different AI coding models. Open each result and compare." />
+    <meta name="theme-color" content="#0c0d0f" />
+    <title>Models</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f0a35e'/%3E%3Cpath d='M3 5h10v6H3z' fill='%230c0d0f'/%3E%3C/svg%3E" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0d0f;
+        --raised: #17191c;
+        --line: #2a2d31;
+        --text: #f1efeb;
+        --muted: #a3a19c;
+        --accent: #f0a35e;
+        --gutter: clamp(1rem, 4vw, 4rem);
+        --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body.viewing {
+        overflow: hidden;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      /* Gallery */
+
+      #gallery {
+        max-width: 1520px;
+        margin: 0 auto;
+        padding: clamp(2.5rem, 7vw, 6rem) var(--gutter) 5rem;
+      }
+
+      .intro h1 {
+        font-size: clamp(2.75rem, 7vw, 5.5rem);
+        font-weight: 650;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .intro p {
+        margin-top: 1.25rem;
+        max-width: 34rem;
+        color: var(--muted);
+        font-size: 1.125rem;
+        text-wrap: pretty;
+      }
+
+      .prompt {
+        margin-top: clamp(3rem, 6vw, 5rem);
+      }
+
+      .prompt h2 {
+        font-size: 1.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .prompt details {
+        margin: 0.375rem 0 1.75rem;
+        color: var(--muted);
+      }
+
+      .prompt summary {
+        width: fit-content;
+        padding: 0.25rem 0;
+        cursor: pointer;
+      }
+
+      .prompt summary:hover {
+        color: var(--text);
+      }
+
+      .prompt details p {
+        max-width: 44rem;
+        padding-top: 0.5rem;
+        color: var(--text);
+        text-wrap: pretty;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
+        gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem);
+        padding: 0;
+        list-style: none;
+      }
+
+      .card {
+        display: block;
+        border-radius: 10px;
+      }
+
+      .thumb {
+        position: relative;
+        display: grid;
+        place-items: center;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--raised);
+      }
+
+      .thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s var(--ease);
+      }
+
+      .thumb.missing {
+        background: radial-gradient(90% 120% at 50% 110%, #5a3620, var(--raised) 70%);
+      }
+
+      .thumb.missing::after {
+        content: attr(data-model);
+        padding: 0.5rem;
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      .card:hover img,
+      .card:focus-visible img {
+        transform: scale(1.035);
+      }
+
+      .caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.125rem 1rem;
+        padding-top: 0.75rem;
+      }
+
+      .caption strong {
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .caption span {
+        color: var(--muted);
+        font-size: 0.9375rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .notice {
+        margin-top: 3rem;
+        color: var(--muted);
+      }
+
+      /* Viewer */
+
+      #viewer {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        animation: appear 0.25s ease-out;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+        }
+      }
+
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem max(0.5rem, env(safe-area-inset-right)) 0.25rem max(0.5rem, env(safe-area-inset-left));
+      }
+
+      .bar h2 {
+        flex: 1;
+        min-width: 0;
+        padding: 0 0.5rem;
+        overflow: hidden;
+        font-size: 1rem;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tool {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 0.75rem;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        white-space: nowrap;
+      }
+
+      .tool:hover,
+      .tool[aria-expanded="true"] {
+        color: var(--text);
+      }
+
+      .tool:hover {
+        background: var(--raised);
+      }
+
+      .tool:focus-visible {
+        outline-offset: -2px;
+      }
+
+      .tool svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      #stage {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #backdrop {
+        position: absolute;
+        inset: 0;
+        background: center / cover;
+        filter: blur(24px) brightness(0.5);
+        transform: scale(1.1);
+      }
+
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      #stage iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        opacity: 0;
+        transition: opacity 0.5s ease-out;
+      }
+
+      #stage iframe.ready {
+        opacity: 1;
+      }
+
+      #strip {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        overflow-x: auto;
+        padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+      }
+
+      #strip a {
+        flex: none;
+        width: 8.5rem;
+        border-radius: 6px;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      /* Auto margins center the strip without clipping it when it overflows. */
+      #strip a:first-child {
+        margin-left: auto;
+      }
+
+      #strip a:last-child {
+        margin-right: auto;
+      }
+
+      #strip .thumb {
+        margin-bottom: 0.375rem;
+        border-radius: 6px;
+      }
+
+      #strip .thumb.missing::after {
+        font-size: 0.875rem;
+      }
+
+      #strip img {
+        opacity: 0.6;
+        transition: opacity 0.2s;
+      }
+
+      #strip a:hover,
+      #strip a[aria-current] {
+        color: var(--text);
+      }
+
+      #strip a:hover img,
+      #strip a[aria-current] img {
+        opacity: 1;
+      }
+
+      #strip a[aria-current] .thumb {
+        box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+      }
+
+      @media (max-width: 640px) {
+        .tool .label {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip-path: inset(50%);
+        }
+
+        #strip a {
+          width: 7rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .card:hover img,
+        .card:focus-visible img {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="gallery">
+      <header class="intro">
+        <h1>Models</h1>
+        <p>The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
+      </header>
+      <noscript><p class="notice">The gallery needs JavaScript to list the scenes.</p></noscript>
+    </main>
+
+    <section id="viewer" aria-labelledby="viewer-title" hidden>
+      <div class="bar">
+        <button class="tool" id="back" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>
+          <span class="label">Gallery</span>
+        </button>
+        <h2 id="viewer-title"></h2>
+        <button class="tool" id="strip-toggle" type="button" aria-controls="strip" aria-expanded="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v7H3zM3 15h3M8.5 15h3M14 15h3" /></svg>
+          <span class="label">Models</span>
+        </button>
+        <button class="tool" id="fullscreen" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" /></svg>
+          <span class="label">Fullscreen</span>
+        </button>
+        <a class="tool" id="new-tab" target="_blank" rel="noopener">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M14 12v5H3V6h5" /></svg>
+          <span class="label">Open in new tab</span>
+        </a>
+      </div>
+      <div id="stage">
+        <div id="backdrop"></div>
+        <p id="loading" role="status">Loading scene…</p>
+      </div>
+      <nav id="strip" aria-label="Models"></nav>
+    </section>
+
+    <script src="./generations.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const gallery = $("gallery");
+      const viewer = $("viewer");
+      const stage = $("stage");
+      const strip = $("strip");
+      const stripToggle = $("strip-toggle");
+
+      const { prompts = [], generations = [] } = window.GALLERY ?? {};
+
+      const scenes = generations.map((generation) => {
+        const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/`;
+        const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
+        return {
+          ...generation,
+          id: `${generation.model}/${generation.prompt}`,
+          url: path(generation.entry ?? "index.html"),
+          thumbnailUrl: path(generation.thumbnail ?? "thumbnail.jpg"),
+        };
+      });
+
+      // A generation whose prompt isn't described in the manifest still gets a section.
+      const sections = [...prompts];
+      for (const { prompt } of scenes) {
+        if (!sections.some((section) => section.id === prompt)) sections.push({ id: prompt, title: prompt });
+      }
+
+      function element(tag, props = {}, ...children) {
+        const node = Object.assign(document.createElement(tag), props);
+        node.append(...children);
+        return node;
+      }
+
+      const hashFor = (scene) => `#${encodeURI(scene.id)}`;
+
+      function createThumb(scene) {
+        const thumb = element("div", { className: "thumb" });
+        thumb.dataset.model = scene.model;
+        const image = element("img", { alt: "", decoding: "async" });
+        image.addEventListener("error", () => {
+          image.remove();
+          thumb.classList.add("missing");
+        });
+        image.src = scene.thumbnailUrl;
+        thumb.append(image);
+        return thumb;
+      }
+
+      function createCard(scene) {
+        const details = [
+          scene.effort && `${scene.effort} effort`,
+          scene.tokens && `${scene.tokens} tokens`,
+          scene.context && `${scene.context} context`,
+        ].filter(Boolean);
+
+        const caption = element("div", { className: "caption" }, element("strong", { textContent: scene.model }));
+        if (details.length) caption.append(element("span", { textContent: details.join(" · ") }));
+
+        const card = element("a", { className: "card", href: hashFor(scene) }, createThumb(scene), caption);
+        card.dataset.scene = scene.id;
+        return element("li", {}, card);
+      }
+
+      function renderGallery() {
+        for (const section of sections) {
+          const entries = scenes.filter((scene) => scene.prompt === section.id);
+          if (!entries.length) continue;
+
+          const node = element("section", { className: "prompt" }, element("h2", { textContent: section.title }));
+          if (section.text) {
+            node.append(
+              element(
+                "details",
+                {},
+                element("summary", { textContent: "Read the prompt" }),
+                element("p", { textContent: section.text }),
+              ),
+            );
+          }
+          node.append(element("ul", { className: "grid" }, ...entries.map(createCard)));
+          gallery.append(node);
+        }
+
+        if (!scenes.length) {
+          const message = window.GALLERY
+            ? "No generations yet. Add one in generations.js."
+            : "generations.js could not be loaded. Check it for a syntax error.";
+          gallery.append(element("p", { className: "notice", textContent: message }));
+        }
+      }
+
+      const pageTitle = document.title;
+      let current = null;
+      let openedFromGallery = false;
+
+      function sceneFromHash() {
+        try {
+          const id = decodeURI(location.hash.slice(1));
+          return scenes.find((scene) => scene.id === id) ?? null;
+        } catch {
+          return null;
+        }
+      }
+
+      function onEscape(event) {
+        if (event.key === "Escape" && current && !event.defaultPrevented) closeViewer();
+      }
+
+      function loadScene(scene) {
+        // Dropping the old iframe first means only one scene holds the GPU.
+        stage.querySelector("iframe")?.remove();
+        $("backdrop").style.backgroundImage = `url("${scene.thumbnailUrl}")`;
+        $("loading").hidden = false;
+
+        const frame = element("iframe", { title: `${scene.model} ${scene.prompt} scene`, allow: "fullscreen; autoplay" });
+        frame.addEventListener("load", () => {
+          if (!frame.isConnected) return;
+          frame.classList.add("ready");
+          $("loading").hidden = true;
+          frame.focus();
+          try {
+            frame.contentWindow.addEventListener("keydown", onEscape);
+          } catch {
+            // Opened from disk, where the browser isolates the iframe. Esc then only works outside the scene.
+          }
+        });
+        frame.src = scene.url;
+        stage.append(frame);
+      }
+
+      function renderStrip(scene) {
+        const siblings = scenes.filter((other) => other.prompt === scene.prompt);
+        strip.replaceChildren(
+          ...siblings.map((other) => {
+            const link = element("a", { href: hashFor(other) }, createThumb(other), other.model);
+            if (other === scene) link.setAttribute("aria-current", "true");
+            link.addEventListener("click", (event) => {
+              if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+              // Replace the history entry, so Back always returns to the gallery.
+              event.preventDefault();
+              if (other !== current) location.replace(link.href);
+            });
+            return link;
+          }),
+        );
+        stripToggle.hidden = siblings.length < 2;
+        strip.hidden = stripToggle.hidden || stripToggle.getAttribute("aria-expanded") === "false";
+        centerStrip();
+      }
+
+      function centerStrip() {
+        const active = strip.querySelector("[aria-current]");
+        if (active) strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+      }
+
+      function sync() {
+        const scene = sceneFromHash();
+        if (scene === current) return;
+        const previous = current;
+        current = scene;
+
+        viewer.hidden = !scene;
+        gallery.inert = Boolean(scene);
+        document.body.classList.toggle("viewing", Boolean(scene));
+        document.title = scene ? `${scene.model} · ${scene.prompt}` : pageTitle;
+
+        if (scene) {
+          $("viewer-title").textContent = scene.model;
+          $("new-tab").href = scene.url;
+          renderStrip(scene);
+          loadScene(scene);
+        } else {
+          stage.querySelector("iframe")?.remove();
+          openedFromGallery = false;
+          const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
+          card?.focus({ preventScroll: true });
+          card?.scrollIntoView({ block: "nearest" });
+        }
+      }
+
+      function closeViewer() {
+        if (openedFromGallery) {
+          history.back();
+        } else {
+          // Reached by direct link, so there is no gallery entry to go back to.
+          history.replaceState(null, "", location.pathname + location.search);
+          sync();
+        }
+      }
+
+      function setStripOpen(open) {
+        stripToggle.setAttribute("aria-expanded", String(open));
+        strip.hidden = !open;
+        centerStrip();
+      }
+
+      $("back").addEventListener("click", closeViewer);
+      stripToggle.addEventListener("click", () => setStripOpen(strip.hidden));
+      $("fullscreen").hidden = !document.fullscreenEnabled;
+      $("fullscreen").addEventListener("click", () => {
+        const frame = stage.querySelector("iframe");
+        frame.requestFullscreen().then(() => frame.focus(), () => {});
+      });
+      addEventListener("keydown", onEscape);
+      addEventListener("hashchange", () => {
+        if (!current && sceneFromHash()) openedFromGallery = true;
+        sync();
+      });
+
+      // Phones start with the strip closed to give the scene more room.
+      setStripOpen(!matchMedia("(max-width: 640px), (max-height: 500px)").matches);
+      renderGallery();
+      sync();
+    </script>
+  </body>
+</html>

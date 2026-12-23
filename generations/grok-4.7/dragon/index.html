@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aetherwing — Cinematic Dragon Flight</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="letterbox letterbox-top" aria-hidden="true"></div>
+      <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+
+      <header class="hud hud-top">
+        <p class="eyebrow">Cinematic Flight</p>
+        <h1>Aetherwing</h1>
+      </header>
+
+      <aside class="hud hud-bottom">
+        <p class="hint">Drag to look · Scroll to draw closer · Double-click for a new shot</p>
+        <div class="meters">
+          <div class="meter">
+            <span>Altitude</span>
+            <strong id="stat-alt">—</strong>
+          </div>
+          <div class="meter">
+            <span>Airspeed</span>
+            <strong id="stat-spd">—</strong>
+          </div>
+          <div class="meter">
+            <span>Shot</span>
+            <strong id="stat-shot">Chase</strong>
+          </div>
+        </div>
+      </aside>
+
+      <div id="loader">
+        <div class="loader-mark"></div>
+        <p>Summoning the wyrm…</p>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
