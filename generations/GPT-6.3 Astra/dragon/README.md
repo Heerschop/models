@@ -1,4 +1,4 @@
-# GPT 6 · forest
+# GPT-6.3 Astra · dragon
 
 Serve this folder, then open the scene in a browser:
 

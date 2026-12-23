@@ -1,4 +1,4 @@
-# Opus 5.5 · dragon
+# Claude Opus 5.6 · dragon
 
 Serve this folder, then open the scene in a browser:
 
@@ -10,7 +10,7 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | extra high |
-| Context size | 1.0M |
-| Tokens used | ~422.2K |
-| Window fill | 42% |
+| Effort | high |
+| Context size | - |
+| Tokens used | - |
+| Window fill | - |

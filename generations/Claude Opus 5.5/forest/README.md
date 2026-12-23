@@ -1,4 +1,4 @@
-# Opus 5.5 · forest
+# Claude Opus 5.5 · forest
 
 Serve this folder, then open the scene in a browser:
 

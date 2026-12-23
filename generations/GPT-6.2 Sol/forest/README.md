@@ -1,4 +1,4 @@
-# Sol 6.2 · forest
+# GPT-6.2 Sol · forest
 
 Serve this folder, then open the scene in a browser:
 
