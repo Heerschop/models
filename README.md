@@ -47,6 +47,7 @@ Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and s
 | --- | --- | --- | --- | --- |
 | Composer 2.5 | - | 200K | ~26.5K | 13% |
 | GPT 6 | - | - | - | - |
+| GPT Astra 6.3 | extra high | 258K | ~168.7K | 65% |
 | Opus 5.5 | extra high | 1.0M | ~298.8K | 30% |
 | Opus 5.6 | extra high | 400K | ~125.2K | 31% |
 | Sol 6.2 | - | 475K | ~96.5K | 20% |

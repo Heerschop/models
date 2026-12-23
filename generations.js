@@ -35,6 +35,7 @@ window.GALLERY = {
     { model: "Opus 5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html", date: "2026-12-22" },
     { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", fill: "13%", date: "2026-12-22" },
     { model: "GPT 6", prompt: "forest", entry: "moon_stag_threejs.html", date: "2026-12-23" },
+    { model: "GPT Astra 6.3", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", fill: "65%", date: "2026-12-23" },
     { model: "Opus 5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", fill: "30%", date: "2026-12-23" },
     { model: "Opus 5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", fill: "31%", date: "2026-12-22" },
     { model: "Sol 6.2", prompt: "forest", context: "475K", tokens: "~96.5K", fill: "20%", date: "2026-12-23" },

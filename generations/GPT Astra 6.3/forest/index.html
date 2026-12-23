@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#030c17" />
+    <title>Moon Stag — A Forest Nocturne</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M24 24A14 14 0 0 1 17 2 14 14 0 1 0 30 18Q28 22 24 24%27 fill=%27%23ffdf97%27/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Dlhzw5Uy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-2gT1hZ.css">
+  </head>
+  <body>
+    <main aria-label="Moon Stag, an animated forest nocturne">
+      <canvas
+        id="film"
+        aria-label="A luminous stag wades beneath the moon, following a golden light in a forest pool."
+      ></canvas>
+      <div id="loading" role="status" aria-label="Preparing the forest"><i></i></div>
+      <div id="controls" role="group" aria-label="Playback controls">
+        <button id="play" aria-label="Pause" title="Pause (Space)">
+          <svg viewBox="0 0 24 24">
+            <path class="pause" d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor" />
+            <path class="resume" fill="currentColor" d="M6.5 4l13 8-13 8z" />
+          </svg>
+        </button>
+        <button id="restart" aria-label="Replay" title="Replay (R)">
+          <svg viewBox="0 0 24 24"><path d="M4.6 9a7.8 7.8 0 1 1 .6 7.3M4.5 4v5h5" /></svg>
+        </button>
+        <span id="elapsed">0:00</span>
+        <input type="range" id="seek" aria-label="Seek" min="0" max="30" step="0.01" value="0" />
+        <span id="length">0:30</span>
+        <button id="audio" aria-label="Unmute" title="Unmute (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9v6h4l5 4V5L7 9z" />
+            <path class="sound-off" d="m16 10 5 5m0-5-5 5" />
+            <path class="sound-on" d="M15.5 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" />
+          </svg>
+        </button>
+        <button id="full" aria-label="Fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24">
+            <path class="enter" d="M4 10V5h5m6 0h5v5m0 4v5h-5m-6 0H4v-5" />
+            <path class="leave" d="M9 5v5H4m16 0h-5V5m0 14v-5h5M4 14h5v5" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
