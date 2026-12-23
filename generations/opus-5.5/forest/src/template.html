@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Moon Stag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#dceaff;
+    font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;}
+  canvas{display:block;width:100vw;height:100vh}
+  #intro{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 42%,#0c1a2e 0%,#04070d 55%,#000 100%);z-index:20;transition:opacity 2s ease}
+  #intro.gone{opacity:0;pointer-events:none}
+  #intro .glyph{width:64px;height:64px;margin-bottom:28px;opacity:.85;filter:drop-shadow(0 0 14px rgba(140,225,255,.7))}
+  #intro h1{font-weight:300;letter-spacing:.55em;padding-left:.55em;font-size:clamp(26px,4.4vw,62px);margin:0;
+    text-transform:uppercase;text-shadow:0 0 28px rgba(130,215,255,.45)}
+  #intro p{font-style:italic;opacity:.62;margin:.7em 0 2.8em;font-size:clamp(14px,1.5vw,20px);letter-spacing:.1em}
+  #begin{font:inherit;font-size:15px;color:#e3f5ff;background:transparent;border:1px solid rgba(185,232,255,.38);
+    padding:.85em 2.8em;letter-spacing:.42em;text-transform:uppercase;cursor:pointer;transition:all .5s ease}
+  #begin:hover:not(:disabled){background:rgba(160,225,255,.09);border-color:rgba(200,240,255,.8);box-shadow:0 0 30px rgba(120,210,255,.25)}
+  #begin:disabled{opacity:.3;cursor:progress}
+  #intro small{position:absolute;bottom:6vh;opacity:.38;letter-spacing:.18em;font-size:13px}
+  #caption{position:fixed;left:0;right:0;bottom:17vh;text-align:center;pointer-events:none;z-index:5;
+    font-style:italic;font-weight:300;font-size:clamp(17px,2.1vw,30px);letter-spacing:.06em;color:#e8f3ff;
+    text-shadow:0 0 18px rgba(0,0,0,.9),0 0 34px rgba(120,200,255,.28);opacity:0;transition:opacity 1.6s ease}
+  #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;
+    z-index:6;opacity:0;transition:opacity 2.2s ease}
+  #title h2{font-weight:300;margin:0;text-transform:uppercase;letter-spacing:.6em;padding-left:.6em;
+    font-size:clamp(28px,5vw,76px);color:#f2f9ff;text-shadow:0 0 30px rgba(140,225,255,.6),0 0 70px rgba(90,170,255,.35)}
+  #title span{margin-top:.9em;font-style:italic;letter-spacing:.25em;opacity:.7;font-size:clamp(13px,1.3vw,18px)}
+  #hud{position:fixed;right:18px;bottom:12px;z-index:8;font:11px/1.5 ui-sans-serif,system-ui,sans-serif;letter-spacing:.08em;
+    color:#9fb4cc;opacity:0;transition:opacity 1s}
+  body:hover #hud.on{opacity:.45}
+  #replay{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:9;font:inherit;font-size:14px;color:#e3f5ff;
+    background:transparent;border:1px solid rgba(185,232,255,.35);padding:.7em 2.4em;letter-spacing:.4em;text-transform:uppercase;
+    cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.5s}
+  #replay.on{opacity:1;pointer-events:auto}
+  #err{position:fixed;left:16px;top:12px;z-index:30;font:12px ui-monospace,monospace;color:#ff9a9a;white-space:pre-wrap}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="intro">
+  <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="#bfefff" stroke-width="1.4" stroke-linecap="round">
+    <circle cx="32" cy="40" r="9"/><path d="M27 33 C22 24 16 20 10 10 M19 21 L12 19 M16 15 L19 7 M37 33 C42 24 48 20 54 10 M45 21 L52 19 M48 15 L45 7"/>
+  </svg>
+  <h1>The Moon Stag</h1>
+  <p>a short film in light</p>
+  <button id="begin" disabled>Loading</button>
+  <small>sound on &nbsp;·&nbsp; about one minute</small>
+</div>
+<div id="caption"></div>
+<div id="title"><h2>The Moon Stag</h2><span>and every winter, it is reminded</span></div>
+<button id="replay">Watch again</button>
+<div id="hud">space &nbsp;pause &nbsp;·&nbsp; r &nbsp;replay &nbsp;·&nbsp; m &nbsp;mute &nbsp;·&nbsp; f &nbsp;fullscreen</div>
+<div id="err"></div>
+<script type="module">
+/*__SCRIPT__*/
+</script>
+</body>
+</html>

@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="The same prompt given to different AI coding models. Open each result and compare." />
     <meta name="theme-color" content="#0c0d0f" />
+    <meta property="og:title" content="Models" />
+    <meta property="og:description" content="The same prompt given to different AI coding models. Open each result and compare." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://heerschop.github.io/models/" />
+    <meta property="og:image" content="https://heerschop.github.io/models/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A red dragon flying over water past a rocky cliff, from the opus-5.6 scene." />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Models</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f0a35e'/%3E%3Cpath d='M3 5h10v6H3z' fill='%230c0d0f'/%3E%3C/svg%3E" />
     <style>
@@ -82,6 +91,72 @@
         text-wrap: pretty;
       }
 
+      .gallery-head {
+        display: grid;
+        gap: clamp(2rem, 4vw, 3rem);
+      }
+
+      .filters {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 900px) {
+        .gallery-head {
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: start;
+          column-gap: clamp(2rem, 5vw, 4rem);
+        }
+
+        .filters {
+          justify-items: end;
+          max-width: 28rem;
+        }
+
+        .filter-group {
+          justify-items: end;
+        }
+
+        .chips {
+          justify-content: flex-end;
+        }
+      }
+
+      .filter-group {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .filter-group p {
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .chip {
+        min-height: 44px;
+        padding: 0 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--raised);
+        color: var(--muted);
+      }
+
+      .chip:hover {
+        color: var(--text);
+      }
+
+      .chip[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+      }
+
       .prompt {
         margin-top: clamp(3rem, 6vw, 5rem);
       }
@@ -108,11 +183,37 @@
         color: var(--text);
       }
 
-      .prompt details p {
-        max-width: 44rem;
-        padding-top: 0.5rem;
+      .prompt-block {
+        max-width: 52rem;
+        margin-top: 0.5rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--raised);
+      }
+
+      .prompt-block pre {
+        margin: 0;
+        padding: 0 1rem 1rem;
+        overflow-x: auto;
         color: var(--text);
-        text-wrap: pretty;
+        font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+
+      .prompt-block button {
+        display: block;
+        min-height: 36px;
+        margin: 0.35rem 0.35rem 0 auto;
+        padding: 0 0.75rem;
+        border-radius: 8px;
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+
+      .prompt-block button:hover {
+        color: var(--text);
+        background: #22252a;
       }
 
       .grid {
@@ -224,6 +325,18 @@
         font-weight: 600;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+
+      #viewer-usage {
+        padding: 0 max(1rem, env(safe-area-inset-right)) 0.625rem max(1rem, env(safe-area-inset-left));
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.35;
+      }
+
+      #viewer-usage:empty {
+        display: none;
       }
 
       .tool {
@@ -385,10 +498,12 @@
   </head>
   <body>
     <main id="gallery">
-      <header class="intro">
-        <h1>Models</h1>
-        <p>The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
-      </header>
+      <div class="gallery-head">
+        <header class="intro">
+          <h1>Models</h1>
+          <p>The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
+        </header>
+      </div>
       <noscript><p class="notice">The gallery needs JavaScript to list the scenes.</p></noscript>
     </main>
 
@@ -412,6 +527,7 @@
           <span class="label">Open in new tab</span>
         </a>
       </div>
+      <p id="viewer-usage"></p>
       <div id="stage">
         <div id="backdrop"></div>
         <p id="loading" role="status">Loading scene…</p>
@@ -468,37 +584,181 @@
         return thumb;
       }
 
-      function createCard(scene) {
-        const details = [
+      function usageParts(scene) {
+        return [
           scene.effort && `${scene.effort} effort`,
-          scene.tokens && `${scene.tokens} tokens`,
           scene.context && `${scene.context} context`,
+          scene.tokens && `${scene.tokens} tokens`,
+          scene.fill && `${scene.fill} window`,
+          scene.conversation,
         ].filter(Boolean);
+      }
+
+      function createCard(scene) {
+        const details = usageParts(scene);
 
         const caption = element("div", { className: "caption" }, element("strong", { textContent: scene.model }));
         if (details.length) caption.append(element("span", { textContent: details.join(" · ") }));
 
         const card = element("a", { className: "card", href: hashFor(scene) }, createThumb(scene), caption);
         card.dataset.scene = scene.id;
-        return element("li", {}, card);
+        const item = element("li", {}, card);
+        item.dataset.model = scene.model;
+        item.dataset.prompt = scene.prompt;
+        return item;
+      }
+
+      async function copyText(text) {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = element("textarea", { value: text, readOnly: true });
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.append(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          if (!copied) throw new Error("copy failed");
+        }
+      }
+
+      function createPromptBlock(text) {
+        const button = element("button", { type: "button", textContent: "Copy" });
+        button.addEventListener("click", async () => {
+          try {
+            await copyText(text);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          clearTimeout(button.resetTimer);
+          button.resetTimer = setTimeout(() => {
+            button.textContent = "Copy";
+          }, 1600);
+        });
+        return element(
+          "details",
+          {},
+          element("summary", { textContent: "Read the prompt" }),
+          element("div", { className: "prompt-block" }, button, element("pre", {}, element("code", { textContent: text }))),
+        );
+      }
+
+      const modelOptions = [...new Set(scenes.map((scene) => scene.model))];
+      const promptOptions = sections.filter((section) => scenes.some((scene) => scene.prompt === section.id));
+      const filters = { models: new Set(), prompts: new Set() };
+      let filterBar = null;
+      let filterEmpty = null;
+
+      function parseFilterParam(name, allowed) {
+        const raw = new URLSearchParams(location.search).get(name);
+        if (!raw) return new Set();
+        return new Set(raw.split(",").map((value) => value.trim()).filter((value) => allowed.has(value)));
+      }
+
+      function readFilters() {
+        filters.models = parseFilterParam("models", new Set(modelOptions));
+        filters.prompts = parseFilterParam("prompts", new Set(promptOptions.map((section) => section.id)));
+      }
+
+      function writeFilters() {
+        const params = new URLSearchParams(location.search);
+        const models = modelOptions.filter((model) => filters.models.has(model));
+        const prompts = promptOptions.map((section) => section.id).filter((id) => filters.prompts.has(id));
+        if (models.length) params.set("models", models.join(","));
+        else params.delete("models");
+        if (prompts.length) params.set("prompts", prompts.join(","));
+        else params.delete("prompts");
+        const search = params.toString();
+        history.replaceState(null, "", location.pathname + (search ? `?${search}` : "") + location.hash);
+      }
+
+      function createFilterGroup(kind, label, options) {
+        const chips = element("div", { className: "chips" });
+        const addChip = (value, text) => {
+          const chip = element("button", { className: "chip", type: "button", textContent: text });
+          chip.dataset.value = value;
+          chip.addEventListener("click", () => {
+            const selected = filters[kind];
+            if (!value) selected.clear();
+            else if (selected.has(value)) selected.delete(value);
+            else selected.add(value);
+            writeFilters();
+            syncFilterUi();
+            applyFilters();
+          });
+          chips.append(chip);
+        };
+
+        addChip("", "All");
+        for (const option of options) addChip(option.value, option.label);
+
+        const group = element("div", { className: "filter-group" }, element("p", { id: `filter-${kind}-label`, textContent: label }), chips);
+        group.dataset.kind = kind;
+        group.setAttribute("role", "group");
+        group.setAttribute("aria-labelledby", `filter-${kind}-label`);
+        return group;
+      }
+
+      function renderFilters() {
+        if (!scenes.length) return;
+        filterBar = element(
+          "div",
+          { className: "filters", id: "filters" },
+          createFilterGroup(
+            "models",
+            "Models",
+            modelOptions.map((model) => ({ value: model, label: model })),
+          ),
+          createFilterGroup(
+            "prompts",
+            "Prompts",
+            promptOptions.map((section) => ({ value: section.id, label: section.title })),
+          ),
+        );
+        document.querySelector(".gallery-head").append(filterBar);
+      }
+
+      function syncFilterUi() {
+        if (!filterBar) return;
+        for (const group of filterBar.querySelectorAll(".filter-group")) {
+          const selected = filters[group.dataset.kind];
+          for (const chip of group.querySelectorAll(".chip")) {
+            const value = chip.dataset.value;
+            chip.setAttribute("aria-pressed", String(value ? selected.has(value) : selected.size === 0));
+          }
+        }
+      }
+
+      function applyFilters() {
+        let visible = 0;
+        for (const section of gallery.querySelectorAll(".prompt")) {
+          let shown = 0;
+          for (const item of section.querySelectorAll("li")) {
+            const match =
+              (!filters.models.size || filters.models.has(item.dataset.model)) &&
+              (!filters.prompts.size || filters.prompts.has(item.dataset.prompt));
+            item.hidden = !match;
+            if (match) shown += 1;
+          }
+          section.hidden = shown === 0;
+          visible += shown;
+        }
+        if (filterEmpty) filterEmpty.hidden = visible > 0;
       }
 
       function renderGallery() {
+        renderFilters();
+
         for (const section of sections) {
           const entries = scenes.filter((scene) => scene.prompt === section.id);
           if (!entries.length) continue;
 
           const node = element("section", { className: "prompt" }, element("h2", { textContent: section.title }));
-          if (section.text) {
-            node.append(
-              element(
-                "details",
-                {},
-                element("summary", { textContent: "Read the prompt" }),
-                element("p", { textContent: section.text }),
-              ),
-            );
-          }
+          node.dataset.prompt = section.id;
+          if (section.text) node.append(createPromptBlock(section.text));
           node.append(element("ul", { className: "grid" }, ...entries.map(createCard)));
           gallery.append(node);
         }
@@ -508,6 +768,10 @@
             ? "No generations yet. Add one in generations.js."
             : "generations.js could not be loaded. Check it for a syntax error.";
           gallery.append(element("p", { className: "notice", textContent: message }));
+        } else {
+          filterEmpty = element("p", { className: "notice", id: "filter-empty", textContent: "No scenes match these filters." });
+          filterEmpty.hidden = true;
+          gallery.append(filterEmpty);
         }
       }
 
@@ -588,6 +852,7 @@
 
         if (scene) {
           $("viewer-title").textContent = scene.model;
+          $("viewer-usage").textContent = usageParts(scene).join(" · ");
           $("new-tab").href = scene.url;
           renderStrip(scene);
           loadScene(scene);
@@ -595,8 +860,10 @@
           stage.querySelector("iframe")?.remove();
           openedFromGallery = false;
           const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
-          card?.focus({ preventScroll: true });
-          card?.scrollIntoView({ block: "nearest" });
+          if (card && !card.closest("li")?.hidden) {
+            card.focus({ preventScroll: true });
+            card.scrollIntoView({ block: "nearest" });
+          }
         }
       }
 
@@ -628,10 +895,19 @@
         if (!current && sceneFromHash()) openedFromGallery = true;
         sync();
       });
+      addEventListener("popstate", () => {
+        readFilters();
+        syncFilterUi();
+        applyFilters();
+        sync();
+      });
 
       // Phones start with the strip closed to give the scene more room.
       setStripOpen(!matchMedia("(max-width: 640px), (max-height: 500px)").matches);
+      readFilters();
       renderGallery();
+      syncFilterUi();
+      applyFilters();
       sync();
     </script>
   </body>
