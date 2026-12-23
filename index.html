@@ -584,6 +584,13 @@
         return thumb;
       }
 
+      function formatDate(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) return value;
+        const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+        return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      }
+
       function usageParts(scene) {
         return [
           scene.effort && `${scene.effort} effort`,
@@ -591,6 +598,7 @@
           scene.tokens && `${scene.tokens} tokens`,
           scene.fill && `${scene.fill} window`,
           scene.conversation,
+          scene.date && formatDate(scene.date),
         ].filter(Boolean);
       }
 
