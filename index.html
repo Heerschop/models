@@ -266,12 +266,16 @@
       }
 
       .caption {
+        display: grid;
+        gap: 0.2rem;
+        padding-top: 0.75rem;
+      }
+
+      .caption-head {
         display: flex;
-        flex-wrap: wrap;
         align-items: baseline;
         justify-content: space-between;
-        gap: 0.125rem 1rem;
-        padding-top: 0.75rem;
+        gap: 1rem;
       }
 
       .caption strong {
@@ -598,14 +602,15 @@
           scene.tokens && `${scene.tokens} tokens`,
           scene.fill && `${scene.fill} window`,
           scene.conversation,
-          scene.date && formatDate(scene.date),
         ].filter(Boolean);
       }
 
       function createCard(scene) {
         const details = usageParts(scene);
+        const head = element("div", { className: "caption-head" }, element("strong", { textContent: scene.model }));
+        if (scene.date) head.append(element("span", { textContent: formatDate(scene.date) }));
 
-        const caption = element("div", { className: "caption" }, element("strong", { textContent: scene.model }));
+        const caption = element("div", { className: "caption" }, head);
         if (details.length) caption.append(element("span", { textContent: details.join(" · ") }));
 
         const card = element("a", { className: "card", href: hashFor(scene) }, createThumb(scene), caption);
@@ -860,7 +865,7 @@
 
         if (scene) {
           $("viewer-title").textContent = scene.model;
-          $("viewer-usage").textContent = usageParts(scene).join(" · ");
+          $("viewer-usage").textContent = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
           $("new-tab").href = scene.url;
           renderStrip(scene);
           loadScene(scene);
