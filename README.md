@@ -2,7 +2,7 @@
 
 Side-by-side comparison of AI coding models. Each model gets the same prompt with no extra instructions; the generated projects are stored and reviewed against each other.
 
-Generations live under `generations/<model>/<prompt>/`. Open the HTML (or built app) for visual output. When a `usage-report.png` is present, it records token usage and cost for that run.
+Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene. When a `usage-report.png` is present, it records token usage and cost for that run.
 
 ## Dragon prompt
 
