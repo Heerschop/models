@@ -1,0 +1,33 @@
+// The gallery's content. To add a generation:
+//
+//   1. Put the scene in generations/<model>/<prompt>/
+//   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
+//   3. Add an entry to `generations` below
+//
+// Required: model, prompt (both match the folder names).
+// Optional: effort, context, tokens, entry (default "index.html"),
+//           thumbnail (default "thumbnail.jpg").
+//
+// Cards appear in the order listed here. A prompt without generations stays hidden.
+
+window.GALLERY = {
+  prompts: [
+    {
+      id: "dragon",
+      title: "Dragon",
+      text: "Create a cinematic, fully animated 3D dragon in Three.js, flying through an immersive environment. Use realistic wing movement, smooth flight physics, detailed textures, dynamic camera movement, beautiful cinematic lighting and make the scene visually stunning.",
+    },
+    {
+      id: "forest",
+      title: "Forest",
+      text: "Create a cinematic 3D scene in Three.js featuring a moon stag with glowing antlers moving through a magical forest. Bring the stag to life with expressive motion, and use lighting and camerawork to tell a short visual story. Make it visually stunning, with one unforgettable cinematic moment. The scenery, mood, and choreography are yours to invent.",
+    },
+  ],
+
+  generations: [
+    { model: "composer-2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K" },
+    { model: "grok-4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K" },
+    { model: "grok-4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
+    { model: "opus-5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html" },
+  ],
+};

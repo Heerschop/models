@@ -4,6 +4,30 @@ Side-by-side comparison of AI coding models. Each model gets the same prompt wit
 
 Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
+## Gallery
+
+`index.html` shows every generation as a thumbnail and opens the scenes in a viewer. There is no build step. Serve the repo root, then open <http://localhost:8080>:
+
+```sh
+python3 -m http.server 8080
+```
+
+### Add a generation
+
+1. Put the scene in `generations/<model>/<prompt>/`. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
+2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
+3. Add an entry to `generations` in `generations.js`:
+
+```js
+{ model: "grok-4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
+```
+
+Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
+
+### Publish to GitHub Pages
+
+Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and select the default branch and `/ (root)`.
+
 ## Dragon usage
 
 | Model | Effort | Context size | Tokens used | Window fill | Conversation |
