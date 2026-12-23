@@ -1,0 +1,62 @@
+---
+name: add-generation
+description: Adds generated scenes to this comparison gallery. Use when asked to add, register, or publish more generations, models, or prompt runs, or when a new folder appears under generations/.
+---
+
+# Add a generation
+
+A generation is one model's result for one prompt, stored at `generations/<model>/<prompt>/`. The gallery reads `generations.js`. Do not change generated scene code except to fix paths that would break on GitHub Pages.
+
+## Find what to add
+
+Compare folders under `generations/` with the `generations` list in `generations.js`. Add every folder that is missing from that list, unless the user named specific ones.
+
+If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/` first. Folder names must match the `model` and `prompt` values.
+
+## Make the scene load from the gallery
+
+The site is served from the repo root, including on GitHub Pages under `/models/`.
+
+- Asset URLs must be relative (`./assets/...`). Absolute paths such as `/assets/...` fail unless that folder is the server root. Fix only those paths.
+- If the page is not `index.html`, keep the filename and set `entry` in the manifest. The gallery URL-encodes the name.
+- Leave usage screenshots, context charts, and other notes out of the gallery. Do not use them as thumbnails.
+
+## Thumbnail
+
+Capture the running scene, not a title card, loader, or usage screenshot.
+
+1. Serve the repo root: `python3 -m http.server 8080`
+2. Open the scene. If it waits on a start button, start it. If it supports `?autoplay`, that is fine for the capture only.
+3. Wait until the subject is visible and any title card has faded.
+4. Save `generations/<model>/<prompt>/thumbnail.jpg`, 16:9, about 960x540. Crop letterbox bars and on-screen controls when they would dominate the card.
+
+## README
+
+Copy the structure of an existing file such as `generations/grok-4.7/dragon/README.md`. The title is `# <model> · <prompt>`. Keep the serve command, then a Usage table with Effort, Context size, Tokens used, and Window fill.
+
+Use `-` for a value that was not recorded. Do not invent token counts, fill, or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
+
+## Manifest and root README
+
+Add one object to `generations` in `generations.js`. Cards appear in list order. Group by prompt, and keep models in the same order within each prompt.
+
+```js
+{ model: "grok-4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", fill: "22%" },
+```
+
+Only `model` and `prompt` are required. Include `entry` when the page is not `index.html`. Include `conversation` only when a message count was recorded.
+
+If the prompt is new, add it to `prompts` with the prompt text from the root `README.md`.
+
+In the root `README.md`, add a row to that prompt's usage table. Create the table if the prompt is new. Match the columns already used there.
+
+## Check
+
+Serve the repo root and open the gallery.
+
+- The new card shows its thumbnail, model name, and usage.
+- Opening it loads the scene, and the viewer shows the same usage.
+- A new prompt gets its own section.
+- Existing cards still open.
+
+Do not commit or push unless asked.
