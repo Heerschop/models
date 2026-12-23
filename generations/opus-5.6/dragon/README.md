@@ -8,8 +8,6 @@ python3 -m http.server 8080
 
 ## Usage
 
-No `usage-report.png` is present for this run.
-
 | | |
 | --- | --- |
 | Effort | high |

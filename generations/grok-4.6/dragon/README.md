@@ -8,8 +8,6 @@ python3 -m http.server 8080
 
 ## Usage
 
-From `usage-report.png` (session: Animated 3D dragon scene). Context window snapshot, not billed cost.
-
 | | |
 | --- | --- |
 | Effort | high |
