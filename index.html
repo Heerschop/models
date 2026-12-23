@@ -235,6 +235,18 @@
         white-space: nowrap;
       }
 
+      #viewer-usage {
+        padding: 0 max(1rem, env(safe-area-inset-right)) 0.625rem max(1rem, env(safe-area-inset-left));
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.35;
+      }
+
+      #viewer-usage:empty {
+        display: none;
+      }
+
       .tool {
         display: inline-flex;
         align-items: center;
@@ -421,6 +433,7 @@
           <span class="label">Open in new tab</span>
         </a>
       </div>
+      <p id="viewer-usage"></p>
       <div id="stage">
         <div id="backdrop"></div>
         <p id="loading" role="status">Loading scene…</p>
@@ -477,12 +490,18 @@
         return thumb;
       }
 
-      function createCard(scene) {
-        const details = [
+      function usageParts(scene) {
+        return [
           scene.effort && `${scene.effort} effort`,
-          scene.tokens && `${scene.tokens} tokens`,
           scene.context && `${scene.context} context`,
+          scene.tokens && `${scene.tokens} tokens`,
+          scene.fill && `${scene.fill} window`,
+          scene.conversation,
         ].filter(Boolean);
+      }
+
+      function createCard(scene) {
+        const details = usageParts(scene);
 
         const caption = element("div", { className: "caption" }, element("strong", { textContent: scene.model }));
         if (details.length) caption.append(element("span", { textContent: details.join(" · ") }));
@@ -597,6 +616,7 @@
 
         if (scene) {
           $("viewer-title").textContent = scene.model;
+          $("viewer-usage").textContent = usageParts(scene).join(" · ");
           $("new-tab").href = scene.url;
           renderStrip(scene);
           loadScene(scene);
