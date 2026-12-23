@@ -102,26 +102,38 @@
         letter-spacing: -0.02em;
       }
 
-      .prompt details {
-        margin: 0.375rem 0 1.75rem;
+      .prompt-block {
+        display: grid;
+        justify-items: end;
+        gap: 0.4rem;
+        max-width: 52rem;
+        margin: 0.75rem 0 1.75rem;
+      }
+
+      .prompt-block pre {
+        width: 100%;
+        margin: 0;
+        padding: 1rem;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--raised);
+        color: var(--text);
+        font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+
+      .prompt-block button {
+        min-height: 36px;
+        padding: 0 0.75rem;
+        border-radius: 8px;
         color: var(--muted);
+        font-size: 0.875rem;
       }
 
-      .prompt summary {
-        width: fit-content;
-        padding: 0.25rem 0;
-        cursor: pointer;
-      }
-
-      .prompt summary:hover {
+      .prompt-block button:hover {
         color: var(--text);
-      }
-
-      .prompt details p {
-        max-width: 44rem;
-        padding-top: 0.5rem;
-        color: var(--text);
-        text-wrap: pretty;
+        background: #22252a;
       }
 
       .grid {
@@ -511,22 +523,46 @@
         return element("li", {}, card);
       }
 
+      async function copyText(text) {
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = element("textarea", { value: text, readOnly: true });
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.append(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          if (!copied) throw new Error("copy failed");
+        }
+      }
+
+      function createPromptBlock(text) {
+        const button = element("button", { type: "button", textContent: "Copy" });
+        button.addEventListener("click", async () => {
+          try {
+            await copyText(text);
+            button.textContent = "Copied";
+          } catch {
+            button.textContent = "Copy failed";
+          }
+          clearTimeout(button.resetTimer);
+          button.resetTimer = setTimeout(() => {
+            button.textContent = "Copy";
+          }, 1600);
+        });
+        return element("div", { className: "prompt-block" }, button, element("pre", {}, element("code", { textContent: text })));
+      }
+
       function renderGallery() {
         for (const section of sections) {
           const entries = scenes.filter((scene) => scene.prompt === section.id);
           if (!entries.length) continue;
 
           const node = element("section", { className: "prompt" }, element("h2", { textContent: section.title }));
-          if (section.text) {
-            node.append(
-              element(
-                "details",
-                {},
-                element("summary", { textContent: "Read the prompt" }),
-                element("p", { textContent: section.text }),
-              ),
-            );
-          }
+          if (section.text) node.append(createPromptBlock(section.text));
           node.append(element("ul", { className: "grid" }, ...entries.map(createCard)));
           gallery.append(node);
         }
