@@ -14,3 +14,4 @@ python3 -m http.server 8080
 | Context size | - |
 | Tokens used | - |
 | Window fill | - |
+| Conversation | - |

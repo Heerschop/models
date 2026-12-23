@@ -14,3 +14,4 @@ python3 -m http.server 8080
 | Context size | 500K |
 | Tokens used | ~110.9K |
 | Window fill | 22% |
+| Conversation | 403 messages, ~95.1K |
