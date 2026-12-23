@@ -30,6 +30,7 @@ window.GALLERY = {
     { model: "grok-4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", fill: "22%", conversation: "403 messages, ~95.1K" },
     { model: "opus-5.5", prompt: "dragon", effort: "extra high", context: "1.0M", tokens: "~422.2K", fill: "42%" },
     { model: "opus-5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html" },
+    { model: "composer-2.5", prompt: "forest", context: "200K", tokens: "~26.5K", fill: "13%" },
     { model: "opus-5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", fill: "30%" },
     { model: "opus-5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", fill: "31%" },
   ],

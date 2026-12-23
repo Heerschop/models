@@ -42,6 +42,7 @@ Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and s
 
 | Model | Effort | Context size | Tokens used | Window fill |
 | --- | --- | --- | --- | --- |
+| composer-2.5 | - | 200K | ~26.5K | 13% |
 | opus-5.5 | extra high | 1.0M | ~298.8K | 30% |
 | opus-5.6 | extra high | 400K | ~125.2K | 31% |
 
