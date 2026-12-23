@@ -35,7 +35,15 @@ Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and s
 | composer-2.5 | high | 200K | ~26.2K | 13% | 42 messages, ~12.3K |
 | grok-4.6 | high | 256K | ~126.4K | 49% | 388 messages, ~110.2K |
 | grok-4.7 | high | 500K | ~110.9K | 22% | 403 messages, ~95.1K |
+| opus-5.5 | extra high | 1.0M | ~422.2K | 42% | - |
 | opus-5.6 | high | - | - | - | - |
+
+## Forest usage
+
+| Model | Effort | Context size | Tokens used | Window fill | Conversation |
+| --- | --- | --- | --- | --- | --- |
+| opus-5.5 | extra high | 1.0M | ~298.8K | 30% | - |
+| opus-5.6 | extra high | 400K | ~125.2K | 31% | - |
 
 ## Dragon prompt
 

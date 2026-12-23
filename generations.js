@@ -28,6 +28,9 @@ window.GALLERY = {
     { model: "composer-2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", fill: "13%", conversation: "42 messages, ~12.3K" },
     { model: "grok-4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", fill: "49%", conversation: "388 messages, ~110.2K" },
     { model: "grok-4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", fill: "22%", conversation: "403 messages, ~95.1K" },
+    { model: "opus-5.5", prompt: "dragon", effort: "extra high", context: "1.0M", tokens: "~422.2K", fill: "42%" },
     { model: "opus-5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html" },
+    { model: "opus-5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", fill: "30%" },
+    { model: "opus-5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", fill: "31%" },
   ],
 };
