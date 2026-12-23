@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Moon Stag — A cinematic Three.js scene</title>
+<style>
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050b12;color:#dce9ec;font-family:Georgia,serif}
+  canvas{display:block;width:100%;height:100%}
+  #title{position:fixed;left:5vw;top:6vh;z-index:2;pointer-events:none;text-shadow:0 2px 24px #000}
+  #title .eyebrow{font:11px/1.4 system-ui,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#a6c8c8}
+  #title h1{font-size:clamp(34px,6vw,76px);font-weight:400;letter-spacing:.025em;margin:10px 0 0;color:#e5f1ed}
+  #title p{font:12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a0b7b7;margin-top:12px}
+  #hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font:10px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8da7a9;opacity:.8;white-space:nowrap}
+  #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,4,10,.48) 100%)}
+  #soundless{position:fixed;right:22px;top:22px;font:10px system-ui,sans-serif;letter-spacing:.16em;color:#9eb8b7;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="title"><div class="eyebrow">A nocturne in the old wood</div><h1>The Moon Stag</h1><p>Where the forest remembers the light</p></div>
+<div id="soundless">An animated study · Three.js</div>
+<div id="hint">A quiet passage · then the forest wakes</div>
+<div id="vignette"></div>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x07121b);
+scene.fog = new THREE.FogExp2(0x07121b, 0.025);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, .1, 180);
+camera.position.set(0,5.1,14);
+
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.18;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0x9cbcc8,0x101a1a,1.05));
+const moonLight = new THREE.DirectionalLight(0x9bd5e0,2.1);
+moonLight.position.set(-7,12,5); scene.add(moonLight);
+const rim = new THREE.PointLight(0x55d9e8,18,24,2);
+rim.position.set(2,5,-4); scene.add(rim);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(48,96),
+ new THREE.MeshStandardMaterial({color:0x101c1b,roughness:1}));
+ground.rotation.x=-Math.PI/2; ground.position.y=-.08; scene.add(ground);
+
+// Moon: a pale disc behind the clearing, with a soft atmospheric halo.
+const moon = new THREE.Mesh(new THREE.SphereGeometry(2.15,48,48),
+ new THREE.MeshBasicMaterial({color:0xc9f0e9}));
+moon.position.set(-5.4,8.2,-19); scene.add(moon);
+const halo = new THREE.Mesh(new THREE.SphereGeometry(2.65,40,40),
+ new THREE.MeshBasicMaterial({color:0x5ca9ae,transparent:true,opacity:.09,side:THREE.BackSide}));
+halo.position.copy(moon.position); scene.add(halo);
+
+// Forest trunks and layered canopy silhouettes.
+const barkMat = new THREE.MeshStandardMaterial({color:0x172b2a,roughness:1});
+const mossMat = new THREE.MeshStandardMaterial({color:0x243b35,roughness:1});
+const forest = new THREE.Group(); scene.add(forest);
+for(let i=0;i<58;i++){
+  const side = i%2===0 ? -1:1;
+  const x = side*(5.2+Math.random()*13);
+  const z = -24+Math.random()*34;
+  const h = 7+Math.random()*9;
+  const r = .22+Math.random()*.42;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(r*.72,r,h,7),barkMat);
+  trunk.position.set(x,h/2-.05,z); trunk.rotation.z=(Math.random()-.5)*.08; forest.add(trunk);
+  for(let b=0;b<3;b++){
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(.035,.12,2.4,5),barkMat);
+    branch.position.set(x-side*(.7+Math.random()),h*.68-b*.55,z);
+    branch.rotation.z=side*(.8+Math.random()*.45); forest.add(branch);
+  }
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.1+Math.random()*1.5,4+Math.random()*3,7),mossMat);
+  crown.position.set(x,h+1.4,z); crown.rotation.z=(Math.random()-.5)*.3; forest.add(crown);
+}
+
+// Fern-like ground growths, made from curved tapered leaves.
+const fernMat = new THREE.MeshStandardMaterial({color:0x315347,roughness:.9,side:THREE.DoubleSide});
+for(let i=0;i<100;i++){
+ const x=(Math.random()-.5)*24, z=-18+Math.random()*27;
+ if(Math.abs(x)<2.4 && z>-5) continue;
+ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=Math.random()*Math.PI;
+ for(let j=0;j<7;j++){
+  const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),
+   new THREE.Vector3((j-3)*.13,.22,.28),new THREE.Vector3((j-3)*.24,.08,.68));
+  const leaf=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([
+   new THREE.Vector2(0,0),new THREE.Vector2(.11,.2),new THREE.Vector2(0,.48),new THREE.Vector2(-.11,.2)
+  ])),fernMat);
+  leaf.position.set((j-3)*.11,.03,.18); leaf.rotation.x=-.5; leaf.rotation.z=(j-3)*-.13; leaf.scale.set(.7,.8,.7); g.add(leaf);
+ }
+ scene.add(g);
+}
+
+// Firefly / pollen particles.
+const particleCount=850, positions=new Float32Array(particleCount*3), phases=new Float32Array(particleCount);
+for(let i=0;i<particleCount;i++){
+ positions[i*3]=(Math.random()-.5)*30;
+ positions[i*3+1]=Math.random()*9+.15;
+ positions[i*3+2]=-24+Math.random()*34;
+ phases[i]=Math.random()*Math.PI*2;
+}
+const pGeo=new THREE.BufferGeometry(); pGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
+const pMat=new THREE.PointsMaterial({color:0x9beee1,size:.045,transparent:true,opacity:.7,depthWrite:false});
+const motes=new THREE.Points(pGeo,pMat); scene.add(motes);
+
+// Stag, assembled from sculptural forms.
+const stag=new THREE.Group(); stag.position.set(0,0,1.2); scene.add(stag);
+const hide=new THREE.MeshStandardMaterial({color:0x4b514a,roughness:.78,metalness:.08});
+const warmHide=new THREE.MeshStandardMaterial({color:0x7d8170,roughness:.72});
+const dark=new THREE.MeshStandardMaterial({color:0x202a29,roughness:.6});
+const ivory=new THREE.MeshStandardMaterial({color:0xe6e5cb,roughness:.4});
+const glowMat=new THREE.MeshStandardMaterial({color:0x9ef8ed,emissive:0x41e9e2,emissiveIntensity:2.8,roughness:.25});
+const bodyPivot=new THREE.Group(); stag.add(bodyPivot);
+function ellipsoid(parent,mat,pos,scale,rotY=0){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),mat);
+ m.position.set(...pos); m.scale.set(...scale); m.rotation.y=rotY; parent.add(m); return m;
+}
+ellipsoid(bodyPivot,hide,[0,2.15,0],[.82,.57,1.45]);
+ellipsoid(bodyPivot,warmHide,[0,2.35,-.65],[.72,.47,.72]);
+const neck=new THREE.Group(); neck.position.set(0,2.35,-.85); bodyPivot.add(neck);
+const neckMesh=ellipsoid(neck,hide,[0,.45,-.22],[.42,.88,.48],-.42);
+const chest=ellipsoid(bodyPivot,warmHide,[0,2.03,-1.05],[.52,.62,.48]);
+const head=new THREE.Group(); head.position.set(0,3.15,-1.22); neck.add(head);
+ellipsoid(head,warmHide,[0,.1,-.28],[.39,.46,.54],-.22);
+ellipsoid(head,hide,[0,-.12,-.67],[.29,.24,.43],-.18);
+ellipsoid(head,dark,[0,-.16,-1.0],[.16,.12,.17]);
+for(const s of [-1,1]){
+ ellipsoid(head,dark,[s*.34,.25,-.28],[.13,.22,.11],s*.3);
+ ellipsoid(head,glowMat,[s*.22,.15,-.67],[.045,.055,.035]);
+ // legs with upper and lower segments; pivoted for a slow, deliberate walk.
+}
+const legs=[];
+for(const x of [-.48,.48]) for(const z of [-.95,.95]){
+ const pivot=new THREE.Group(); pivot.position.set(x,2.0,z); bodyPivot.add(pivot);
+ const upper=new THREE.Mesh(new THREE.CylinderGeometry(.13,.19,.92,12),hide);
+ upper.position.y=-.48; pivot.add(upper);
+ const knee=new THREE.Group(); knee.position.y=-.9; pivot.add(knee);
+ const lower=new THREE.Mesh(new THREE.CylinderGeometry(.065,.105,.9,12),warmHide);
+ lower.position.y=-.45; knee.add(lower);
+ const hoof= new THREE.Mesh(new THREE.CylinderGeometry(.11,.14,.18,8),dark);
+ hoof.position.set(0,-.92,-.02); knee.add(hoof);
+ legs.push({pivot,knee,phase:(x>0?0:Math.PI)+(z>0?Math.PI:0)});
+}
+// Tail.
+const tail=ellipsoid(bodyPivot,dark,[0,2.3,1.42],[.12,.13,.36],.25);
+
+// Branching antlers: elegant swept curves with luminous tips.
+const antlers=new THREE.Group(); antlers.position.set(0,.42,-.22); head.add(antlers);
+function tube(points,r,mat,parent){
+ const path=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+ const mesh=new THREE.Mesh(new THREE.TubeGeometry(path,36,r,8,false),mat); parent.add(mesh); return mesh;
+}
+for(const s of [-1,1]){
+ const rootX=s*.2;
+ const main=[[rootX,.35,-.12],[s*.38,.85,-.06],[s*.48,1.35,-.02],[s*.62,1.9,-.08],[s*.9,2.28,-.14],[s*1.22,2.42,-.12]];
+ tube(main,.075,glowMat,antlers);
+ const tines=[
+  [[s*.43,1.02,-.05],[s*.82,1.22,.0],[s*1.02,1.58,.02]],
+  [[s*.52,1.46,-.04],[s*.88,1.72,-.03],[s*1.0,2.04,-.02]],
+  [[s*.7,1.94,-.08],[s*1.05,2.06,-.05],[s*1.3,2.25,-.02]],
+  [[s*.98,2.3,-.13],[s*1.22,2.58,-.1],[s*1.2,2.86,-.1]]
+ ];
+ tines.forEach((p,i)=>tube(p,.047-i*.004,glowMat,antlers));
+}
+const antlerLight=new THREE.PointLight(0x55f5ed,5,9,2); antlerLight.position.set(0,2.2,-.2); antlers.add(antlerLight);
+
+// Tiny star-like sparks gather around the antlers at the reveal.
+const sparkGroup=new THREE.Group(); stag.add(sparkGroup);
+for(let i=0;i<85;i++){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(.018+Math.random()*.025,8,8),glowMat);
+ m.userData={a:Math.random()*Math.PI*2,r:1+Math.random()*2.2,y:2+Math.random()*3,s:Math.random()*2};
+ sparkGroup.add(m);
+}
+
+// A ring of faint standing stones, framing the clearing.
+const stoneMat=new THREE.MeshStandardMaterial({color:0x344442,roughness:1});
+for(let i=0;i<9;i++){
+ const a=i/9*Math.PI*2, r=8.5;
+ const stone=new THREE.Mesh(new THREE.CylinderGeometry(.35,.5,1.4+Math.random()*1.3,6),stoneMat);
+ stone.position.set(Math.cos(a)*r,.55,Math.sin(a)*r-5); stone.rotation.z=(Math.random()-.5)*.22; scene.add(stone);
+}
+
+// Camera choreography: approach, orbit, then reveal the antler constellation.
+const clock=new THREE.Clock();
+const smooth=t=>t*t*(3-2*t);
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime(), cycle=t%24;
+ const walk=Math.min(1,Math.max(0,cycle/7));
+ stag.position.x=-1.25+walk*1.15;
+ stag.position.z=1.2-walk*1.9;
+ stag.rotation.y=.12*Math.sin(t*.35);
+ bodyPivot.position.y=.045*Math.sin(t*2.2);
+ bodyPivot.rotation.z=.018*Math.sin(t*1.1);
+ neck.rotation.x=.035*Math.sin(t*1.6)-.04;
+ head.rotation.x=.06*Math.sin(t*1.1);
+ legs.forEach((l,i)=>{
+  const stride=t*2.1+l.phase;
+  l.pivot.rotation.x=Math.sin(stride)*.24*(cycle<9?1:.18);
+  l.knee.rotation.x=Math.max(0,Math.sin(stride+1))*-.35*(cycle<9?1:.18);
+ });
+ tail.rotation.x=.18*Math.sin(t*2.4);
+ const reveal=smooth(Math.max(0,Math.min(1,(cycle-8)/5)));
+ glowMat.emissiveIntensity=1.2+reveal*4.8+.35*Math.sin(t*2);
+ antlerLight.intensity=3+reveal*16;
+ sparkGroup.visible=cycle>8;
+ sparkGroup.children.forEach((m,i)=>{
+  const d=m.userData, a=d.a+t*(.24+d.s*.12);
+  m.position.set(Math.cos(a)*d.r, d.y+Math.sin(t*1.5+d.s)*.3,Math.sin(a)*d.r-.5);
+  m.scale.setScalar(.6+reveal*(.6+.5*Math.sin(t*4+i)));
+ });
+ // Motes rise and shimmer.
+ const arr=pGeo.attributes.position.array;
+ for(let i=0;i<particleCount;i++){
+  arr[i*3+1]+=.004+Math.sin(t+phases[i])*.0015;
+  if(arr[i*3+1]>10)arr[i*3+1]=.1;
+ }
+ pGeo.attributes.position.needsUpdate=true;
+ pMat.opacity=.36+.2*Math.sin(t*1.4);
+
+ // Three camera beats: wide arrival, intimate side track, iconic frontal reveal.
+ let targetPos, targetLook;
+ if(cycle<8){
+  const k=smooth(cycle/8);
+  targetPos=new THREE.Vector3(2.8-k*1.6,4.4,13.8-k*1.2);
+  targetLook=new THREE.Vector3(0,2.7,-1.0);
+ }else if(cycle<15){
+  const k=smooth((cycle-8)/7);
+  targetPos=new THREE.Vector3(1.2-k*1.8,4.1-k*.2,12.6-k*3.4);
+  targetLook=new THREE.Vector3(0,3.0,-1.3);
+ }else{
+  const k=smooth(Math.min(1,(cycle-15)/4));
+  targetPos=new THREE.Vector3(-.6+k*.25,3.7-k*.35,9.2-k*1.1);
+  targetLook=new THREE.Vector3(0,3.35,-1.6);
+ }
+ camera.position.lerp(targetPos,.025);
+ const look=new THREE.Vector3().copy(targetLook);
+ camera.lookAt(look);
+ // Moonlight intensifies as the antlers awaken.
+ moonLight.intensity=1.5+reveal*1.5;
+ rim.intensity=10+reveal*18;
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
