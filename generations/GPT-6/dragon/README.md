@@ -1,4 +1,4 @@
-# GPT 6 · dragon
+# GPT-6 · dragon
 
 Serve this folder, then open the scene in a browser:
 
