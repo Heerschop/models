@@ -151,6 +151,13 @@
         color: var(--text);
       }
 
+      .chip:disabled,
+      .chip:disabled:hover {
+        color: var(--muted);
+        cursor: not-allowed;
+        opacity: 0.38;
+      }
+
       .chip[aria-pressed="true"] {
         border-color: var(--accent);
         background: var(--accent);
@@ -671,9 +678,31 @@
         return new Set(raw.split(",").map((value) => value.trim()).filter((value) => allowed.has(value)));
       }
 
+      function optionAvailable(kind, value) {
+        if (!value) return true;
+        if (kind === "models") {
+          return scenes.some(
+            (scene) => scene.model === value && (!filters.prompts.size || filters.prompts.has(scene.prompt)),
+          );
+        }
+        return scenes.some(
+          (scene) => scene.prompt === value && (!filters.models.size || filters.models.has(scene.model)),
+        );
+      }
+
+      function pruneUnavailableFilters() {
+        for (const id of [...filters.prompts]) {
+          if (!optionAvailable("prompts", id)) filters.prompts.delete(id);
+        }
+        for (const model of [...filters.models]) {
+          if (!optionAvailable("models", model)) filters.models.delete(model);
+        }
+      }
+
       function readFilters() {
         filters.models = parseFilterParam("models", new Set(modelOptions));
         filters.prompts = parseFilterParam("prompts", new Set(promptOptions.map((section) => section.id)));
+        pruneUnavailableFilters();
       }
 
       function writeFilters() {
@@ -694,10 +723,12 @@
           const chip = element("button", { className: "chip", type: "button", textContent: text });
           chip.dataset.value = value;
           chip.addEventListener("click", () => {
+            if (chip.disabled) return;
             const selected = filters[kind];
             if (!value) selected.clear();
             else if (selected.has(value)) selected.delete(value);
             else selected.add(value);
+            pruneUnavailableFilters();
             writeFilters();
             syncFilterUi();
             applyFilters();
@@ -721,14 +752,14 @@
           "div",
           { className: "filters", id: "filters" },
           createFilterGroup(
-            "models",
-            "Models",
-            modelOptions.map((model) => ({ value: model, label: model })),
-          ),
-          createFilterGroup(
             "prompts",
             "Prompts",
             promptOptions.map((section) => ({ value: section.id, label: section.title })),
+          ),
+          createFilterGroup(
+            "models",
+            "Models",
+            modelOptions.map((model) => ({ value: model, label: model })),
           ),
         );
         document.querySelector(".gallery-head").append(filterBar);
@@ -741,6 +772,7 @@
           for (const chip of group.querySelectorAll(".chip")) {
             const value = chip.dataset.value;
             chip.setAttribute("aria-pressed", String(value ? selected.has(value) : selected.size === 0));
+            chip.disabled = Boolean(value) && !selected.has(value) && !optionAvailable(group.dataset.kind, value);
           }
         }
       }
@@ -910,6 +942,7 @@
       });
       addEventListener("popstate", () => {
         readFilters();
+        writeFilters();
         syncFilterUi();
         applyFilters();
         sync();
@@ -918,6 +951,7 @@
       // Phones start with the strip closed to give the scene more room.
       setStripOpen(!matchMedia("(max-width: 640px), (max-height: 500px)").matches);
       readFilters();
+      writeFilters();
       renderGallery();
       syncFilterUi();
       applyFilters();
