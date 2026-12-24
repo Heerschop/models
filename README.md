@@ -24,10 +24,6 @@ python3 -m http.server 8080
 
 Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
 
-### Publish to GitHub Pages
-
-Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and select the default branch and `/ (root)`.
-
 ## Dragon usage
 
 | Model | Effort | Context size | Tokens used |
