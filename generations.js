@@ -33,6 +33,7 @@ window.GALLERY = {
     { model: "Muse Wonder", prompt: "dragon", entry: "dragonflight.html", date: "2026-12-23" },
     { model: "Claude Opus 5.5", prompt: "dragon", effort: "extra high", context: "1.0M", tokens: "~422.2K", fill: "42%", date: "2026-12-23" },
     { model: "Claude Opus 5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html", date: "2026-12-22" },
+    { model: "GPT-6.2 Sol", prompt: "dragon", effort: "extra high", context: "475K", tokens: "~91.9K", fill: "19%", date: "2026-12-24" },
     { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", fill: "13%", date: "2026-12-22" },
     { model: "GPT-6", prompt: "forest", entry: "moon_stag_threejs.html", date: "2026-12-23" },
     { model: "GPT-6.3 Astra", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", fill: "65%", date: "2026-12-23" },

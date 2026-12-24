@@ -40,6 +40,7 @@ Push the repo, then go to Settings > Pages, choose "Deploy from a branch", and s
 | Muse Wonder | - | - | - | - |
 | Claude Opus 5.5 | extra high | 1.0M | ~422.2K | 42% |
 | Claude Opus 5.6 | high | - | - | - |
+| GPT-6.2 Sol | extra high | 475K | ~91.9K | 19% |
 
 ## Forest usage
 
