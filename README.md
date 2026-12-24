@@ -38,7 +38,7 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | GPT-6 | - | - | - |
 | GPT-6.3 Astra | - | - | - |
 | Muse Wonder | - | - | - |
-| Muse Glimmer 1.5 | - | - | - |
+| Muse Glimmer 1.5 | - | 131K | - |
 | Claude Opus 5.5 | extra high | 1.0M | ~422.2K |
 | Claude Opus 5.6 | high | - | - |
 | GPT-6.2 Sol | extra high | 475K | ~91.9K |
@@ -50,7 +50,7 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Composer 2.5 | - | 200K | ~26.5K |
 | GPT-6 | - | - | - |
 | GPT-6.3 Astra | extra high | 258K | ~168.7K |
-| Muse Glimmer 1.5 | - | - | ~92K |
+| Muse Glimmer 1.5 | - | 131K | ~92K |
 | Claude Opus 5.5 | extra high | 1.0M | ~298.8K |
 | Claude Opus 5.6 | extra high | 400K | ~125.2K |
 | GPT-6.2 Sol | - | 475K | ~96.5K |
