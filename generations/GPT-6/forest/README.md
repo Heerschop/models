@@ -13,4 +13,3 @@ python3 -m http.server 8080
 | Effort | - |
 | Context size | - |
 | Tokens used | - |
-| Window fill | - |
