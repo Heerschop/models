@@ -32,16 +32,16 @@ Capture the running scene, not a title card, loader, or usage screenshot.
 
 ## README
 
-Copy the structure of an existing file such as `generations/Grok 4.7/dragon/README.md`. The title is `# <model> · <prompt>`. Keep the serve command, then a Usage table with Effort, Context size, Tokens used, and Window fill.
+Copy the structure of an existing file such as `generations/Grok 4.7/dragon/README.md`. The title is `# <model> · <prompt>`. Keep the serve command, then a Usage table with Effort, Context size, and Tokens used.
 
-Use `-` for a value that was not recorded. Do not invent token counts, fill, or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
+Use `-` for a value that was not recorded. Do not invent token counts or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
 
 ## Manifest and root README
 
 Add one object to `generations` in `generations.js`. Cards appear in list order. Group by prompt, and keep models in the same order within each prompt.
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", fill: "22%" },
+{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
 Only `model` and `prompt` are required. Include `entry` when the page is not `index.html`. Include `conversation` only when a message count was recorded.
