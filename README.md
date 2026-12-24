@@ -2,6 +2,10 @@
 
 Side-by-side comparison of AI coding models. Each model gets the same prompt with no extra instructions; the generated projects are stored and reviewed against each other. Effort is listed with each run.
 
+[![A red dragon flying over water past a rocky cliff, from the Claude Opus 5.6 scene.](preview.jpg)](https://heerschop.github.io/models/)
+
+Open the live gallery at <https://heerschop.github.io/models/>.
+
 Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
 ## Gallery
