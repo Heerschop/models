@@ -91,6 +91,13 @@
         text-wrap: pretty;
       }
 
+      .generation-count {
+        margin-top: 1rem;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        font-variant-numeric: tabular-nums;
+      }
+
       .gallery-head {
         display: grid;
         gap: clamp(2rem, 4vw, 3rem);
@@ -513,6 +520,7 @@
         <header class="intro">
           <h1>Models</h1>
           <p>The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
+          <p class="generation-count" id="generation-count" aria-live="polite"></p>
         </header>
       </div>
       <noscript><p class="notice">The gallery needs JavaScript to list the scenes.</p></noscript>
@@ -671,6 +679,11 @@
       const filters = { models: new Set(), prompts: new Set() };
       let filterBar = null;
       let filterEmpty = null;
+      const generationCount = $("generation-count");
+
+      function formatGenerationCount(count) {
+        return count === 1 ? "1 generation" : `${count} generations`;
+      }
 
       function parseFilterParam(name, allowed) {
         const raw = new URLSearchParams(location.search).get(name);
@@ -792,6 +805,7 @@
           visible += shown;
         }
         if (filterEmpty) filterEmpty.hidden = visible > 0;
+        if (generationCount) generationCount.textContent = formatGenerationCount(visible);
       }
 
       function renderGallery() {
@@ -812,6 +826,7 @@
           const message = window.GALLERY
             ? "No generations yet. Add one in generations.js."
             : "generations.js could not be loaded. Check it for a syntax error.";
+          if (generationCount) generationCount.textContent = formatGenerationCount(0);
           gallery.append(element("p", { className: "notice", textContent: message }));
         } else {
           filterEmpty = element("p", { className: "notice", id: "filter-empty", textContent: "No scenes match these filters." });
