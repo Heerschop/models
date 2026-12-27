@@ -418,10 +418,10 @@
         }
       }
 
-      /* 1920×1200: keep the normal-size filter bar, fit both one-line prompt carousels. */
+      /* 1920×1200: fit both one-line prompt carousels below two rows of normal-size model filters. */
       @media (min-width: 1600px) and (min-height: 1000px) {
         #gallery {
-          padding-top: 1.15rem;
+          padding-top: 0.9rem;
         }
 
         .kicker {
@@ -429,20 +429,27 @@
         }
 
         .intro h1 {
-          font-size: 2.7rem;
+          font-size: 2.5rem;
         }
 
         .intro-copy {
+          max-width: none;
           margin-top: 0.45rem;
           font-size: 1rem;
         }
 
         .gallery-head {
-          margin-bottom: 0.75rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .filters {
+          gap: 0.45rem;
+          padding-top: 0.7rem;
+          padding-bottom: 0.75rem;
         }
 
         .prompt {
-          margin-top: 0.85rem;
+          margin-top: 0.7rem;
         }
 
         .prompt details {
@@ -495,6 +502,18 @@
         font-size: clamp(1.25rem, 3vw, 2rem);
         font-weight: 600;
         letter-spacing: -0.02em;
+      }
+
+      /* Keeps a model's column in place when it has no generation for a prompt. */
+      .placeholder .thumb {
+        border: 1px dashed var(--line);
+        background: color-mix(in srgb, var(--raised) 45%, transparent);
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+
+      .placeholder strong {
+        color: var(--muted);
       }
 
       .card:hover img,
@@ -891,6 +910,16 @@
         return item;
       }
 
+      function createPlaceholder(model, prompt) {
+        const thumb = element("div", { className: "thumb", textContent: "No generation yet" });
+        const caption = element("div", { className: "caption" }, element("strong", { textContent: model }));
+        const item = element("li", {}, element("div", { className: "card placeholder" }, thumb, caption));
+        item.dataset.model = model;
+        item.dataset.prompt = prompt;
+        item.dataset.placeholder = "";
+        return item;
+      }
+
       async function copyText(text) {
         try {
           if (!navigator.clipboard?.writeText) throw new Error("clipboard unavailable");
@@ -1058,7 +1087,7 @@
               (!filters.models.size || filters.models.has(item.dataset.model)) &&
               (!filters.prompts.size || filters.prompts.has(item.dataset.prompt));
             item.hidden = !match;
-            if (match) shown += 1;
+            if (match && !("placeholder" in item.dataset)) shown += 1;
           }
           section.hidden = shown === 0;
           const count = section.querySelector(".prompt-count");
@@ -1354,9 +1383,9 @@
         animateCarouselsTo(from + direction * step * page, track, gliding ? carouselVelocity : 0, 0.008);
       }
 
-      function createCarousel(entries, title) {
+      function createCarousel(items, title) {
         const icons = carouselButtons();
-        const track = element("ul", { className: "grid" }, ...entries.map(createCard));
+        const track = element("ul", { className: "grid" }, ...items);
         track.tabIndex = 0;
         track.setAttribute("aria-label", `${title} generations`);
         const prev = element("button", { className: "carousel-btn carousel-prev", type: "button", innerHTML: icons.prev });
@@ -1497,10 +1526,13 @@
         renderFilters();
 
         for (const section of sections) {
-          const entries = scenes
-            .filter((scene) => scene.prompt === section.id)
-            .sort((a, b) => modelOptions.indexOf(a.model) - modelOptions.indexOf(b.model));
+          const entries = scenes.filter((scene) => scene.prompt === section.id);
           if (!entries.length) continue;
+          // Every prompt lists the same models in the same order, so the linked carousels line up.
+          const items = modelOptions.flatMap((model) => {
+            const own = entries.filter((scene) => scene.model === model);
+            return own.length ? own.map(createCard) : [createPlaceholder(model, section.id)];
+          });
 
           const node = element(
             "section",
@@ -1514,7 +1546,7 @@
           );
           node.dataset.prompt = section.id;
           if (section.text) node.append(createPromptBlock(section.text));
-          node.append(createCarousel(entries, section.title));
+          node.append(createCarousel(items, section.title));
           gallery.append(node);
         }
 
