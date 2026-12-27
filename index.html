@@ -302,6 +302,14 @@
         scroll-padding-inline: 4px;
         scrollbar-width: none;
         list-style: none;
+        /* Fades the card that is cut off at either edge. updateCarouselFade sets the widths and strengths. */
+        mask-image: linear-gradient(
+          to right,
+          rgb(0 0 0 / var(--fade-left-alpha, 1)),
+          #000 var(--fade-left, 0px),
+          #000 calc(100% - var(--fade-right, 0px)),
+          rgb(0 0 0 / var(--fade-right-alpha, 1))
+        );
       }
 
       /* Under the mouse, native snapping would pull each wheel notch back before the script can finish the move. */
@@ -1097,6 +1105,29 @@
         carousel.classList.toggle("is-scrollable", scrollable);
         prev.disabled = !scrollable || track.scrollLeft <= 2;
         next.disabled = !scrollable || track.scrollLeft >= max - 2;
+        updateCarouselFade(track);
+      }
+
+      // The more of a card is cut off, the stronger its fade, so fully visible cards are never dimmed.
+      function updateCarouselFade(track) {
+        const items = visibleCarouselItems(track);
+        const width = items.length ? items[0].offsetWidth : 0;
+        if (!width) return;
+        const step = carouselStep(track);
+        const reach = width * 0.35;
+        const inset = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+        const fade = (side, edge) => {
+          // Position of the edge within the card it crosses, measured from that card's left side.
+          const index = Math.floor(edge / step);
+          const inside = edge - index * step;
+          const crossed = index >= 0 && index < items.length && inside < width;
+          const hidden = crossed ? (side === "left" ? inside : width - inside) : 0;
+          const shown = crossed ? width - hidden : 0;
+          track.style.setProperty(`--fade-${side}`, `${Math.min(shown, reach).toFixed(1)}px`);
+          track.style.setProperty(`--fade-${side}-alpha`, (1 - Math.min(1, hidden / reach)).toFixed(3));
+        };
+        fade("left", track.scrollLeft - inset);
+        fade("right", track.scrollLeft + track.clientWidth - inset);
       }
 
       let carouselSyncing = false;
