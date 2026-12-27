@@ -40,6 +40,7 @@ window.GALLERY = {
     { model: "Grok 4.7", prompt: "forest", effort: "high", context: "256K", tokens: "~152.2K", date: "2026-12-27" },
     { model: "GPT-6", prompt: "forest", entry: "moon_stag_threejs.html", date: "2026-12-23" },
     { model: "GPT-6.3 Astra", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", date: "2026-12-23" },
+    { model: "Muse Wonder", prompt: "forest", effort: "high", context: "256K", tokens: "~132.1K", date: "2026-12-27" },
     { model: "Muse Glimmer 1.5", prompt: "forest", context: "131K", tokens: "~92K", date: "2026-12-24" },
     { model: "Claude Opus 5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", date: "2026-12-22" },

@@ -52,6 +52,7 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Grok 4.7 | high | 256K | ~152.2K |
 | GPT-6 | - | - | - |
 | GPT-6.3 Astra | extra high | 258K | ~168.7K |
+| Muse Wonder | high | 256K | ~132.1K |
 | Muse Glimmer 1.5 | - | 131K | ~92K |
 | Claude Opus 5.5 | extra high | 1.0M | ~298.8K |
 | Claude Opus 5.6 | extra high | 400K | ~125.2K |
