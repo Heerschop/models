@@ -27,6 +27,7 @@
         --muted: #9c9891;
         --accent: #f0a35e;
         --gutter: clamp(1rem, 4vw, 3.5rem);
+        --page: 1920px;
         --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
       }
 
@@ -105,7 +106,7 @@
       .gallery-head,
       .prompt,
       .notice {
-        width: min(100%, 1440px);
+        width: min(100%, var(--page));
         margin-inline: auto;
         padding-inline: var(--gutter);
       }
@@ -149,7 +150,7 @@
         z-index: 4;
         display: grid;
         gap: 0.75rem;
-        padding: 1rem max(var(--gutter), calc((100% - 1440px) / 2 + var(--gutter))) 1.05rem;
+        padding: 1rem max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.05rem;
         border-top: 1px solid rgba(255, 255, 255, 0.05);
         border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         background: color-mix(in srgb, var(--bg) 86%, transparent);
@@ -280,12 +281,175 @@
         background: var(--raised-2);
       }
 
+      .carousel {
+        --carousel-gap: clamp(1rem, 2vw, 1.5rem);
+        --carousel-cards: 1.18;
+        --carousel-gaps: 1;
+        position: relative;
+      }
+
       .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 32rem), 1fr));
-        gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1rem, 2vw, 2rem);
-        padding: 0;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--carousel-gap);
+        padding: 4px;
+        margin: -4px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        touch-action: pan-y pinch-zoom;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 4px;
+        scrollbar-width: none;
         list-style: none;
+      }
+
+      /* Under the mouse, native snapping would pull each wheel notch back before the script can finish the move. */
+      .grid:hover,
+      .grid.is-linked,
+      .grid.is-dragging {
+        scroll-snap-type: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .grid {
+          cursor: grab;
+        }
+
+        .grid .card {
+          cursor: grab;
+        }
+
+        .grid.is-dragging,
+        .grid.is-dragging .card {
+          cursor: grabbing;
+          user-select: none;
+        }
+      }
+
+      .grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .grid > li {
+        flex: 0 0 calc((100% - var(--carousel-gaps) * var(--carousel-gap)) / var(--carousel-cards));
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+
+      .grid > li.is-snap-end {
+        scroll-snap-align: end;
+      }
+
+      .carousel-btn {
+        position: absolute;
+        top: 28%;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        color: var(--text);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+        backdrop-filter: blur(12px);
+      }
+
+      .carousel-btn:hover:not(:disabled) {
+        border-color: #3d3d44;
+        background: var(--raised-2);
+      }
+
+      .carousel-btn:disabled {
+        opacity: 0.28;
+        cursor: default;
+      }
+
+      .carousel-btn svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .carousel-prev {
+        left: 0.35rem;
+      }
+
+      .carousel-next {
+        right: 0.35rem;
+      }
+
+      .carousel:not(.is-scrollable) .carousel-btn {
+        display: none;
+      }
+
+      /* The buttons sit over the cards and would swallow swipes that start on them. */
+      @media (hover: none) and (pointer: coarse) {
+        .carousel-btn {
+          display: none;
+        }
+      }
+
+      @media (min-width: 720px) {
+        .carousel {
+          --carousel-cards: 2.18;
+          --carousel-gaps: 2;
+        }
+      }
+
+      @media (min-width: 1100px) {
+        .carousel {
+          --carousel-cards: 3.18;
+          --carousel-gaps: 3;
+        }
+      }
+
+      /* 1920×1200: keep the normal-size filter bar, fit both one-line prompt carousels. */
+      @media (min-width: 1600px) and (min-height: 1000px) {
+        #gallery {
+          padding-top: 1.15rem;
+        }
+
+        .kicker {
+          margin-bottom: 0.35rem;
+        }
+
+        .intro h1 {
+          font-size: 2.7rem;
+        }
+
+        .intro-copy {
+          margin-top: 0.45rem;
+          font-size: 1rem;
+        }
+
+        .gallery-head {
+          margin-bottom: 0.75rem;
+        }
+
+        .prompt {
+          margin-top: 0.85rem;
+        }
+
+        .prompt details {
+          margin: 0.15rem 0 0.45rem;
+        }
+
+        .carousel {
+          --carousel-gap: 1.35rem;
+          --carousel-cards: 3.28;
+          --carousel-gaps: 3;
+        }
+
+        .caption {
+          padding-top: 0.4rem;
+        }
       }
 
       .card {
@@ -309,6 +473,7 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        pointer-events: none;
         transition: transform 0.7s var(--ease);
       }
 
@@ -352,6 +517,14 @@
         color: var(--muted);
         font-size: 0.9375rem;
         font-variant-numeric: tabular-nums;
+      }
+
+      @media (min-width: 1600px) {
+        .caption span {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
       }
 
       .notice {
@@ -864,6 +1037,11 @@
       }
 
       function applyFilters() {
+        // A carousel that is still gliding would overwrite the reset below.
+        cancelAnimationFrame(carouselAnim);
+        clearTimeout(carouselSettleTimer);
+        if (carouselAnimating) setLinkedCarousels(false);
+        carouselAnimating = false;
         let visible = 0;
         for (const section of gallery.querySelectorAll(".prompt")) {
           let shown = 0;
@@ -878,15 +1056,419 @@
           const count = section.querySelector(".prompt-count");
           if (count) count.textContent = formatGenerationCount(shown);
           visible += shown;
+          if (!section.hidden) {
+            const track = section.querySelector(".grid");
+            if (track) {
+              track.scrollLeft = 0;
+              markCarouselSnapEnd(track);
+            }
+            updateCarousel(section.querySelector(".carousel"));
+          }
         }
+        applyCarouselScroll(0);
         if (filterEmpty) filterEmpty.hidden = visible > 0;
+      }
+
+      function carouselButtons() {
+        return {
+          prev: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4l-6 6 6 6" /></svg>',
+          next: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4l6 6-6 6" /></svg>',
+        };
+      }
+
+      function visibleCarouselItems(track) {
+        return [...track.querySelectorAll("li")].filter((item) => !item.hidden);
+      }
+
+      function markCarouselSnapEnd(track) {
+        const items = [...track.querySelectorAll("li")];
+        for (const item of items) item.classList.remove("is-snap-end");
+        const visible = items.filter((item) => !item.hidden);
+        if (visible.length) visible[visible.length - 1].classList.add("is-snap-end");
+      }
+
+      function updateCarousel(carousel) {
+        if (!carousel) return;
+        const track = carousel.querySelector(".grid");
+        const prev = carousel.querySelector(".carousel-prev");
+        const next = carousel.querySelector(".carousel-next");
+        const max = track.scrollWidth - track.clientWidth;
+        const scrollable = max > 2;
+        carousel.classList.toggle("is-scrollable", scrollable);
+        prev.disabled = !scrollable || track.scrollLeft <= 2;
+        next.disabled = !scrollable || track.scrollLeft >= max - 2;
+      }
+
+      let carouselSyncing = false;
+      let carouselAnimating = false;
+      let carouselAnim = 0;
+      let carouselSettleTimer = 0;
+      let carouselDrag = null;
+      let carouselDragMoved = false;
+      let carouselPointer = null;
+      // The track the user is scrolling. The others follow it, so their scroll events are ignored.
+      let carouselLead = null;
+      let carouselGoal = null;
+      let carouselVelocity = 0;
+      let carouselWheelDirection = 0;
+
+      function visibleCarouselTracks() {
+        return [...gallery.querySelectorAll(".prompt:not([hidden]) .carousel .grid")];
+      }
+
+      function carouselMaxScroll(track) {
+        return Math.max(0, track.scrollWidth - track.clientWidth);
+      }
+
+      function carouselStep(track) {
+        const items = visibleCarouselItems(track);
+        if (!items.length) return 0;
+        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+        return items[0].offsetWidth + gap;
+      }
+
+      function carouselSnapPoints(track) {
+        const items = visibleCarouselItems(track);
+        const max = carouselMaxScroll(track);
+        if (!items.length) return [0];
+        const origin = items[0].offsetLeft;
+        const points = [];
+        for (const item of items) {
+          const left = Math.max(0, item.offsetLeft - origin);
+          if (left < max - 1) points.push(left);
+        }
+        if (!points.length || Math.abs(points[points.length - 1] - max) > 1) points.push(max);
+        return points;
+      }
+
+      function nearestCarouselLeft(track, left = track.scrollLeft) {
+        const points = carouselSnapPoints(track);
+        let best = points[0];
+        for (const point of points) {
+          if (Math.abs(point - left) < Math.abs(best - left)) best = point;
+        }
+        return best;
+      }
+
+      function setLinkedCarousels(linked) {
+        for (const track of visibleCarouselTracks()) track.classList.toggle("is-linked", linked);
+      }
+
+      function applyCarouselScroll(left, source, includeSource = true) {
+        carouselSyncing = true;
+        for (const track of visibleCarouselTracks()) {
+          if (!includeSource && track === source) {
+            updateCarousel(track.closest(".carousel"));
+            continue;
+          }
+          const max = carouselMaxScroll(track);
+          const sourceMax = source ? carouselMaxScroll(source) : max;
+          const next = source && sourceMax > 0 && Math.abs(sourceMax - max) > 2 ? (left / sourceMax) * max : left;
+          track.scrollLeft = Math.max(0, Math.min(max, next));
+          updateCarousel(track.closest(".carousel"));
+        }
+        carouselSyncing = false;
+      }
+
+      function syncCarouselsFrom(source) {
+        if (carouselSyncing || carouselAnimating || !source) return;
+        applyCarouselScroll(source.scrollLeft, source, false);
+      }
+
+      // After the wheel or trackpad pauses: finish the move in the direction it was going, unless it only just passed a card.
+      function settleCarouselWheel(track) {
+        if (carouselAnimating || carouselDrag || carouselPointer || !track.clientWidth) return;
+        const left = track.scrollLeft;
+        const direction = carouselWheelDirection;
+        carouselWheelDirection = 0;
+        const slack = carouselStep(track) * 0.15;
+        const points = carouselSnapPoints(track);
+        let target = nearestCarouselLeft(track);
+        if (direction > 0) target = points.find((point) => point >= left - slack) ?? target;
+        else if (direction < 0) target = points.findLast((point) => point <= left + slack) ?? target;
+        animateCarouselsTo(target, track, 0, 0.006);
+      }
+
+      function queueWheelSettle(track) {
+        clearTimeout(carouselSettleTimer);
+        carouselSettleTimer = setTimeout(() => settleCarouselWheel(track), 150);
+      }
+
+      function carouselDragVelocity(drag) {
+        const samples = drag.samples || [];
+        if (samples.length < 2) return 0;
+        const last = samples[samples.length - 1];
+        if (performance.now() - last.t > 80) return 0;
+        let first = samples[0];
+        for (const sample of samples) {
+          if (last.t - sample.t <= 90) {
+            first = sample;
+            break;
+          }
+        }
+        const dt = last.t - first.t;
+        if (dt < 8) return 0;
+        return Math.max(-6, Math.min(6, -(last.x - first.x) / dt));
+      }
+
+      // How long (ms) a released swipe or drag keeps gliding. Higher glides further and slows down more gently.
+      const SWIPE_GLIDE = 300;
+
+      function swipeSnapTarget(track, velocity) {
+        const points = carouselSnapPoints(track);
+        const left = track.scrollLeft;
+        if (Math.abs(velocity) < 0.25) return nearestCarouselLeft(track, left);
+        const projected = left + velocity * SWIPE_GLIDE;
+        const directional =
+          velocity > 0 ? points.filter((point) => point >= left - 1) : points.filter((point) => point <= left + 1);
+        // A card too close ahead would force a hard brake, so glide on to the next one.
+        const roomy = directional.filter((point) => Math.abs(point - left) >= Math.abs(velocity) * SWIPE_GLIDE * 0.6);
+        const candidates = roomy.length ? roomy : directional.length ? directional : points;
+        let best = candidates[0];
+        for (const point of candidates) {
+          if (Math.abs(point - projected) < Math.abs(best - projected)) best = point;
+        }
+        return best;
+      }
+
+      function endCarouselDrag(track, event) {
+        if (!carouselDrag || carouselDrag.track !== track) return;
+        if (event && carouselDrag.pointerId !== event.pointerId) return;
+        const { moved, caught } = carouselDrag;
+        const cancelled = event && event.type === "pointercancel";
+        const velocity = moved && !cancelled ? carouselDragVelocity(carouselDrag) : 0;
+        track.classList.remove("is-dragging");
+        if (event) {
+          try {
+            track.releasePointerCapture(event.pointerId);
+          } catch {
+            /* Pointer capture is already released. */
+          }
+        }
+        carouselDrag = null;
+        if (!moved && !caught) {
+          setLinkedCarousels(false);
+          return;
+        }
+        // Swallow the click that ends a drag or stops a moving carousel. Touch drags do not send one.
+        carouselDragMoved = true;
+        setTimeout(() => {
+          carouselDragMoved = false;
+        }, 400);
+        animateCarouselsTo(swipeSnapTarget(track, velocity), track, velocity);
+      }
+
+      // Position over time for a critically damped spring that starts at the given speed, so motion never jolts.
+      function glideFrom(start, end, velocity, minStiffness) {
+        const offset = start - end;
+        const matching = offset ? -velocity / offset : 0;
+        const stiffness = Math.max(minStiffness, Math.min(0.03, matching));
+        const drift = velocity + stiffness * offset;
+        return (time) => end + (offset + drift * time) * Math.exp(-stiffness * time);
+      }
+
+      // Velocity is the speed (px/ms) to start from. A higher stiffness arrives sooner.
+      function animateCarouselsTo(target, source, velocity = 0, stiffness = 0.0045) {
+        cancelAnimationFrame(carouselAnim);
+        clearTimeout(carouselSettleTimer);
+        const tracks = visibleCarouselTracks();
+        if (!tracks.length) return;
+        const lead = source && tracks.includes(source) ? source : tracks[0];
+        const max = carouselMaxScroll(lead);
+        const end = nearestCarouselLeft(lead, Math.max(0, Math.min(max, target)));
+        const start = lead.scrollLeft;
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        setLinkedCarousels(true);
+        if (reduceMotion || Math.abs(end - start) < 1) {
+          applyCarouselScroll(end, lead);
+          setLinkedCarousels(false);
+          carouselAnimating = false;
+          return;
+        }
+        carouselAnimating = true;
+        carouselWheelDirection = 0;
+        carouselGoal = { lead, end };
+        carouselVelocity = velocity;
+        const started = performance.now();
+        const glide = glideFrom(start, end, velocity, stiffness);
+        let last = { left: start, elapsed: 0 };
+        const frame = (now) => {
+          const elapsed = Math.max(0, now - started);
+          const left = glide(elapsed);
+          const moving =
+            elapsed < 3000 && (elapsed < 50 || Math.abs(end - left) > 0.5 || Math.abs(left - last.left) > 0.5);
+          if (elapsed > last.elapsed) carouselVelocity = (left - last.left) / (elapsed - last.elapsed);
+          last = { left, elapsed };
+          applyCarouselScroll(left, lead);
+          if (moving) {
+            carouselAnim = requestAnimationFrame(frame);
+            return;
+          }
+          applyCarouselScroll(end, lead);
+          setLinkedCarousels(false);
+          carouselAnimating = false;
+        };
+        carouselAnim = requestAnimationFrame(frame);
+      }
+
+      function scrollCarousel(carousel, direction) {
+        const track = carousel.querySelector(".grid");
+        const items = visibleCarouselItems(track);
+        if (!items.length) return;
+        const step = carouselStep(track);
+        const page = Math.max(1, Math.round(track.clientWidth / step));
+        // Clicking again mid-glide continues from where it was heading, at its current speed.
+        const gliding = carouselAnimating && carouselGoal.lead === track;
+        const from = gliding ? carouselGoal.end : nearestCarouselLeft(track);
+        animateCarouselsTo(from + direction * step * page, track, gliding ? carouselVelocity : 0, 0.008);
+      }
+
+      function createCarousel(entries, title) {
+        const icons = carouselButtons();
+        const track = element("ul", { className: "grid" }, ...entries.map(createCard));
+        track.tabIndex = 0;
+        track.setAttribute("aria-label", `${title} generations`);
+        const prev = element("button", { className: "carousel-btn carousel-prev", type: "button", innerHTML: icons.prev });
+        const next = element("button", { className: "carousel-btn carousel-next", type: "button", innerHTML: icons.next });
+        prev.setAttribute("aria-label", `Previous ${title} scenes`);
+        next.setAttribute("aria-label", `Next ${title} scenes`);
+        const carousel = element("div", { className: "carousel" }, prev, track, next);
+        const onScroll = () => {
+          updateCarousel(carousel);
+          if (carouselSyncing || carouselAnimating || carouselDrag) return;
+          if (carouselLead && carouselLead !== track && visibleCarouselTracks().includes(carouselLead)) return;
+          setLinkedCarousels(true);
+          syncCarouselsFrom(track);
+          if (!carouselPointer) queueWheelSettle(track);
+        };
+        prev.addEventListener("click", () => scrollCarousel(carousel, -1));
+        next.addEventListener("click", () => scrollCarousel(carousel, 1));
+        track.addEventListener("scroll", onScroll, { passive: true });
+        track.addEventListener("scrollend", () => {
+          if (carouselAnimating || carouselDrag || carouselPointer) return;
+          if (carouselLead && carouselLead !== track && visibleCarouselTracks().includes(carouselLead)) return;
+          queueWheelSettle(track);
+        });
+        const takeLead = () => {
+          carouselLead = track;
+        };
+        track.addEventListener(
+          "wheel",
+          (event) => {
+            if (carouselDrag || (!event.deltaX && !event.shiftKey)) return;
+            takeLead();
+            if (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+            // The wheel takes over from a running glide.
+            cancelAnimationFrame(carouselAnim);
+            carouselAnimating = false;
+            carouselWheelDirection = Math.sign(event.deltaX || event.deltaY);
+            setLinkedCarousels(true);
+            queueWheelSettle(track);
+          },
+          { passive: true },
+        );
+        track.addEventListener("focusin", takeLead);
+        track.addEventListener("pointerdown", (event) => {
+          if (!event.isPrimary) return;
+          takeLead();
+          carouselPointer = { track, pointerId: event.pointerId, type: event.pointerType };
+          clearTimeout(carouselSettleTimer);
+          if (event.button !== 0) return;
+          cancelAnimationFrame(carouselAnim);
+          // In the last few pixels it already looks still, so a tap there should open the card.
+          const caught = carouselAnimating && Math.abs(carouselGoal.end - carouselGoal.lead.scrollLeft) > 12;
+          carouselAnimating = false;
+          carouselDragMoved = false;
+          carouselDrag = {
+            track,
+            caught,
+            touch: event.pointerType !== "mouse",
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startScroll: track.scrollLeft,
+            moved: false,
+            samples: [{ x: event.clientX, t: performance.now() }],
+          };
+          setLinkedCarousels(true);
+        });
+        const onPointerMove = (event) => {
+          if (!carouselDrag || carouselDrag.track !== track || carouselDrag.pointerId !== event.pointerId) return;
+          if (!carouselDrag.moved && Math.abs(event.clientX - carouselDrag.startX) < 6) return;
+          if (!carouselDrag.moved) {
+            carouselDrag.moved = true;
+            // Start from here, so the browser's own touch threshold does not make the cards jump.
+            if (carouselDrag.touch) carouselDrag.startX = event.clientX;
+            track.classList.add("is-dragging");
+            try {
+              track.setPointerCapture(event.pointerId);
+            } catch {
+              /* Some environments do not allow capture for this pointer. */
+            }
+          }
+          event.preventDefault();
+          const now = performance.now();
+          carouselDrag.samples.push({ x: event.clientX, t: now });
+          while (carouselDrag.samples.length > 2 && now - carouselDrag.samples[0].t > 120) {
+            carouselDrag.samples.shift();
+          }
+          track.scrollLeft = carouselDrag.startScroll - (event.clientX - carouselDrag.startX);
+          syncCarouselsFrom(track);
+        };
+        track.addEventListener("pointermove", onPointerMove);
+        addEventListener("pointermove", onPointerMove);
+        const onPointerEnd = (event) => {
+          if (carouselPointer && carouselPointer.pointerId === event.pointerId) carouselPointer = null;
+          endCarouselDrag(track, event);
+        };
+        track.addEventListener("pointerup", onPointerEnd);
+        track.addEventListener("pointercancel", onPointerEnd);
+        addEventListener("pointerup", onPointerEnd);
+        addEventListener("pointercancel", onPointerEnd);
+        track.addEventListener(
+          "click",
+          (event) => {
+            if (!carouselDragMoved) return;
+            event.preventDefault();
+            event.stopPropagation();
+            carouselDragMoved = false;
+          },
+          true,
+        );
+        track.addEventListener("dragstart", (event) => event.preventDefault());
+        track.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            scrollCarousel(carousel, 1);
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            scrollCarousel(carousel, -1);
+          }
+        });
+        let width = innerWidth;
+        addEventListener("resize", () => {
+          // Phones also resize when the address bar slides away. That must not stop a glide.
+          if (innerWidth === width) return;
+          width = innerWidth;
+          cancelAnimationFrame(carouselAnim);
+          carouselAnimating = false;
+          updateCarousel(carousel);
+          const first = visibleCarouselTracks()[0];
+          if (!first) return;
+          syncCarouselsFrom(first);
+          queueWheelSettle(first);
+        });
+        markCarouselSnapEnd(track);
+        requestAnimationFrame(() => updateCarousel(carousel));
+        return carousel;
       }
 
       function renderGallery() {
         renderFilters();
 
         for (const section of sections) {
-          const entries = scenes.filter((scene) => scene.prompt === section.id);
+          const entries = scenes
+            .filter((scene) => scene.prompt === section.id)
+            .sort((a, b) => modelOptions.indexOf(a.model) - modelOptions.indexOf(b.model));
           if (!entries.length) continue;
 
           const node = element(
@@ -901,7 +1483,7 @@
           );
           node.dataset.prompt = section.id;
           if (section.text) node.append(createPromptBlock(section.text));
-          node.append(element("ul", { className: "grid" }, ...entries.map(createCard)));
+          node.append(createCarousel(entries, section.title));
           gallery.append(node);
         }
 
@@ -1004,7 +1586,8 @@
           const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
           if (card && !card.closest("li")?.hidden) {
             card.focus({ preventScroll: true });
-            card.scrollIntoView({ block: "nearest" });
+            card.scrollIntoView({ block: "nearest", inline: "nearest" });
+            syncCarouselsFrom(card.closest(".grid"));
           }
         }
       }
