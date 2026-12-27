@@ -48,6 +48,8 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
 | Composer 2.5 | - | 200K | ~26.5K |
+| Grok 4.6 | high | 256K | ~117.1K |
+| Grok 4.7 | high | 256K | ~152.2K |
 | GPT-6 | - | - | - |
 | GPT-6.3 Astra | extra high | 258K | ~168.7K |
 | Muse Glimmer 1.5 | - | 131K | ~92K |
