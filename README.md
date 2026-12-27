@@ -58,6 +58,12 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Claude Opus 5.6 | extra high | 400K | ~125.2K |
 | GPT-6.2 Sol | - | 475K | ~96.5K |
 
+## City usage
+
+| Model | Effort | Context size | Tokens used |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 | extra high | 400K | ~180.4K |
+
 ## Dragon prompt
 
 ```text
@@ -73,4 +79,277 @@ Create a cinematic 3D scene in Three.js featuring a moon stag with glowing antle
 through a magical forest. Bring the stag to life with expressive motion, and use lighting
 and camerawork to tell a short visual story. Make it visually stunning, with one
 unforgettable cinematic moment. The scenery, mood, and choreography are yours to invent.
+```
+
+## City prompt
+```text
+You are an award-winning film director, cinematographer, 3D environment artist, sound designer and senior Three.js developer.
+
+Your mission is to create an exceptionally beautiful, emotionally engaging, cinematic short-film experience using Three.js.
+
+This is not a conventional 3D scene, game or technical demonstration.
+
+You are creating an interactive cinematic experience that combines the visual quality of a high-budget science-fiction film with the technical capabilities of a real-time 3D application.
+
+# PROJECT TITLE: THE LAST LIGHT
+
+Tagline: A journey through a forgotten world.
+
+## 1. THE STORY
+
+Create an abandoned futuristic metropolis, decades after humanity has disappeared.
+
+The city is enormous, atmospheric and hauntingly beautiful.
+
+Rain falls on empty streets. Neon signs flicker between abandoned skyscrapers. Vegetation slowly reclaims the architecture.
+
+A small autonomous robot wanders through this forgotten world.
+
+It discovers an old holographic recording showing a human family.
+
+For a brief moment, the robot encounters something resembling human emotion.
+
+The film concludes as sunlight breaks through the clouds, illuminating the abandoned city.
+
+The central theme is memory, loneliness, hope and the persistence of life.
+
+Tell this story visually, without relying on dialogue or explanatory text.
+
+## 2. CINEMATIC FILM SEQUENCE
+
+Create a fully choreographed cinematic sequence lasting approximately 90–120 seconds.
+
+Divide the film into seven chapters:
+
+CHAPTER 1 — THE AWAKENING
+Begin with a breathtaking aerial view of the abandoned metropolis.
+
+Slowly descend towards the city.
+
+CHAPTER 2 — THE SILENCE
+Move through empty streets.
+
+Show abandoned vehicles, rain-covered surfaces, flickering signs and vegetation reclaiming the architecture.
+
+CHAPTER 3 — THE WANDERER
+Introduce a small, visually expressive autonomous robot.
+
+Follow its journey through the environment.
+
+CHAPTER 4 — THE DISCOVERY
+The robot discovers an illuminated window in an abandoned building.
+
+Slowly approach the window.
+
+CHAPTER 5 — THE MEMORY
+Reveal an old holographic recording of a human family.
+
+Use subtle holographic interference, soft illumination and carefully composed camera framing.
+
+This should be the emotional centre of the film.
+
+CHAPTER 6 — THE REVELATION
+The camera gradually rises above the city.
+
+Reveal the extraordinary scale of the abandoned metropolis.
+
+CHAPTER 7 — THE LAST LIGHT
+The atmosphere changes.
+
+The clouds begin to open. Warm sunlight illuminates the skyscrapers.
+
+End with a breathtaking cinematic wide shot.
+
+Hold the final composition for several seconds.
+
+## 3. CINEMATOGRAPHY
+
+Treat the camera as a professional film camera.
+
+Implement:
+
+- Slow cinematic dolly movements.
+- Smooth tracking shots.
+- Carefully choreographed crane movements.
+- Aerial establishing shots.
+- Atmospheric wide-angle compositions.
+- Intimate close-ups.
+- Controlled depth of field.
+- Natural camera acceleration and deceleration.
+- Carefully timed transitions.
+
+Avoid mechanical or robotic camera movements.
+
+Every shot should have a clear artistic purpose.
+
+The cinematic sequence must play automatically.
+
+## 4. VISUAL QUALITY
+
+Aim for exceptionally high visual quality.
+
+Implement:
+
+- Detailed futuristic architecture.
+- Realistic wet surfaces.
+- Reflective puddles.
+- Sophisticated material variation.
+- Atmospheric fog.
+- Cinematic lighting.
+- Neon illumination.
+- Volumetric-looking light effects.
+- Dynamic shadows.
+- Realistic vegetation.
+- Animated holograms.
+- Floating atmospheric particles.
+- Rain with convincing depth and motion.
+
+Use physically based materials and appropriate post-processing.
+
+Use procedural textures and shaders wherever external assets are unavailable.
+
+Avoid the visual appearance of a basic Three.js demonstration.
+
+## 5. MUSIC AND SOUND DESIGN
+
+Create an integrated cinematic audio experience.
+
+Use an original melancholic orchestral and ambient soundtrack.
+
+Musical progression:
+
+- Opening: atmospheric drones and distant piano.
+- Exploration: subtle piano and ambient strings.
+- Discovery: gradually increasing emotional intensity.
+- Memory: intimate piano and emotional strings.
+- Finale: cinematic orchestral crescendo.
+- Ending: soft sustained piano and atmospheric ambience.
+
+Include environmental sound effects:
+
+- Rain.
+- Wind.
+- Electrical interference.
+- Distant mechanical sounds.
+- Robot movement.
+- Atmospheric city ambience.
+
+Synchronize audio with the cinematic timeline.
+
+Implement volume controls and mute functionality.
+
+Use available audio assets where possible. If audio assets are unavailable, provide procedural sound design or clear asset integration points. Do not pretend that nonexistent audio files are working.
+
+## 6. INTERACTIVE DIRECTOR MODE
+
+Create a second experience called DIRECTOR MODE.
+
+The user must be able to interrupt the cinematic sequence and explore the environment.
+
+Provide the following viewpoints:
+
+1. Aerial City View.
+2. Street Level.
+3. Robot Follow Camera.
+4. Memory Discovery.
+5. Rooftop Panorama.
+6. Sunrise Finale.
+
+Implement smooth transitions between viewpoints.
+
+Allow the user to return to Cinematic Mode at any time.
+
+The environment, animations and soundtrack should continue operating when viewpoints change.
+
+## 7. USER INTERFACE
+
+Create an elegant, minimalist cinematic interface.
+
+Opening screen:
+- Full-screen 3D background.
+- Film title.
+- Short subtitle.
+- Play Film button.
+- Sound indicator.
+
+Playback controls:
+- Play and pause.
+- Timeline.
+- Chapter selection.
+- Volume control.
+- Director Mode.
+
+Director Mode:
+- Viewpoint selection.
+- Return to cinematic sequence.
+- Reset camera.
+
+Use refined typography, subtle transitions and understated controls.
+
+The interface must never compete visually with the film.
+
+## 8. TECHNICAL IMPLEMENTATION
+
+Use Three.js and modern JavaScript.
+
+Requirements:
+
+- Complete runnable implementation.
+- Properly structured code.
+- Reusable components.
+- Efficient geometry and materials.
+- Instanced rendering where appropriate.
+- Optimized lighting and shadows.
+- Responsive rendering.
+- Smooth animation.
+- Synchronized camera and audio timelines.
+- Proper resource management.
+- No unnecessary draw calls.
+- Graceful handling of missing assets.
+- Compatibility with modern desktop browsers.
+
+The experience should maintain stable performance.
+
+## 9. ARTISTIC DIRECTION
+
+The visual language should combine:
+
+- Blade Runner 2049.
+- Arrival.
+- The atmospheric storytelling of science-fiction cinema.
+- High-end architectural visualization.
+- Premium cinematic game environments.
+
+Create an original artistic interpretation.
+
+Prioritize emotional storytelling over visual spectacle.
+
+The environment should feel believable, enormous, lonely and beautiful.
+
+## 10. FINAL QUALITY REQUIREMENTS
+
+The final result must feel like a professionally directed science-fiction short film.
+
+It must not look like a collection of unrelated 3D objects.
+
+Camera, music, lighting, animation and environmental storytelling must work together.
+
+Do not simplify the experience into a static scene.
+
+Do not substitute descriptions or pseudocode for implementation.
+
+Build the complete experience.
+
+Before delivering, test the implementation and ensure that:
+
+- The film plays from beginning to end.
+- All camera transitions work.
+- Audio controls work.
+- Director Mode works.
+- All viewpoints are accessible.
+- The animations remain functional.
+- The experience is responsive.
+- No critical runtime errors occur.
+
+Your objective is to create an emotionally memorable cinematic experience that demonstrates the full creative and technical capabilities of an advanced AI model.
 ```
