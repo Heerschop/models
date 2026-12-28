@@ -75,6 +75,21 @@ A moon stag with glowing antlers moving through a magical forest.
 
 <details>
 <summary>Show prompt</summary>
+## City usage
+
+| Model | Effort | Context size | Tokens used |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 | extra high | 400K | ~180.4K |
+
+## Dragon prompt
+
+```text
+Create a cinematic, fully animated 3D dragon in Three.js, flying through an immersive
+environment. Use realistic wing movement, smooth flight physics, detailed textures, dynamic
+camera movement, beautiful cinematic lighting and make the scene visually stunning.
+```
+
+## Forest prompt
 
 ```text
 Create a cinematic 3D scene in Three.js featuring a moon stag with glowing antlers moving
@@ -96,6 +111,7 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 <details>
 <summary>Show prompt</summary>
 
+## City prompt
 ```text
 You are an award-winning film director, cinematographer, 3D environment artist, sound designer and senior Three.js developer.
 
