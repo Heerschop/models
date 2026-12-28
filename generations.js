@@ -297,6 +297,11 @@ Before delivering, test the implementation and ensure that:
 
 Your objective is to create an emotionally memorable cinematic experience that demonstrates the full creative and technical capabilities of an advanced AI model.`,
     },
+    {
+      id: "mantion",
+      title: "Mansion",
+      text: "Create a visually breathtaking, cinematic 3D experience in Three.js about a lost soul wandering through an ancient, abandoned mansion, searching for peace and salvation. Blend haunting beauty, subtle horror, deep emotion, atmospheric lighting, immersive sound design, and an evocative musical score. Make it feel like a mysterious, melancholic dream caught between life and death. Push visual fidelity, cinematic storytelling, and creative freedom to their absolute limits.",
+    },
   ],
 
   generations: [
@@ -321,5 +326,6 @@ Your objective is to create an emotionally memorable cinematic experience that d
     { model: "Muse Glimmer 1.5", prompt: "forest", context: "131K", tokens: "~92K", date: "2026-12-24" },
     { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "city", effort: "extra high", context: "400K", tokens: "~180.4K", date: "2026-12-27" },
+    { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
   ],
 };

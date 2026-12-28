@@ -28,7 +28,9 @@ python3 -m http.server 8080
 
 Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
 
-## Dragon usage
+## Dragon
+
+A cinematic Three.js dragon flying through an immersive environment.
 
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
@@ -43,7 +45,20 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Claude Opus 5.6 | high | - | - |
 | GPT-6.2 Sol | extra high | 475K | ~91.9K |
 
-## Forest usage
+<details>
+<summary>Show prompt</summary>
+
+```text
+Create a cinematic, fully animated 3D dragon in Three.js, flying through an immersive
+environment. Use realistic wing movement, smooth flight physics, detailed textures, dynamic
+camera movement, beautiful cinematic lighting and make the scene visually stunning.
+```
+
+</details>
+
+## Forest
+
+A moon stag with glowing antlers moving through a magical forest.
 
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
@@ -58,6 +73,8 @@ Only `model` and `prompt` are required. Set `entry` if the scene's page isn't ca
 | Claude Opus 5.6 | extra high | 400K | ~125.2K |
 | GPT-6.2 Sol | - | 475K | ~96.5K |
 
+<details>
+<summary>Show prompt</summary>
 ## City usage
 
 | Model | Effort | Context size | Tokens used |
@@ -80,6 +97,19 @@ through a magical forest. Bring the stag to life with expressive motion, and use
 and camerawork to tell a short visual story. Make it visually stunning, with one
 unforgettable cinematic moment. The scenery, mood, and choreography are yours to invent.
 ```
+
+</details>
+
+## City
+
+An abandoned futuristic metropolis, told as a short cinematic film.
+
+| Model | Effort | Context size | Tokens used |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 | extra high | 400K | ~180.4K |
+
+<details>
+<summary>Show prompt</summary>
 
 ## City prompt
 ```text
@@ -353,3 +383,22 @@ Before delivering, test the implementation and ensure that:
 
 Your objective is to create an emotionally memorable cinematic experience that demonstrates the full creative and technical capabilities of an advanced AI model.
 ```
+
+</details>
+
+## Mansion
+
+A lost soul wandering through an ancient, abandoned mansion.
+
+| Model | Effort | Context size | Tokens used |
+| --- | --- | --- | --- |
+| Claude Opus 5.6 | extra high | 400K | ~325.1K |
+
+<details>
+<summary>Show prompt</summary>
+
+```text
+Create a visually breathtaking, cinematic 3D experience in Three.js about a lost soul wandering through an ancient, abandoned mansion, searching for peace and salvation. Blend haunting beauty, subtle horror, deep emotion, atmospheric lighting, immersive sound design, and an evocative musical score. Make it feel like a mysterious, melancholic dream caught between life and death. Push visual fidelity, cinematic storytelling, and creative freedom to their absolute limits.
+```
+
+</details>
