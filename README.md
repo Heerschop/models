@@ -393,12 +393,34 @@ A lost soul wandering through an ancient, abandoned mansion.
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~325.1K |
+| GPT-6.3 Astra | extra high | 258K | ~170.5K |
 
 <details>
 <summary>Show prompt</summary>
 
 ```text
 Create a visually breathtaking, cinematic 3D experience in Three.js about a lost soul wandering through an ancient, abandoned mansion, searching for peace and salvation. Blend haunting beauty, subtle horror, deep emotion, atmospheric lighting, immersive sound design, and an evocative musical score. Make it feel like a mysterious, melancholic dream caught between life and death. Push visual fidelity, cinematic storytelling, and creative freedom to their absolute limits.
+```
+
+</details>
+
+## Unlimited
+
+An original cinematic Three.js scene, made with complete creative freedom.
+
+| Model | Effort | Context size | Tokens used |
+| --- | --- | --- | --- |
+| GPT-6.3 Astra | extra high | 258K | ~150.7K |
+
+<details>
+<summary>Show prompt</summary>
+
+```text
+Create an extraordinary, visually breathtaking cinematic 3D experience using Three.js. Take complete creative freedom over the concept, world, atmosphere, composition, and artistic direction. Surprise me with something truly original, beautiful, immersive, and unforgettable.
+
+Aim for the visual quality of a big-budget cinematic masterpiece, with stunning environments, sophisticated lighting, realistic materials, atmospheric effects, intricate details, and fluid animations. Make every element feel intentional, alive, and artistically exceptional.
+
+Push creativity and visual fidelity to the absolute limit. Don't settle for something ordinary. Create something that makes people stop, stare, and say WOW.
 ```
 
 </details>

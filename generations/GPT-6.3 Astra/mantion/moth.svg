@@ -1,0 +1,20 @@
+<svg viewBox="-70 -54 140 114" fill="none" stroke="#e1c08b" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <g id="wing">
+      <path d="M3-2C15-19 41-15 60-29 59-15 57-10 50-7 49-2 46 2 38 3 35 8 28 8 21 7 11 6 9 2 3-2Z" fill="#c69b58" fill-opacity=".09"/>
+      <path d="M5-2C21-10 42-7 60-29M50-7C38-3 19-4 4-2M38 3Q23 3 5-2M3 0C11 4 22 9 31 8Q34 16 27 17 26 23 19 21 12 26 8 16Z" />
+      <path d="M7 5C16 9 21 8 27 17M7 4Q13 14 19 21M13 18Q18 20 21 16M5 0Q12 17 11 26 15 24 16 21M23 7Q28 10 29 13M4-5C17-22 40-15 58-28M37-13Q45-13 50-18M39-1L44-2M53-15L51-12" stroke-width=".75"/>
+      <path d="M2-6Q5-17 14-21M3 1Q7 17 12 19M23-10Q28-14 32-11 27-9 23-10Z" />
+      <circle cx="26" cy="3" r="1"/><circle cx="17" cy="13" r="1.8"/><circle cx="15" cy="-22" r=".8"/>
+      <path d="M4-3q13-8 22-4Q13-6 4-3M4-1Q24 1 33 4 17 4 4-1" fill="#e1c08b" stroke="none"/>
+      <path d="M22-24l1.5-2.5L22-29l-1.5 2.5Z" fill="#e1c08b" stroke-width=".5"/>
+      <circle cx="34" cy="-25" r=".7"/><circle cx="41" cy="10" r=".6"/>
+    </g>
+  </defs>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+  <path d="M0-51V-34M-3-39 0-45 3-39 0-33Z" fill="#e1c08b" stroke-width=".5"/>
+  <path d="M-7-32a7.5 7.5 0 0014 0 7.2 7.2 0 11-14 0Z" fill="#e1c08b" stroke-width=".5"/>
+  <circle cy="-11" r="1"/>
+  <path d="M0-7Q6-4 0 19-6-4 0-7ZM0 24V52M0 30 3 36 0 42-3 36Z" fill="#e1c08b" stroke-width=".8"/>
+  <circle cy="55" r=".9"/>
+</svg>
