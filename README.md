@@ -410,6 +410,7 @@ An original cinematic Three.js scene, made with complete creative freedom.
 
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
+| Claude Opus 5.6 | extra high | 400K | ~280.8K |
 | GPT-6.3 Astra | extra high | 258K | ~150.7K |
 
 <details>

@@ -337,6 +337,7 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "Claude Opus 5.6", prompt: "city", effort: "extra high", context: "400K", tokens: "~180.4K", date: "2026-12-27" },
     { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "mantion", effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
+    { model: "Claude Opus 5.6", prompt: "unlimited", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "unlimited", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
   ],
 };
