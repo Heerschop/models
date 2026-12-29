@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#061418"/>
+  <meta name="description" content="The Last Light. A journey through a forgotten world. An interactive short film in seven chapters."/>
+  <link rel="icon" href="./mark.svg" />
+  <title>The Last Light — An Interactive Short Film</title>
+  <script type="module" crossorigin src="./assets/index-pAoyXXkh.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-gYiNO_AL.css">
+</head>
+<body data-mode="home">
+  <svg width="0" height="0" class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.5q0-2.7 2.4-1.3l13 7.3q2.4 1.4 0 2.9l-13 7.4Q5 22 5 19.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 4v16m9-16v16" stroke-width="4"/></symbol>
+    <symbol id="director" viewBox="0 0 24 24"><path d="M3 9V5.2Q3 4 4.2 4H8m8 0h3.8Q21 4 21 5.2V9m0 6v3.8q0 1.2-1.2 1.2H16M8 20H4.2Q3 20 3 18.8V15"/><circle cx="12" cy="12" r="3.6"/></symbol>
+    <symbol id="chapters" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></symbol>
+    <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="exitfull" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 15a2 2 0 0 1 2-2h1q1 0 1 1v6q0 1-1 1H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-1q-1 0-1 1v6q0 1 1 1h1a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.7V12l3.6 2.4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m11 5-7 7 7 7M4 12h16"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 1.1 5M3 4v7h7"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0q2.5 3 0 6m3-9q5 6 0 12"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+  </svg>
+  <canvas id="screen" aria-label="The Last Light, an animated short film"></canvas>
+  <div id="matte"></div>
+  <header class="chrome">
+    <div class="brand"><img src="./mark.svg" alt=""/>Lumen</div>
+    <button class="in-film micro" id="home"><svg><use href="#left"/></svg>Title Screen</button>
+    <div class="tools">
+      <button id="sound" class="micro" aria-pressed="true" title="Toggle sound (M)">
+        <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="soundLabel">Sound On</span>
+      </button>
+      <span class="divider"></span>
+      <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)"><svg><use href="#full"/></svg></button>
+    </div>
+  </header>
+  <main id="title">
+    <div class="eyebrow micro">An interactive short film</div>
+    <h1>The Last Light</h1>
+    <p>A journey through a forgotten world.</p>
+    <div class="actions">
+      <button id="start" class="pill primary"><svg><use href="#play"/></svg>Play Film</button>
+      <button id="explore" class="pill"><svg><use href="#director"/></svg>Director Mode</button>
+    </div>
+  </main>
+  <footer>
+    <div class="meta">
+      <button id="browse" class="micro"><svg><use href="#chapters"/></svg>Chapters<svg class="chev"><use href="#chevron"/></svg></button>
+      <span class="divider"></span>
+      <span class="time"><svg><use href="#clock"/></svg>01:48</span>
+    </div>
+    <div class="hint"><svg><use href="#headphones"/></svg>Headphones recommended</div>
+  </footer>
+  <div class="in-film chrome" id="player">
+    <div id="seek"><div id="ticks"></div><input id="timeline" type="range" min="0" max="108" step="0.05" value="0" aria-label="Film timeline"/><output id="peek"></output></div>
+    <div class="bar">
+      <button id="toggle" aria-label="Pause" title="Play or pause (Space)"><svg><use href="#pause"/></svg></button>
+      <span class="time" id="timer"><span id="elapsed">00:00</span><span class="duration"> / 01:48</span></span>
+      <button id="chapter" title="Chapters (C)"><svg><use href="#chapters"/></svg><span></span><svg class="chev"><use href="#chevron"/></svg></button>
+      <div id="volumeGroup">
+        <button id="mute" aria-label="Mute"><svg><use href="#volume"/></svg></button>
+        <input type="range" id="volumeSlider" min="0" max="100" step="1" value="80" aria-label="Volume"/>
+      </div>
+      <button class="pill mini" id="switch"><svg><use href="#director"/></svg><span>Director Mode</span></button>
+    </div>
+  </div>
+  <aside id="directorTools">
+    <div class="micro"><svg><use href="#director"/></svg> Director Mode</div>
+    <div class="viewButtons">
+      <button id="views" class="pill mini"><span></span><svg class="chev"><use href="#chevron"/></svg></button>
+      <button id="recenter" aria-label="Reset camera" title="Reset camera (R)" class="pill mini"><svg><use href="#reset"/></svg></button>
+    </div>
+    <div class="guide">Drag to look around · Scroll to zoom</div>
+  </aside>
+  <div class="shade" hidden></div>
+  <section id="menu" role="dialog" aria-modal="true" aria-labelledby="menuHeading" hidden>
+    <div><h2 class="micro" id="menuHeading"></h2><button aria-label="Close menu" id="dismiss"><svg><use href="#close"/></svg></button></div>
+    <nav></nav>
+  </section>
+  <section id="end">
+    <div class="eyebrow micro">The End</div>
+    <div class="actions">
+      <button class="pill primary" id="replay"><svg><use href="#reset"/></svg>Replay Film</button>
+      <button class="pill" id="back"><svg><use href="#left"/></svg>Title Screen</button>
+    </div>
+  </section>
+  <div role="status" id="notice"></div>
+  <noscript>Enable JavaScript to watch The Last Light.</noscript>
+</body>
+</html>
