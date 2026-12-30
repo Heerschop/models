@@ -5,7 +5,7 @@
 //   3. Add an entry to `generations` below
 //
 // Required: model, prompt (both match the folder names).
-// Optional: effort, context, tokens, conversation, date,
+// Optional: effort, context, tokens, date,
 //           entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
 // Models appear in the order they are first listed here, best to worst by LMArena WebDev score (23 Dec 2026).
@@ -303,8 +303,8 @@ Your objective is to create an emotionally memorable cinematic experience that d
       text: "Create a visually breathtaking, cinematic 3D experience in Three.js about a lost soul wandering through an ancient, abandoned mansion, searching for peace and salvation. Blend haunting beauty, subtle horror, deep emotion, atmospheric lighting, immersive sound design, and an evocative musical score. Make it feel like a mysterious, melancholic dream caught between life and death. Push visual fidelity, cinematic storytelling, and creative freedom to their absolute limits.",
     },
     {
-      id: "unlimited",
-      title: "Unlimited",
+      id: "freedom",
+      title: "Freedom",
       text: `Create an extraordinary, visually breathtaking cinematic 3D experience using Three.js. Take complete creative freedom over the concept, world, atmosphere, composition, and artistic direction. Surprise me with something truly original, beautiful, immersive, and unforgettable.
 
 Aim for the visual quality of a big-budget cinematic masterpiece, with stunning environments, sophisticated lighting, realistic materials, atmospheric effects, intricate details, and fluid animations. Make every element feel intentional, alive, and artistically exceptional.
@@ -320,10 +320,10 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "GPT-6.2 Sol", prompt: "dragon", effort: "extra high", context: "475K", tokens: "~91.9K", date: "2026-12-24" },
     { model: "GPT-6", prompt: "dragon", entry: "wyrm_dragon_threejs.html", date: "2026-12-23" },
     { model: "Muse Wonder", prompt: "dragon", entry: "dragonflight.html", date: "2026-12-23" },
-    { model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", conversation: "403 messages, ~95.1K", date: "2026-12-22" },
-    { model: "Grok 4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", conversation: "388 messages, ~110.2K", date: "2026-12-22" },
+    { model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", date: "2026-12-22" },
+    { model: "Grok 4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", date: "2026-12-22" },
     { model: "Muse Glimmer 1.5", prompt: "dragon", context: "131K", date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", conversation: "42 messages, ~12.3K", date: "2026-12-22" },
+    { model: "Composer 2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", date: "2026-12-22" },
     { model: "GPT-6.3 Astra", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", date: "2026-12-23" },
     { model: "Claude Opus 5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", date: "2026-12-22" },
@@ -336,10 +336,13 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "city", effort: "extra high", context: "400K", tokens: "~547.4K", date: "2026-12-27" },
     { model: "GPT-6.3 Astra", prompt: "city", effort: "extra high", context: "258K", tokens: "~184.8K", date: "2026-12-29" },
+    { model: "GPT-6.2 Sol", prompt: "city", effort: "extra high", context: "475K", tokens: "~113.1K", date: "2026-12-29" },
     { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "mantion", effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
-    { model: "Claude Opus 5.6", prompt: "unlimited", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "unlimited", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
-    { model: "GPT-6.2 Sol", prompt: "unlimited", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
+    { model: "GPT-6.2 Sol", prompt: "mantion", effort: "extra high", context: "475K", tokens: "~109.2K", date: "2026-12-30" },
+    { model: "Claude Opus 5.6", prompt: "freedom", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "freedom", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
+    { model: "Claude Opus 5.5", prompt: "freedom", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
+    { model: "GPT-6.2 Sol", prompt: "freedom", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
   ],
 };

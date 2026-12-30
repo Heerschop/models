@@ -1,10 +1,10 @@
-# models
+# Aivora
 
 Side-by-side comparison of AI coding models. Each model gets the same prompt with no extra instructions; the generated projects are stored and reviewed against each other. Effort is listed with each run.
 
-[![A red dragon flying over water past a rocky cliff, from the Claude Opus 5.6 scene.](preview.jpg)](https://heerschop.github.io/models/)
+[![Five Claude Opus 5.6 scenes in rotation: a red dragon, a stag with glowing antlers, a robot in a city, a needle and red thread, and a snowy mansion.](preview.gif)](https://aivora.dev/)
 
-Open the live gallery at <https://heerschop.github.io/models/>.
+Open the live gallery at <https://aivora.dev/>.
 
 Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
@@ -23,7 +23,7 @@ python3 -m http.server 8080
 3. Add an entry to `generations` in `generations.js`:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", conversation: "403 messages, ~95.1K" },
+{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
 Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
@@ -95,6 +95,7 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~547.4K |
 | GPT-6.3 Astra | extra high | 258K | ~184.8K |
+| GPT-6.2 Sol | extra high | 475K | ~113.1K |
 
 <details>
 <summary>Show prompt</summary>
@@ -382,6 +383,7 @@ A lost soul wandering through an ancient, abandoned mansion.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~325.1K |
 | GPT-6.3 Astra | extra high | 258K | ~170.5K |
+| GPT-6.2 Sol | extra high | 475K | ~109.2K |
 
 <details>
 <summary>Show prompt</summary>
@@ -392,7 +394,7 @@ Create a visually breathtaking, cinematic 3D experience in Three.js about a lost
 
 </details>
 
-## Unlimited
+## Freedom
 
 An original cinematic Three.js scene, made with complete creative freedom.
 
@@ -400,6 +402,7 @@ An original cinematic Three.js scene, made with complete creative freedom.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~280.8K |
 | GPT-6.3 Astra | extra high | 258K | ~150.7K |
+| Claude Opus 5.5 | high | 400K | ~213.5K |
 | GPT-6.2 Sol | extra high | 475K | ~77.4K |
 
 <details>

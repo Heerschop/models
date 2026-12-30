@@ -1,4 +1,4 @@
-# Claude Opus 5.6 · unlimited
+# GPT-6.3 Astra · freedom
 
 Serve this folder, then open the scene in a browser:
 
@@ -11,5 +11,5 @@ python3 -m http.server 8080
 | | |
 | --- | --- |
 | Effort | extra high |
-| Context size | 400K |
-| Tokens used | ~280.8K |
+| Context size | 258K |
+| Tokens used | ~150.7K |

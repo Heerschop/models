@@ -766,9 +766,10 @@ cut(0);for(let i=0;i<60;i++)step(1/60);cut(0);advance(1/60);
 await renderer.compileAsync(scene,cam);render();
 $('load').classList.add('done');setTimeout(()=>$('load').remove(),1700);wake();hint(matchMedia('(pointer:coarse)').matches?'Drag to look around, or tap Fly it to steer':'Drag to look around, or use the arrow keys to fly',6000);
 if(window.__manual)window.__d={clear:()=>fly.pos.y-Math.max(H(fly.pos.x,fly.pos.z),0),head:(r,y,p)=>{const h=V3(0,.1,1).applyMatrix4(head.matrixWorld),f=fly.vel.clone().normalize(),a=Math.atan2(f.x,f.z)+y;cam.position.set(h.x+Math.sin(a)*r,h.y+p*r,h.z+Math.cos(a)*r);cam.fov=36;cam.lookAt(h);cam.updateProjectionMatrix()},advance,render,cut,setMode,fly,shot,fire,orb,cam,renderer};
-else{let last=performance.now(),acc=0,cnt=0,good=0;renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;last=now;advance(clamp(raw,.001,.05));render();sound();
-  // hold the frame rate by trading resolution
-  if(raw<.25){acc+=raw;if(++cnt===45){const a=acc/cnt;acc=cnt=0;if(a>.0225&&scaleQ>.42){scaleQ=Math.max(.42,scaleQ*(a>.034?.75:.87));good=-6;resize()}else if(a<.0175&&scaleQ<1&&++good>8){good=0;scaleQ=Math.min(1,scaleQ*1.1);resize()}}}})}
+else{let last=performance.now(),acc=0,cnt=0,good=0;renderer.setAnimationLoop(now=>{const raw=(now-last)/1000;last=now;
+  // hold the frame rate by trading resolution, before drawing: a resize clears the canvas
+  if(raw<.25){acc+=raw;if(++cnt===45){const a=acc/cnt;acc=cnt=0;if(a>.0225&&scaleQ>.42){scaleQ=Math.max(.42,scaleQ*(a>.034?.75:.87));good=-6;resize()}else if(a<.0175&&scaleQ<1&&++good>8){good=0;scaleQ=Math.min(1,scaleQ*1.1);resize()}}}
+  advance(clamp(raw,.001,.05));render();sound();})}
 </script>
 </body>
 </html>

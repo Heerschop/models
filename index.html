@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="The same prompt given to different AI coding models. Open each result and compare." />
     <meta name="theme-color" content="#0c0d0f" />
-    <meta property="og:title" content="Models" />
+    <meta property="og:title" content="Aivora" />
     <meta property="og:description" content="The same prompt given to different AI coding models. Open each result and compare." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://heerschop.github.io/models/" />
-    <meta property="og:image" content="https://heerschop.github.io/models/preview.jpg" />
+    <meta property="og:url" content="https://aivora.dev/" />
+    <meta property="og:image" content="https://aivora.dev/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="A red dragon flying over water past a rocky cliff, from the Claude Opus 5.6 scene." />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Models</title>
+    <title>Aivora</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="./favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
@@ -43,6 +43,9 @@
       }
 
       body {
+        /* Always as wide as the window, so the page does not resize when the scrollbar appears or disappears. */
+        width: 100vw;
+        overflow-x: hidden;
         min-height: 100vh;
         background:
           radial-gradient(80% 50% at 12% -10%, rgba(240, 163, 94, 0.16), transparent 55%),
@@ -51,6 +54,8 @@
         color: var(--text);
         font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
+        -webkit-user-select: none;
+        user-select: none;
       }
 
       body.viewing {
@@ -78,34 +83,221 @@
       /* Gallery */
 
       #gallery {
-        padding: clamp(1.75rem, 5vw, 3.5rem) 0 5rem;
+        --bar-height: 57px;
+        --row-gap: clamp(1.75rem, 4vw, 3rem);
+        --carousel-gap: clamp(1rem, 2vw, 1.5rem);
+        --carousel-cards: 1.18;
+        --carousel-gaps: 1;
+        --card-width: calc(
+          (min(100vw, var(--page)) - 2 * var(--gutter) - var(--carousel-gaps) * var(--carousel-gap)) / var(--carousel-cards)
+        );
+        /* The text below a card, with room for details that wrap onto a second line. */
+        --caption-height: 5.5rem;
+        /* Title line, thumbnail and caption. */
+        --row-height: calc(44px + 0.5rem + var(--card-width) * 9 / 16 + var(--caption-height));
+        /* At the end of the page, two complete rows come first. Only the room left over goes to the space below them. */
+        padding-bottom: clamp(1.4rem, 100svh - var(--bar-height) - 2 * var(--row-height) - var(--row-gap), 5rem);
       }
 
-      .kicker {
-        margin-bottom: 0.85rem;
-        color: var(--accent);
-        font-size: 0.8125rem;
-        font-weight: 650;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        display: grid;
+        grid-template-columns: 1fr minmax(0, auto) 1fr;
+        /* Fixed, because the prompts are only added once generations.js has loaded. */
+        grid-template-rows: 56px;
+        align-items: center;
+        gap: 0 1.5rem;
+        padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
       }
 
-      .intro h1 {
-        font-size: clamp(2.6rem, 6vw, 4.6rem);
+      .topbar h1 {
+        font-size: 1.375rem;
         font-weight: 680;
-        line-height: 0.95;
-        letter-spacing: -0.05em;
+        line-height: 1;
+        letter-spacing: -0.04em;
       }
 
-      .intro-copy {
-        margin-top: 1.1rem;
-        max-width: 38rem;
+      .topbar h1 button {
+        min-height: 44px;
+        padding: 0;
+        letter-spacing: inherit;
+      }
+
+      .topbar h1 span {
+        color: var(--accent);
+      }
+
+      .topbar-end {
+        position: relative;
+        display: flex;
+        grid-column: 3;
+        justify-content: flex-end;
+        min-width: 0;
+        /* Lines the last icon up with the edge of the cards. */
+        margin-right: -0.75rem;
+      }
+
+      .tabs {
+        display: flex;
+        grid-column: 2;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab {
+        position: relative;
+        flex: none;
+        height: 56px;
+        padding: 0 0.95rem;
         color: var(--muted);
-        font-size: 1.0625rem;
-        text-wrap: pretty;
+        font-size: 0.9375rem;
+        transition: color 0.2s var(--ease);
       }
 
-      .gallery-head,
+      .tab::after {
+        content: "";
+        position: absolute;
+        inset: auto 0.95rem 0;
+        height: 2px;
+        border-radius: 2px 2px 0 0;
+        background: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s var(--ease);
+      }
+
+      .tab:hover,
+      .tab[aria-pressed="true"] {
+        color: var(--text);
+      }
+
+      .tab[aria-pressed="true"]::after {
+        opacity: 1;
+      }
+
+      .tab:focus-visible {
+        outline-offset: -4px;
+      }
+
+      .tab:disabled,
+      .model-option:disabled {
+        background: none;
+        color: var(--muted);
+        cursor: not-allowed;
+        opacity: 0.38;
+      }
+
+      #models-toggle {
+        min-width: 0;
+      }
+
+      #models-toggle span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      #models-toggle.is-filtered {
+        color: var(--text);
+      }
+
+      #models-toggle svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.2s var(--ease);
+      }
+
+      #models-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
+      .topbar .github-link svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .model-panel {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0.75rem;
+        width: min(26rem, calc(100vw - 2 * var(--gutter)));
+        max-height: calc(100vh - 8rem);
+        padding: 0.5rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--raised);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      }
+
+      .model-families {
+        columns: 2;
+        column-gap: 0.5rem;
+        margin-top: 0.25rem;
+        padding-top: 0.25rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .model-family {
+        padding-block: 0.5rem 0.25rem;
+        break-inside: avoid;
+      }
+
+      .model-family p {
+        padding: 0 0.65rem 0.15rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+
+      .model-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        width: 100%;
+        min-height: 40px;
+        padding: 0 0.65rem;
+        border-radius: 8px;
+        font-size: 0.9375rem;
+        text-align: left;
+      }
+
+      .model-option:hover:not(:disabled) {
+        background: var(--raised-2);
+      }
+
+      .model-option:focus-visible {
+        outline-offset: -2px;
+      }
+
+      .model-option svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        visibility: hidden;
+      }
+
+      .model-option[aria-pressed="true"] svg {
+        visibility: visible;
+      }
+
+      .intro-copy,
       .prompt,
       .notice {
         width: min(100%, var(--page));
@@ -113,117 +305,34 @@
         padding-inline: var(--gutter);
       }
 
-      .gallery-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1.25rem;
-        margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-      }
-
-      .github-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
-        width: 44px;
-        height: 44px;
-        margin-top: 0.15rem;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--raised);
+      .intro-copy {
+        padding-top: 1.5rem;
         color: var(--muted);
-      }
-
-      .github-link:hover {
-        border-color: #3d3d44;
-        color: var(--text);
-      }
-
-      .github-link svg {
-        width: 22px;
-        height: 22px;
-        fill: currentColor;
-      }
-
-      .filters {
-        position: sticky;
-        top: 0;
-        z-index: 4;
-        display: grid;
-        gap: 0.75rem;
-        padding: 1rem max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter))) 1.05rem;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        background: color-mix(in srgb, var(--bg) 86%, transparent);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-        backdrop-filter: blur(18px);
-      }
-
-      .filter-group {
-        display: grid;
-        grid-template-columns: 4.6rem minmax(0, 1fr);
-        align-items: start;
-        gap: 0.55rem 0.75rem;
-      }
-
-      .filter-group p {
-        padding-top: 0.85rem;
-        color: #b7b3ab;
-        font-size: 0.75rem;
-        font-weight: 650;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-
-      .chip {
-        min-height: 44px;
-        padding: 0 0.95rem;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--raised);
-        color: var(--muted);
-        transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
-      }
-
-      .chip:hover {
-        border-color: #3d3d44;
-        color: var(--text);
-      }
-
-      .chip:disabled,
-      .chip:disabled:hover {
-        color: var(--muted);
-        cursor: not-allowed;
-        opacity: 0.38;
-      }
-
-      .chip[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: var(--accent);
-        color: #1a120b;
-        font-weight: 650;
+        text-wrap: pretty;
       }
 
       .prompt {
-        margin-top: clamp(2.25rem, 5vw, 3.5rem);
+        margin-top: var(--row-gap);
       }
 
       .prompt-head {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         justify-content: space-between;
         gap: 1rem;
+        min-height: 44px;
+        margin-bottom: 0.5rem;
+      }
+
+      .prompt-title {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        min-width: 0;
       }
 
       .prompt h2 {
-        font-size: clamp(1.5rem, 3vw, 1.9rem);
+        font-size: clamp(1.375rem, 2.5vw, 1.625rem);
         font-weight: 650;
         line-height: 1.2;
         letter-spacing: -0.03em;
@@ -231,63 +340,201 @@
 
       .prompt-count {
         color: var(--muted);
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-variant-numeric: tabular-nums;
       }
 
-      .prompt details {
-        margin: 0.45rem 0 1.35rem;
-        color: var(--muted);
-      }
-
-      .prompt summary {
-        width: fit-content;
-        padding: 0.25rem 0;
-        cursor: pointer;
-      }
-
-      .prompt summary:hover {
+      .prompt-head .prompt-toggle {
+        position: relative;
+        flex: none;
+        min-height: 36px;
+        margin-right: -0.75rem;
+        background: none;
         color: var(--text);
       }
 
+      /* Keeps the area to tap 44px high. */
+      .prompt-toggle::after {
+        content: "";
+        position: absolute;
+        inset: -4px 0;
+      }
+
+      .prompt-head .prompt-toggle:hover {
+        color: var(--accent);
+      }
+
+      .prompt-head .prompt-toggle svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        transition: transform 0.2s var(--ease);
+      }
+
+      .prompt-head .prompt-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
       .prompt-block {
+        /* A 6px thumb with 7px of space on each side. */
+        --prompt-scrollbar: 20px;
+        position: relative;
         max-width: 52rem;
-        margin-top: 0.5rem;
+        /* On the right, below the button that opens it. */
+        margin: 0 0 1.35rem auto;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--raised);
       }
 
+      /* Keep 1rem clear above and below the text while it scrolls. They stop before the scrollbar. */
+      .prompt-block::before,
+      .prompt-block::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0 var(--prompt-scrollbar) auto 0;
+        height: 1rem;
+        background: var(--raised);
+        pointer-events: none;
+      }
+
+      .prompt-block::after {
+        inset: auto var(--prompt-scrollbar) 0 0;
+      }
+
       .prompt-block pre {
         margin: 0;
-        max-height: calc(6lh + 1rem);
-        padding: 0 1rem 1rem;
+        max-height: 12rem;
+        padding: 1rem;
         overflow: auto;
         color: var(--text);
         font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         white-space: pre-wrap;
+        cursor: text;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+
+      /* Starts the text below the copy button. It scrolls away with the text. */
+      .prompt-space {
+        display: block;
+        height: 1.6rem;
+      }
+
+      /* Chrome ignores ::-webkit-scrollbar once scrollbar-width or scrollbar-color is set. */
+      @supports not selector(::-webkit-scrollbar) {
+        .prompt-block pre {
+          scrollbar-width: thin;
+          scrollbar-color: color-mix(in srgb, var(--muted) 70%, transparent) transparent;
+        }
+      }
+
+      .prompt-block pre::-webkit-scrollbar {
+        width: var(--prompt-scrollbar);
+        cursor: default;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-track,
+      .prompt-block pre::-webkit-scrollbar-corner {
+        background: transparent;
+        cursor: default;
+      }
+
+      /* Keeps the thumb clear of the rounded corners. */
+      .prompt-block pre::-webkit-scrollbar-track {
+        margin-block: 0.35rem;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-thumb {
+        min-height: 2.4rem;
+        border: 7px solid transparent;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+        background-clip: padding-box;
+        cursor: default;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--muted) 85%, transparent);
+        background-clip: padding-box;
+        cursor: default;
+      }
+
+      /* The page's own scrollbar, in the same style. Browsers never draw the page behind the native one, so that one is
+         hidden and this floats on top. It is no wider than the smallest --gutter, so it never covers content. */
+      .page-bar {
+        display: none;
+        position: fixed;
+        z-index: 5;
+        inset: 0 0 0 auto;
+        width: 16px;
+        touch-action: none;
+      }
+
+      .page-bar div {
+        border: 5px solid transparent;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+        background-clip: padding-box;
+      }
+
+      .page-bar div:hover,
+      .page-bar.is-dragging div {
+        background-color: color-mix(in srgb, var(--muted) 85%, transparent);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        html {
+          scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+          display: none;
+        }
+
+        body:not(.viewing) .page-bar {
+          display: block;
+        }
       }
 
       .prompt-block button {
-        display: block;
+        position: absolute;
+        z-index: 1;
+        top: 0.35rem;
+        right: var(--prompt-scrollbar);
         min-height: 36px;
-        margin: 0.35rem 0.35rem 0 auto;
         padding: 0 0.75rem;
         border-radius: 8px;
+        background: color-mix(in srgb, var(--raised) 25%, transparent);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
         color: var(--muted);
         font-size: 0.875rem;
       }
 
       .prompt-block button:hover {
         color: var(--text);
-        background: var(--raised-2);
+        background: color-mix(in srgb, var(--raised-2) 50%, transparent);
       }
 
       .carousel {
-        --carousel-gap: clamp(1rem, 2vw, 1.5rem);
-        --carousel-cards: 1.18;
-        --carousel-gaps: 1;
         position: relative;
       }
 
@@ -323,16 +570,32 @@
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .grid {
-          cursor: grab;
-        }
-
+        #gallery,
+        .grid,
         .grid .card {
           cursor: grab;
         }
 
+        #gallery button,
+        #gallery .github-link {
+          cursor: pointer;
+        }
+
+        #gallery button:disabled {
+          cursor: default;
+        }
+
+        #gallery .topbar,
+        #gallery .intro-copy {
+          cursor: auto;
+        }
+
         .grid.is-dragging,
-        .grid.is-dragging .card {
+        .grid.is-dragging .card,
+        body.is-page-dragging,
+        body.is-page-dragging #gallery,
+        body.is-page-dragging .grid,
+        body.is-page-dragging .card {
           cursor: grabbing;
           user-select: none;
         }
@@ -408,58 +671,28 @@
       }
 
       @media (min-width: 720px) {
-        .carousel {
+        #gallery {
           --carousel-cards: 2.18;
           --carousel-gaps: 2;
         }
       }
 
       @media (min-width: 1100px) {
-        .carousel {
+        #gallery {
           --carousel-cards: 3.18;
           --carousel-gaps: 3;
         }
       }
 
-      /* 1920×1200: fit both one-line prompt carousels below two rows of normal-size model filters. */
+      /* 1920×1200: fit two complete prompt rows on the first screen. */
       @media (min-width: 1600px) and (min-height: 1000px) {
-        #gallery {
-          padding-top: 0.9rem;
-        }
-
-        .kicker {
-          margin-bottom: 0.35rem;
-        }
-
-        .intro h1 {
-          font-size: 2.5rem;
-        }
-
         .intro-copy {
-          max-width: none;
-          margin-top: 0.45rem;
-          font-size: 1rem;
+          padding-top: 1.25rem;
         }
 
-        .gallery-head {
-          margin-bottom: 0.5rem;
-        }
-
-        .filters {
-          gap: 0.45rem;
-          padding-top: 0.7rem;
-          padding-bottom: 0.75rem;
-        }
-
-        .prompt {
-          margin-top: 0.7rem;
-        }
-
-        .prompt details {
-          margin: 0.15rem 0 0.45rem;
-        }
-
-        .carousel {
+        #gallery {
+          --row-gap: 2rem;
+          --caption-height: 3.7rem;
           --carousel-gap: 1.35rem;
           --carousel-cards: 3.28;
           --carousel-gaps: 3;
@@ -562,25 +795,56 @@
         color: var(--muted);
       }
 
-      @media (max-width: 720px) {
-        .filter-group {
-          grid-template-columns: 1fr;
-          align-items: start;
+      /* No room for one row: the prompts move below the logo and scroll sideways. */
+      @media (max-width: 860px) {
+        #gallery {
+          --bar-height: 93px;
         }
 
-        .filter-group p {
-          padding-top: 0;
+        .topbar {
+          grid-template-columns: auto minmax(0, 1fr);
+          grid-template-rows: 44px 44px;
+          padding-top: 0.25rem;
         }
 
-        .filter-group[data-kind="models"] .chips {
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          padding-bottom: 0.2rem;
-          scrollbar-width: thin;
+        .topbar-end {
+          grid-column: 2;
         }
 
-        .filter-group[data-kind="models"] .chip {
-          flex: none;
+        .tabs {
+          grid-row: 2;
+          grid-column: 1 / -1;
+          margin-inline: calc(-1 * var(--gutter));
+          padding-inline: calc(var(--gutter) - 0.75rem);
+        }
+
+        .tab {
+          height: 44px;
+          padding-inline: 0.75rem;
+        }
+
+        .tab::after {
+          inset-inline: 0.75rem;
+        }
+      }
+
+      /* The details below a card need a third line here. */
+      @media (max-width: 380px) {
+        #gallery {
+          --caption-height: 7.5rem;
+        }
+      }
+
+      /* Keeps the longest model names on one line in the two columns. */
+      @media (max-width: 480px) {
+        .model-option {
+          gap: 0.25rem;
+          padding-inline: 0.5rem;
+          font-size: 0.875rem;
+        }
+
+        .model-family p {
+          padding-inline: 0.5rem;
         }
       }
 
@@ -791,18 +1055,19 @@
   </head>
   <body>
     <main id="gallery">
-      <div class="gallery-head">
-        <header class="intro">
-          <p class="kicker">Side-by-side comparison</p>
-          <h1>Models</h1>
-          <p class="intro-copy">The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
-        </header>
-        <a class="github-link" href="https://github.com/Heerschop/models" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        </a>
-      </div>
+      <header class="topbar" id="topbar">
+        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button></h1>
+        <div class="topbar-end">
+          <a class="tool github-link" href="https://github.com/Heerschop/models" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+        </div>
+      </header>
+      <p class="intro-copy">The same prompt, given to different AI coding models with no extra instructions. Open a scene to see what each one made.</p>
       <noscript><p class="notice">The gallery needs JavaScript to list the scenes.</p></noscript>
     </main>
+
+    <div class="page-bar" id="page-bar" aria-hidden="true" hidden><div></div></div>
 
     <section id="viewer" aria-labelledby="viewer-title" hidden>
       <div class="bar">
@@ -842,6 +1107,10 @@
       const stripToggle = $("strip-toggle");
 
       const { prompts = [], generations = [] } = window.GALLERY ?? {};
+
+      // Old prompt ids that may still appear in shared links.
+      const renamedPrompts = new Map([["unlimited", "freedom"]]);
+      const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
       const scenes = generations.map((generation) => {
         const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/`;
@@ -893,7 +1162,6 @@
           scene.effort && `${scene.effort} effort`,
           scene.context && `${scene.context} context`,
           scene.tokens && `${scene.tokens} tokens`,
-          scene.conversation,
         ].filter(Boolean);
       }
 
@@ -931,6 +1199,8 @@
           const area = element("textarea", { value: text, readOnly: true });
           area.style.position = "fixed";
           area.style.left = "-9999px";
+          area.style.userSelect = "text";
+          area.style.webkitUserSelect = "text";
           document.body.append(area);
           area.select();
           const copied = document.execCommand("copy");
@@ -953,28 +1223,24 @@
             button.textContent = "Copy";
           }, 1600);
         });
-        return element(
-          "details",
-          {},
-          element("summary", { textContent: "Read the prompt" }),
-          element("div", { className: "prompt-block" }, button, element("pre", {}, element("code", { textContent: text }))),
-        );
+        return element("div", { className: "prompt-block" }, button, element("pre", {}, element("span", { className: "prompt-space" }), element("code", { textContent: text })));
       }
 
       const modelOptions = [...new Set(scenes.map((scene) => scene.model))];
       const promptOptions = sections.filter((section) => scenes.some((scene) => scene.prompt === section.id));
       const filters = { models: new Set(), prompts: new Set() };
-      let filterBar = null;
+      const topbar = $("topbar");
       let filterEmpty = null;
 
-      function formatGenerationCount(count) {
-        return count === 1 ? "1 generation" : `${count} generations`;
+      function showGenerationCount(node, count) {
+        const unit = count === 1 ? " generation" : " generations";
+        node.replaceChildren(String(count), element("span", { className: "sr-only", textContent: unit }));
       }
 
       function parseFilterParam(name, allowed) {
         const raw = new URLSearchParams(location.search).get(name);
         if (!raw) return new Set();
-        return new Set(raw.split(",").map((value) => value.trim()).filter((value) => allowed.has(value)));
+        return new Set(raw.split(",").map((value) => currentPrompt(value.trim())).filter((value) => allowed.has(value)));
       }
 
       function optionAvailable(kind, value) {
@@ -1016,64 +1282,124 @@
         history.replaceState(null, "", location.pathname + (search ? `?${search}` : "") + location.hash);
       }
 
-      function createFilterGroup(kind, label, options) {
-        const chips = element("div", { className: "chips" });
-        const addChip = (value, text) => {
-          const chip = element("button", { className: "chip", type: "button", textContent: text });
-          chip.dataset.value = value;
-          chip.addEventListener("click", () => {
-            if (chip.disabled) return;
-            const selected = filters[kind];
-            if (!value) selected.clear();
-            else if (selected.has(value)) selected.delete(value);
-            else selected.add(value);
-            pruneUnavailableFilters();
-            writeFilters();
-            syncFilterUi();
-            applyFilters();
-          });
-          chips.append(chip);
-        };
+      function filtersChanged() {
+        pruneUnavailableFilters();
+        writeFilters();
+        syncFilterUi();
+        applyFilters();
+      }
 
-        addChip("", "All");
-        for (const option of options) addChip(option.value, option.label);
+      // An empty value stands for "all" and clears the selection.
+      function createFilterButton(kind, value, text, className) {
+        const button = element("button", { className, type: "button", textContent: text });
+        button.dataset.kind = kind;
+        button.dataset.value = value;
+        button.addEventListener("click", () => {
+          const selected = filters[kind];
+          if (!value) selected.clear();
+          else if (selected.has(value)) selected.delete(value);
+          else selected.add(value);
+          filtersChanged();
+        });
+        return button;
+      }
 
-        const group = element("div", { className: "filter-group" }, element("p", { id: `filter-${kind}-label`, textContent: label }), chips);
-        group.dataset.kind = kind;
-        group.setAttribute("role", "group");
-        group.setAttribute("aria-labelledby", `filter-${kind}-label`);
-        return group;
+      function createModelOption(value, text) {
+        const option = createFilterButton("models", value, text, "model-option");
+        option.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>');
+        return option;
+      }
+
+      function createModelPanel() {
+        // "Claude Opus 5.6" and "GPT-6" belong to the families "Claude" and "GPT".
+        const familyOf = (model) => model.split(/[\s-]/)[0];
+        const groups = [...new Set(modelOptions.map(familyOf))].map((family) =>
+          element(
+            "div",
+            { className: "model-family" },
+            element("p", { textContent: family }),
+            ...modelOptions.filter((model) => familyOf(model) === family).map((model) => createModelOption(model, model)),
+          ),
+        );
+        const panel = element(
+          "div",
+          { className: "model-panel", id: "model-panel", hidden: true },
+          createModelOption("", "All models"),
+          element("div", { className: "model-families" }, ...groups),
+        );
+        panel.setAttribute("role", "group");
+        panel.setAttribute("aria-label", "Models");
+        return panel;
+      }
+
+      function setModelPanelOpen(open) {
+        if (!$("model-panel")) return;
+        $("model-panel").hidden = !open;
+        $("models-toggle").setAttribute("aria-expanded", String(open));
       }
 
       function renderFilters() {
         if (!scenes.length) return;
-        filterBar = element(
+        const tabs = element(
           "div",
-          { className: "filters", id: "filters" },
-          createFilterGroup(
-            "prompts",
-            "Prompts",
-            promptOptions.map((section) => ({ value: section.id, label: section.title })),
-          ),
-          createFilterGroup(
-            "models",
-            "Models",
-            modelOptions.map((model) => ({ value: model, label: model })),
-          ),
+          { className: "tabs" },
+          createFilterButton("prompts", "", "All", "tab"),
+          ...promptOptions.map((section) => createFilterButton("prompts", section.id, section.title, "tab")),
         );
-        document.querySelector(".gallery-head").after(filterBar);
+        tabs.setAttribute("role", "group");
+        tabs.setAttribute("aria-label", "Prompts");
+
+        const toggle = element("button", { className: "tool", id: "models-toggle", type: "button" }, element("span"));
+        toggle.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" /></svg>');
+        toggle.setAttribute("aria-controls", "model-panel");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => setModelPanelOpen($("model-panel").hidden));
+
+        const clear = element("button", {
+          className: "tool",
+          id: "models-clear",
+          type: "button",
+          title: "Show all models",
+          innerHTML: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>',
+        });
+        clear.setAttribute("aria-label", "Show all models");
+        clear.addEventListener("click", () => {
+          filters.models.clear();
+          filtersChanged();
+          // The button hides itself, so keep the keyboard focus nearby.
+          toggle.focus({ preventScroll: true });
+        });
+
+        const end = topbar.querySelector(".topbar-end");
+        end.before(tabs);
+        end.prepend(toggle, clear, createModelPanel());
+
+        addEventListener("pointerdown", (event) => {
+          if (!event.target.closest?.("#model-panel, #models-toggle, #models-clear")) setModelPanelOpen(false);
+        });
+        end.addEventListener("focusout", (event) => {
+          if (event.relatedTarget && !end.contains(event.relatedTarget)) setModelPanelOpen(false);
+        });
+        end.addEventListener("keydown", (event) => {
+          if (event.key !== "Escape" || $("model-panel").hidden) return;
+          setModelPanelOpen(false);
+          toggle.focus({ preventScroll: true });
+        });
       }
 
       function syncFilterUi() {
-        if (!filterBar) return;
-        for (const group of filterBar.querySelectorAll(".filter-group")) {
-          const selected = filters[group.dataset.kind];
-          for (const chip of group.querySelectorAll(".chip")) {
-            const value = chip.dataset.value;
-            chip.setAttribute("aria-pressed", String(value ? selected.has(value) : selected.size === 0));
-            chip.disabled = Boolean(value) && !selected.has(value) && !optionAvailable(group.dataset.kind, value);
-          }
+        for (const button of topbar.querySelectorAll("[data-kind]")) {
+          const { kind, value } = button.dataset;
+          const selected = filters[kind];
+          button.setAttribute("aria-pressed", String(value ? selected.has(value) : selected.size === 0));
+          button.disabled = Boolean(value) && !selected.has(value) && !optionAvailable(kind, value);
         }
+        const toggle = $("models-toggle");
+        if (!toggle) return;
+        const count = filters.models.size;
+        toggle.firstElementChild.textContent = count === 0 ? "All models" : count === 1 ? [...filters.models][0] : `${count} models`;
+        toggle.classList.toggle("is-filtered", count > 0);
+        $("models-clear").hidden = count === 0;
       }
 
       function applyFilters() {
@@ -1094,7 +1420,7 @@
           }
           section.hidden = shown === 0;
           const count = section.querySelector(".prompt-count");
-          if (count) count.textContent = formatGenerationCount(shown);
+          if (count) showGenerationCount(count, shown);
           visible += shown;
           if (!section.hidden) {
             const track = section.querySelector(".grid");
@@ -1169,6 +1495,12 @@
       let carouselDrag = null;
       let carouselDragMoved = false;
       let carouselPointer = null;
+      let pageDrag = null;
+      let pageDragMoved = false;
+      let pageAnimating = false;
+      let pageAnim = 0;
+      let pageGoal = 0;
+      let pageVelocity = 0;
       // The track the user is scrolling. The others follow it, so their scroll events are ignored.
       let carouselLead = null;
       let carouselGoal = null;
@@ -1257,6 +1589,46 @@
         carouselSettleTimer = setTimeout(() => settleCarouselWheel(track), 150);
       }
 
+      // The wheel takes over from a running glide.
+      function takeOverWithWheel(track, event) {
+        cancelAnimationFrame(carouselAnim);
+        carouselAnimating = false;
+        carouselWheelDirection = Math.sign(event.deltaX || event.deltaY);
+        setLinkedCarousels(true);
+        queueWheelSettle(track);
+      }
+
+      let sectionSwipe = null;
+
+      /* A sideways swipe or wheel next to the cards moves the row, in the same places where a drag does. The browser
+         itself only scrolls a row while the pointer is over its cards. */
+      function swipeSection(event) {
+        if (event.ctrlKey) return;
+        const now = performance.now();
+        // One swipe keeps the direction it started in, so scrolling down a little crooked does not move the rows.
+        if (!sectionSwipe || now - sectionSwipe.time > 150) {
+          sectionSwipe = { sideways: event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY), left: null };
+        }
+        sectionSwipe.time = now;
+        const target = event.target;
+        if (!sectionSwipe.sideways || carouselDrag || target.closest(".grid")) return;
+        // Unlike a drag, a swipe cannot be mistaken for a click, so it also works on the section's buttons.
+        if (!canStartCarouselDrag(target) && !target.closest(".prompt button:not(.prompt-block button)")) return;
+        const track = carouselTrackForDrag(target);
+        if (!track || carouselMaxScroll(track) < 1) return;
+        // Also stops the browser from going back a page.
+        event.preventDefault();
+        const delta = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+        if (!delta) return;
+        carouselLead = track;
+        takeOverWithWheel(track, event);
+        // Browsers round scrollLeft, which would swallow the slow end of a swipe. Keep the exact position here.
+        const { left } = sectionSwipe;
+        const from = left === null || Math.abs(left - track.scrollLeft) > 1 ? track.scrollLeft : left;
+        sectionSwipe.left = Math.max(0, Math.min(carouselMaxScroll(track), from + delta));
+        track.scrollLeft = sectionSwipe.left;
+      }
+
       function carouselDragVelocity(drag) {
         const samples = drag.samples || [];
         if (samples.length < 2) return 0;
@@ -1292,6 +1664,45 @@
           if (Math.abs(point - projected) < Math.abs(best - projected)) best = point;
         }
         return best;
+      }
+
+      function carouselTrackForDrag(target) {
+        const section = target instanceof Element ? target.closest(".prompt") : null;
+        return section?.querySelector(".grid") || visibleCarouselTracks()[0] || null;
+      }
+
+      /* The whole section drags its row, prompt title included. */
+      function canStartCarouselDrag(target) {
+        if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
+        if (!target.closest("#gallery") || target.closest(".topbar, .intro-copy")) return false;
+        if (target.closest("button, input, textarea, select, pre, .prompt-block")) return false;
+        const link = target.closest("a");
+        return !link || link.classList.contains("card");
+      }
+
+      function beginCarouselDrag(track, event) {
+        if (!track || !event.isPrimary) return;
+        carouselLead = track;
+        carouselPointer = { track, pointerId: event.pointerId, type: event.pointerType };
+        clearTimeout(carouselSettleTimer);
+        if (event.button !== 0) return;
+        cancelAnimationFrame(carouselAnim);
+        // In the last few pixels it already looks still, so a tap there should open the card.
+        const caught = carouselAnimating && Math.abs(carouselGoal.end - carouselGoal.lead.scrollLeft) > 12;
+        carouselAnimating = false;
+        carouselDragMoved = false;
+        carouselDrag = {
+          track,
+          caught,
+          touch: event.pointerType !== "mouse",
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startScroll: track.scrollLeft,
+          moved: false,
+          samples: [{ x: event.clientX, t: performance.now() }],
+        };
+        setLinkedCarousels(true);
       }
 
       function endCarouselDrag(track, event) {
@@ -1421,42 +1832,30 @@
             if (carouselDrag || (!event.deltaX && !event.shiftKey)) return;
             takeLead();
             if (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-            // The wheel takes over from a running glide.
-            cancelAnimationFrame(carouselAnim);
-            carouselAnimating = false;
-            carouselWheelDirection = Math.sign(event.deltaX || event.deltaY);
-            setLinkedCarousels(true);
-            queueWheelSettle(track);
+            takeOverWithWheel(track, event);
           },
           { passive: true },
         );
         track.addEventListener("focusin", takeLead);
         track.addEventListener("pointerdown", (event) => {
-          if (!event.isPrimary) return;
-          takeLead();
-          carouselPointer = { track, pointerId: event.pointerId, type: event.pointerType };
-          clearTimeout(carouselSettleTimer);
-          if (event.button !== 0) return;
-          cancelAnimationFrame(carouselAnim);
-          // In the last few pixels it already looks still, so a tap there should open the card.
-          const caught = carouselAnimating && Math.abs(carouselGoal.end - carouselGoal.lead.scrollLeft) > 12;
-          carouselAnimating = false;
-          carouselDragMoved = false;
-          carouselDrag = {
-            track,
-            caught,
-            touch: event.pointerType !== "mouse",
-            pointerId: event.pointerId,
-            startX: event.clientX,
-            startScroll: track.scrollLeft,
-            moved: false,
-            samples: [{ x: event.clientX, t: performance.now() }],
-          };
-          setLinkedCarousels(true);
+          beginCarouselDrag(track, event);
         });
         const onPointerMove = (event) => {
           if (!carouselDrag || carouselDrag.track !== track || carouselDrag.pointerId !== event.pointerId) return;
-          if (!carouselDrag.moved && Math.abs(event.clientX - carouselDrag.startX) < 6) return;
+          const dx = event.clientX - carouselDrag.startX;
+          const dy = event.clientY - carouselDrag.startY;
+          if (!carouselDrag.moved) {
+            // A mostly vertical mouse drag is for the page, not the row.
+            if (!carouselDrag.touch && Math.abs(dy) >= 6 && Math.abs(dy) > Math.abs(dx)) {
+              if (carouselDrag.caught) endCarouselDrag(track, event);
+              else {
+                carouselDrag = null;
+                setLinkedCarousels(false);
+              }
+              return;
+            }
+            if (Math.abs(dx) < 6) return;
+          }
           if (!carouselDrag.moved) {
             carouselDrag.moved = true;
             // Start from here, so the browser's own touch threshold does not make the cards jump.
@@ -1537,18 +1936,29 @@
             return own.length ? own.map(createCard) : [createPlaceholder(model, section.id)];
           });
 
-          const node = element(
-            "section",
-            { className: "prompt" },
-            element(
-              "div",
-              { className: "prompt-head" },
-              element("h2", { textContent: section.title }),
-              element("span", { className: "prompt-count", textContent: formatGenerationCount(entries.length) }),
-            ),
+          const head = element(
+            "div",
+            { className: "prompt-head" },
+            element("div", { className: "prompt-title" }, element("h2", { textContent: section.title }), element("span", { className: "prompt-count" })),
           );
+          const node = element("section", { className: "prompt" }, head);
           node.dataset.prompt = section.id;
-          if (section.text) node.append(createPromptBlock(section.text));
+          if (section.text) {
+            const block = createPromptBlock(section.text);
+            block.id = `prompt-text-${section.id}`;
+            block.hidden = true;
+            const toggle = element("button", { className: "tool prompt-toggle", type: "button", textContent: "Read prompt" });
+            toggle.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" /></svg>');
+            toggle.setAttribute("aria-label", `Read prompt for ${section.title}`);
+            toggle.setAttribute("aria-controls", block.id);
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.addEventListener("click", () => {
+              block.hidden = !block.hidden;
+              toggle.setAttribute("aria-expanded", String(!block.hidden));
+            });
+            head.append(toggle);
+            node.append(block);
+          }
           node.append(createCarousel(items, section.title));
           gallery.append(node);
         }
@@ -1563,6 +1973,15 @@
           filterEmpty.hidden = true;
           gallery.append(filterEmpty);
         }
+        fadeInGallery();
+      }
+
+      // Everything that generations.js adds appears at once. Not a CSS animation: that would run again after every filter.
+      function fadeInGallery() {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (const node of gallery.querySelectorAll(".tabs, #models-toggle, #models-clear, .prompt")) {
+          node.animate({ opacity: [0, 1] }, { duration: 400, easing: "ease-out" });
+        }
       }
 
       const pageTitle = document.title;
@@ -1571,7 +1990,7 @@
 
       function sceneFromHash() {
         try {
-          const id = decodeURI(location.hash.slice(1));
+          const id = decodeURI(location.hash.slice(1)).replace(/[^/]+$/, currentPrompt);
           return scenes.find((scene) => scene.id === id) ?? null;
         } catch {
           return null;
@@ -1641,6 +2060,8 @@
         document.title = scene ? `${scene.model} · ${scene.prompt}` : pageTitle;
 
         if (scene) {
+          stopPageGlide();
+          setModelPanelOpen(false);
           $("viewer-title").textContent = scene.model;
           $("viewer-usage").textContent = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
           $("new-tab").href = scene.url;
@@ -1652,7 +2073,11 @@
           const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
           if (card && !card.closest("li")?.hidden) {
             card.focus({ preventScroll: true });
+            // Bring the card into its row, but leave the page where it was if the row is already on screen.
+            const { top, bottom } = card.getBoundingClientRect();
+            const pageTop = window.scrollY;
             card.scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (bottom > 0 && top < innerHeight) window.scrollTo(0, pageTop);
             syncCarouselsFrom(card.closest(".grid"));
           }
         }
@@ -1674,6 +2099,13 @@
         centerStrip();
       }
 
+      $("reset-filters").addEventListener("click", () => {
+        filters.models.clear();
+        filters.prompts.clear();
+        writeFilters();
+        syncFilterUi();
+        applyFilters();
+      });
       $("back").addEventListener("click", closeViewer);
       stripToggle.addEventListener("click", () => setStripOpen(strip.hidden));
       $("fullscreen").hidden = !document.fullscreenEnabled;
@@ -1692,6 +2124,256 @@
         syncFilterUi();
         applyFilters();
         sync();
+      });
+
+      function pageDragAllowed(target) {
+        if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
+        if (target.closest("button, input, textarea, select, pre, .model-panel, .page-bar")) return false;
+        const link = target.closest("a");
+        return !link || link.classList.contains("card");
+      }
+
+      function pageMaxScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      }
+
+      function pageDragVelocity(drag) {
+        const samples = drag.samples || [];
+        if (samples.length < 2) return 0;
+        const last = samples[samples.length - 1];
+        if (performance.now() - last.t > 80) return 0;
+        let first = samples[0];
+        for (const sample of samples) {
+          if (last.t - sample.t <= 90) {
+            first = sample;
+            break;
+          }
+        }
+        const dt = last.t - first.t;
+        if (dt < 8) return 0;
+        return Math.max(-6, Math.min(6, -(last.y - first.y) / dt));
+      }
+
+      function stopPageGlide() {
+        cancelAnimationFrame(pageAnim);
+        pageAnimating = false;
+      }
+
+      function animatePageTo(target, velocity = 0) {
+        stopPageGlide();
+        const end = Math.max(0, Math.min(pageMaxScroll(), target));
+        const start = window.scrollY;
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || Math.abs(end - start) < 1) {
+          window.scrollTo(0, end);
+          return;
+        }
+        pageAnimating = true;
+        pageGoal = end;
+        pageVelocity = velocity;
+        const started = performance.now();
+        const glide = glideFrom(start, end, velocity, 0.0045);
+        let last = { top: start, elapsed: 0 };
+        const frame = (now) => {
+          const elapsed = Math.max(0, now - started);
+          const top = glide(elapsed);
+          const moving =
+            elapsed < 3000 && (elapsed < 50 || Math.abs(end - top) > 0.5 || Math.abs(top - last.top) > 0.5);
+          if (elapsed > last.elapsed) pageVelocity = (top - last.top) / (elapsed - last.elapsed);
+          last = { top, elapsed };
+          window.scrollTo(0, top);
+          if (moving) {
+            pageAnim = requestAnimationFrame(frame);
+            return;
+          }
+          window.scrollTo(0, end);
+          pageAnimating = false;
+        };
+        pageAnim = requestAnimationFrame(frame);
+      }
+
+      function startPageDrag(event) {
+        if (!event.isPrimary || event.button !== 0 || event.pointerType !== "mouse") return;
+        // The page's own scrollbar also sends this event, but the browser does that scrolling.
+        if (event.clientX >= document.documentElement.clientWidth) {
+          stopPageGlide();
+          return;
+        }
+        if (!pageDragAllowed(event.target)) return;
+        const caught = pageAnimating && Math.abs(pageGoal - window.scrollY) > 12;
+        stopPageGlide();
+        // Cards already start a row drag. Elsewhere below the header, including the prompt title, a sideways drag should do the same.
+        if (!carouselDrag && canStartCarouselDrag(event.target)) {
+          beginCarouselDrag(carouselTrackForDrag(event.target), event);
+        }
+        pageDrag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startScroll: window.scrollY,
+          fromCarousel: Boolean(carouselDrag),
+          caught,
+          moved: false,
+          samples: [{ y: event.clientY, t: performance.now() }],
+        };
+      }
+
+      function movePageDrag(event) {
+        if (!pageDrag || pageDrag.pointerId !== event.pointerId) return;
+        const dx = event.clientX - pageDrag.startX;
+        const dy = event.clientY - pageDrag.startY;
+        if (!pageDrag.moved) {
+          if (pageDrag.fromCarousel) {
+            if (Math.abs(dx) >= 6 && Math.abs(dx) >= Math.abs(dy)) {
+              pageDrag = null;
+              return;
+            }
+            if (Math.abs(dy) < 6 || Math.abs(dy) <= Math.abs(dx)) return;
+            // Vertical wins: drop the pending row drag so the page can scroll.
+            if (carouselDrag && !carouselDrag.moved) {
+              const track = carouselDrag.track;
+              if (carouselDrag.caught) endCarouselDrag(track, event);
+              else {
+                carouselDrag = null;
+                setLinkedCarousels(false);
+              }
+            }
+          } else if (Math.abs(dy) < 6) {
+            return;
+          }
+          pageDrag.moved = true;
+          // Start from here, so the first 6px do not make the page jump.
+          pageDrag.startY = event.clientY;
+          pageDrag.startScroll = pageDrag.scroll = window.scrollY;
+          document.body.classList.add("is-page-dragging");
+          try {
+            document.documentElement.setPointerCapture(event.pointerId);
+          } catch {
+            /* Some environments do not allow capture for this pointer. */
+          }
+        }
+        event.preventDefault();
+        const now = performance.now();
+        pageDrag.samples.push({ y: event.clientY, t: now });
+        while (pageDrag.samples.length > 2 && now - pageDrag.samples[0].t > 120) {
+          pageDrag.samples.shift();
+        }
+        // The wheel or a key moved the page during the drag: continue from there instead of jumping back.
+        if (Math.abs(window.scrollY - pageDrag.scroll) > 1) {
+          pageDrag.startY = event.clientY;
+          pageDrag.startScroll = window.scrollY;
+        }
+        window.scrollTo(0, pageDrag.startScroll - (event.clientY - pageDrag.startY));
+        pageDrag.scroll = window.scrollY;
+      }
+
+      function endPageDrag(event) {
+        if (!pageDrag || (event && pageDrag.pointerId !== event.pointerId)) return;
+        const { moved, caught } = pageDrag;
+        const cancelled = event && event.type === "pointercancel";
+        const velocity = moved && !cancelled ? pageDragVelocity(pageDrag) : 0;
+        document.body.classList.remove("is-page-dragging");
+        if (event) {
+          try {
+            document.documentElement.releasePointerCapture(event.pointerId);
+          } catch {
+            /* Pointer capture is already released. */
+          }
+        }
+        pageDrag = null;
+        if (!moved && !caught) return;
+        pageDragMoved = true;
+        setTimeout(() => {
+          pageDragMoved = false;
+        }, 400);
+        if (moved && !cancelled && Math.abs(velocity) >= 0.25) {
+          animatePageTo(window.scrollY + velocity * SWIPE_GLIDE, velocity);
+        }
+      }
+
+      const pageBar = $("page-bar");
+      const pageThumb = pageBar.firstElementChild;
+      let pageBarDrag = null;
+
+      function pageThumbHeight() {
+        return Math.max(40, innerHeight ** 2 / (innerHeight + pageMaxScroll()));
+      }
+
+      function updatePageBar() {
+        const max = pageMaxScroll();
+        pageBar.hidden = max < 1;
+        if (pageBar.hidden) return;
+        const height = pageThumbHeight();
+        const top = Math.max(0, Math.min(1, window.scrollY / max)) * (innerHeight - height);
+        pageThumb.style.height = `${height}px`;
+        pageThumb.style.transform = `translateY(${top}px)`;
+      }
+
+      pageBar.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        if (event.target !== pageThumb) {
+          // A click above or below the thumb moves one screen that way.
+          const direction = event.clientY < pageThumb.getBoundingClientRect().top ? -1 : 1;
+          animatePageTo((pageAnimating ? pageGoal : window.scrollY) + direction * innerHeight * 0.875, 0);
+          return;
+        }
+        stopPageGlide();
+        pageBarDrag = { pointerId: event.pointerId, startY: event.clientY, startScroll: window.scrollY };
+        pageBar.classList.add("is-dragging");
+        pageBar.setPointerCapture(event.pointerId);
+      });
+      pageBar.addEventListener("pointermove", (event) => {
+        if (pageBarDrag?.pointerId !== event.pointerId) return;
+        const travel = innerHeight - pageThumbHeight();
+        window.scrollTo(0, pageBarDrag.startScroll + ((event.clientY - pageBarDrag.startY) * pageMaxScroll()) / travel);
+      });
+      // Also fires after pointerup and pointercancel.
+      pageBar.addEventListener("lostpointercapture", () => {
+        pageBarDrag = null;
+        pageBar.classList.remove("is-dragging");
+      });
+      addEventListener("scroll", updatePageBar, { passive: true });
+      addEventListener("resize", updatePageBar);
+      // Filters and opened prompts change the page's height.
+      new ResizeObserver(updatePageBar).observe(document.body);
+
+      gallery.addEventListener("wheel", swipeSection, { passive: false });
+      addEventListener("pointerdown", startPageDrag);
+      addEventListener("pointermove", movePageDrag, { passive: false });
+      addEventListener("pointerup", endPageDrag);
+      addEventListener("pointercancel", endPageDrag);
+      addEventListener(
+        "wheel",
+        () => {
+          if (pageAnimating) stopPageGlide();
+        },
+        { passive: true },
+      );
+      // Otherwise a running glide would pull the page back from Page Down, End and the arrow keys.
+      addEventListener("keydown", () => {
+        if (pageAnimating) stopPageGlide();
+      });
+      addEventListener(
+        "click",
+        (event) => {
+          if (carouselDragMoved && event.target.closest(".card")) {
+            event.preventDefault();
+            event.stopPropagation();
+            carouselDragMoved = false;
+            return;
+          }
+          if (!pageDragMoved) return;
+          pageDragMoved = false;
+          // A drag that ends on a card must not open it. Filters and other controls still receive the click.
+          if (!event.target.closest(".card")) return;
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        true,
+      );
+      addEventListener("dragstart", (event) => {
+        if (pageDrag) event.preventDefault();
       });
 
       // Phones start with the strip closed to give the scene more room.

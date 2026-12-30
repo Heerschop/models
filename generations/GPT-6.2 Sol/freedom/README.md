@@ -1,4 +1,4 @@
-# GPT-6.3 Astra · unlimited
+# GPT-6.2 Sol · freedom
 
 Serve this folder, then open the scene in a browser:
 
@@ -11,5 +11,5 @@ python3 -m http.server 8080
 | | |
 | --- | --- |
 | Effort | extra high |
-| Context size | 258K |
-| Tokens used | ~150.7K |
+| Context size | 475K |
+| Tokens used | ~77.4K |
