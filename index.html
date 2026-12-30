@@ -105,6 +105,8 @@
         z-index: 4;
         display: grid;
         grid-template-columns: 1fr minmax(0, auto) 1fr;
+        /* Fixed, because the prompts are only added once generations.js has loaded. */
+        grid-template-rows: 56px;
         align-items: center;
         gap: 0 1.5rem;
         padding-inline: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
@@ -801,6 +803,7 @@
 
         .topbar {
           grid-template-columns: auto minmax(0, 1fr);
+          grid-template-rows: 44px 44px;
           padding-top: 0.25rem;
         }
 
