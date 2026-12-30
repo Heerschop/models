@@ -41,10 +41,10 @@ Use `-` for a value that was not recorded. Do not invent token counts or effort.
 Add one object to `generations` in `generations.js`. Cards appear in list order. Group by prompt, and keep models in the same order within each prompt.
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
+{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
-Only `model` and `prompt` are required. For a second run, set `run: 2` and put the entry directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Include `conversation` only when a message count was recorded.
+Only `model`, `prompt` and `run` are required. For a second run, set `run: 2` and put the entry directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Include `conversation` only when a message count was recorded.
 
 If the prompt is new, add it to `prompts` with the prompt text from the root `README.md`.
 

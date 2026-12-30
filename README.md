@@ -23,10 +23,10 @@ python3 -m http.server 8080
 3. Add an entry to `generations` in `generations.js`:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
+{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
-Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, set `run: 2` and put the entry below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
+Only `model`, `prompt` and `run` are required. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, set `run: 2` and put the entry below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
 
 ## Dragon
 
