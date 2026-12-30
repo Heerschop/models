@@ -264,9 +264,12 @@
       }
 
       .prompt-block {
+        /* Extra room for the copy button. It scrolls away with the text, leaving the 1rem block padding. */
+        --prompt-top-space: calc(36px + 0.35rem - 1rem);
+        position: relative;
         max-width: 52rem;
         margin-top: 0.5rem;
-        padding-bottom: 1rem;
+        padding-block: 1rem;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
@@ -275,8 +278,9 @@
 
       .prompt-block pre {
         margin: 0;
-        max-height: 6lh;
-        padding: 0 1rem;
+        /* The 1px absorbs rounding, so a prompt of exactly six lines does not scroll. */
+        max-height: calc(6lh + var(--prompt-top-space) + 1px);
+        padding: var(--prompt-top-space) 1rem 0;
         overflow: auto;
         color: var(--text);
         font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -311,6 +315,11 @@
         cursor: default;
       }
 
+      /* Keep the scrollbar below the copy button. */
+      .prompt-block pre::-webkit-scrollbar-track {
+        margin-top: var(--prompt-top-space);
+      }
+
       .prompt-block pre::-webkit-scrollbar-thumb {
         min-height: 1.75rem;
         border: 2px solid transparent;
@@ -327,11 +336,14 @@
       }
 
       .prompt-block button {
-        display: block;
+        position: absolute;
+        z-index: 1;
+        top: 0.35rem;
+        right: 0.35rem;
         min-height: 36px;
-        margin: 0.35rem 0.35rem 0 auto;
         padding: 0 0.75rem;
         border-radius: 8px;
+        background: var(--raised);
         color: var(--muted);
         font-size: 0.875rem;
       }
