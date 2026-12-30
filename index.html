@@ -323,16 +323,24 @@
       }
 
       @media (hover: hover) and (pointer: fine) {
-        .grid {
-          cursor: grab;
-        }
-
+        #gallery,
+        .grid,
         .grid .card {
           cursor: grab;
         }
 
+        #gallery button,
+        #gallery summary,
+        #gallery .github-link {
+          cursor: pointer;
+        }
+
         .grid.is-dragging,
-        .grid.is-dragging .card {
+        .grid.is-dragging .card,
+        body.is-page-dragging,
+        body.is-page-dragging #gallery,
+        body.is-page-dragging .grid,
+        body.is-page-dragging .card {
           cursor: grabbing;
           user-select: none;
         }
@@ -1169,6 +1177,12 @@
       let carouselDrag = null;
       let carouselDragMoved = false;
       let carouselPointer = null;
+      let pageDrag = null;
+      let pageDragMoved = false;
+      let pageAnimating = false;
+      let pageAnim = 0;
+      let pageGoal = 0;
+      let pageVelocity = 0;
       // The track the user is scrolling. The others follow it, so their scroll events are ignored.
       let carouselLead = null;
       let carouselGoal = null;
@@ -1448,6 +1462,7 @@
             touch: event.pointerType !== "mouse",
             pointerId: event.pointerId,
             startX: event.clientX,
+            startY: event.clientY,
             startScroll: track.scrollLeft,
             moved: false,
             samples: [{ x: event.clientX, t: performance.now() }],
@@ -1456,7 +1471,20 @@
         });
         const onPointerMove = (event) => {
           if (!carouselDrag || carouselDrag.track !== track || carouselDrag.pointerId !== event.pointerId) return;
-          if (!carouselDrag.moved && Math.abs(event.clientX - carouselDrag.startX) < 6) return;
+          const dx = event.clientX - carouselDrag.startX;
+          const dy = event.clientY - carouselDrag.startY;
+          if (!carouselDrag.moved) {
+            // A mostly vertical mouse drag is for the page, not the row.
+            if (!carouselDrag.touch && Math.abs(dy) >= 6 && Math.abs(dy) > Math.abs(dx)) {
+              if (carouselDrag.caught) endCarouselDrag(track, event);
+              else {
+                carouselDrag = null;
+                setLinkedCarousels(false);
+              }
+              return;
+            }
+            if (Math.abs(dx) < 6) return;
+          }
           if (!carouselDrag.moved) {
             carouselDrag.moved = true;
             // Start from here, so the browser's own touch threshold does not make the cards jump.
@@ -1641,6 +1669,7 @@
         document.title = scene ? `${scene.model} · ${scene.prompt}` : pageTitle;
 
         if (scene) {
+          stopPageGlide();
           $("viewer-title").textContent = scene.model;
           $("viewer-usage").textContent = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
           $("new-tab").href = scene.url;
@@ -1692,6 +1721,171 @@
         syncFilterUi();
         applyFilters();
         sync();
+      });
+
+      function pageDragAllowed(target) {
+        if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
+        if (target.closest("button, input, textarea, select, summary, pre")) return false;
+        const link = target.closest("a");
+        return !link || link.classList.contains("card");
+      }
+
+      function pageMaxScroll() {
+        return Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      }
+
+      function pageDragVelocity(drag) {
+        const samples = drag.samples || [];
+        if (samples.length < 2) return 0;
+        const last = samples[samples.length - 1];
+        if (performance.now() - last.t > 80) return 0;
+        let first = samples[0];
+        for (const sample of samples) {
+          if (last.t - sample.t <= 90) {
+            first = sample;
+            break;
+          }
+        }
+        const dt = last.t - first.t;
+        if (dt < 8) return 0;
+        return Math.max(-6, Math.min(6, -(last.y - first.y) / dt));
+      }
+
+      function stopPageGlide() {
+        cancelAnimationFrame(pageAnim);
+        pageAnimating = false;
+      }
+
+      function animatePageTo(target, velocity = 0) {
+        stopPageGlide();
+        const end = Math.max(0, Math.min(pageMaxScroll(), target));
+        const start = window.scrollY;
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || Math.abs(end - start) < 1) {
+          window.scrollTo(0, end);
+          return;
+        }
+        pageAnimating = true;
+        pageGoal = end;
+        pageVelocity = velocity;
+        const started = performance.now();
+        const glide = glideFrom(start, end, velocity, 0.0045);
+        let last = { top: start, elapsed: 0 };
+        const frame = (now) => {
+          const elapsed = Math.max(0, now - started);
+          const top = glide(elapsed);
+          const moving =
+            elapsed < 3000 && (elapsed < 50 || Math.abs(end - top) > 0.5 || Math.abs(top - last.top) > 0.5);
+          if (elapsed > last.elapsed) pageVelocity = (top - last.top) / (elapsed - last.elapsed);
+          last = { top, elapsed };
+          window.scrollTo(0, top);
+          if (moving) {
+            pageAnim = requestAnimationFrame(frame);
+            return;
+          }
+          window.scrollTo(0, end);
+          pageAnimating = false;
+        };
+        pageAnim = requestAnimationFrame(frame);
+      }
+
+      function startPageDrag(event) {
+        if (!event.isPrimary || event.button !== 0 || event.pointerType !== "mouse") return;
+        if (!pageDragAllowed(event.target)) return;
+        const caught = pageAnimating && Math.abs(pageGoal - window.scrollY) > 12;
+        stopPageGlide();
+        pageDrag = {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startScroll: window.scrollY,
+          fromCarousel: Boolean(event.target.closest(".grid")),
+          caught,
+          moved: false,
+          samples: [{ y: event.clientY, t: performance.now() }],
+        };
+      }
+
+      function movePageDrag(event) {
+        if (!pageDrag || pageDrag.pointerId !== event.pointerId) return;
+        const dx = event.clientX - pageDrag.startX;
+        const dy = event.clientY - pageDrag.startY;
+        if (!pageDrag.moved) {
+          if (pageDrag.fromCarousel) {
+            if (Math.abs(dx) >= 6 && Math.abs(dx) >= Math.abs(dy)) {
+              pageDrag = null;
+              return;
+            }
+            if (Math.abs(dy) < 6 || Math.abs(dy) <= Math.abs(dx)) return;
+          } else if (Math.abs(dy) < 6) {
+            return;
+          }
+          pageDrag.moved = true;
+          document.body.classList.add("is-page-dragging");
+          try {
+            document.documentElement.setPointerCapture(event.pointerId);
+          } catch {
+            /* Some environments do not allow capture for this pointer. */
+          }
+        }
+        event.preventDefault();
+        const now = performance.now();
+        pageDrag.samples.push({ y: event.clientY, t: now });
+        while (pageDrag.samples.length > 2 && now - pageDrag.samples[0].t > 120) {
+          pageDrag.samples.shift();
+        }
+        window.scrollTo(0, pageDrag.startScroll - (event.clientY - pageDrag.startY));
+      }
+
+      function endPageDrag(event) {
+        if (!pageDrag || (event && pageDrag.pointerId !== event.pointerId)) return;
+        const { moved, caught } = pageDrag;
+        const cancelled = event && event.type === "pointercancel";
+        const velocity = moved && !cancelled ? pageDragVelocity(pageDrag) : 0;
+        document.body.classList.remove("is-page-dragging");
+        if (event) {
+          try {
+            document.documentElement.releasePointerCapture(event.pointerId);
+          } catch {
+            /* Pointer capture is already released. */
+          }
+        }
+        pageDrag = null;
+        if (!moved && !caught) return;
+        pageDragMoved = true;
+        setTimeout(() => {
+          pageDragMoved = false;
+        }, 400);
+        if (moved && !cancelled && Math.abs(velocity) >= 0.25) {
+          animatePageTo(window.scrollY + velocity * SWIPE_GLIDE, velocity);
+        }
+      }
+
+      addEventListener("pointerdown", startPageDrag);
+      addEventListener("pointermove", movePageDrag, { passive: false });
+      addEventListener("pointerup", endPageDrag);
+      addEventListener("pointercancel", endPageDrag);
+      addEventListener(
+        "wheel",
+        () => {
+          if (pageAnimating) stopPageGlide();
+        },
+        { passive: true },
+      );
+      addEventListener(
+        "click",
+        (event) => {
+          if (!pageDragMoved) return;
+          pageDragMoved = false;
+          // A drag that ends on a card must not open it. Filters and other controls still receive the click.
+          if (!event.target.closest(".card")) return;
+          event.preventDefault();
+          event.stopPropagation();
+        },
+        true,
+      );
+      addEventListener("dragstart", (event) => {
+        if (pageDrag) event.preventDefault();
       });
 
       // Phones start with the strip closed to give the scene more room.
