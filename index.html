@@ -194,6 +194,17 @@
         transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
       }
 
+      /* Reserve the bold width so selecting a pill does not resize it. */
+      .chip::after {
+        content: attr(data-label);
+        display: block;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        font-weight: 650;
+        pointer-events: none;
+      }
+
       .chip:hover {
         border-color: #3d3d44;
         color: var(--text);
@@ -255,6 +266,7 @@
       .prompt-block {
         max-width: 52rem;
         margin-top: 0.5rem;
+        padding-bottom: 1rem;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
@@ -263,8 +275,8 @@
 
       .prompt-block pre {
         margin: 0;
-        max-height: calc(6lh + 1rem);
-        padding: 0 1rem 1rem;
+        max-height: 6lh;
+        padding: 0 1rem;
         overflow: auto;
         color: var(--text);
         font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -272,6 +284,46 @@
         cursor: text;
         -webkit-user-select: text;
         user-select: text;
+      }
+
+      /* Chrome ignores ::-webkit-scrollbar once scrollbar-width or scrollbar-color is set. */
+      @supports not selector(::-webkit-scrollbar) {
+        .prompt-block pre {
+          scrollbar-width: thin;
+          scrollbar-color: color-mix(in srgb, var(--muted) 70%, transparent) transparent;
+        }
+      }
+
+      .prompt-block pre::-webkit-scrollbar {
+        width: 10px;
+        cursor: default;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-track,
+      .prompt-block pre::-webkit-scrollbar-corner {
+        background: transparent;
+        cursor: default;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-thumb {
+        min-height: 1.75rem;
+        border: 2px solid transparent;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+        background-clip: padding-box;
+        cursor: default;
+      }
+
+      .prompt-block pre::-webkit-scrollbar-thumb:hover {
+        background: color-mix(in srgb, var(--muted) 85%, transparent);
+        background-clip: padding-box;
+        cursor: default;
       }
 
       .prompt-block button {
@@ -1040,6 +1092,7 @@
         const addChip = (value, text) => {
           const chip = element("button", { className: "chip", type: "button", textContent: text });
           chip.dataset.value = value;
+          chip.dataset.label = text;
           chip.addEventListener("click", () => {
             if (chip.disabled) return;
             const selected = filters[kind];
