@@ -1,4 +1,4 @@
-# GPT-6.3 Astra · freedom · v2
+# GPT-6.3 Astra · freedom · run 2
 
 Serve this folder, then open the scene in a browser:
 
