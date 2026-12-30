@@ -358,6 +358,43 @@
         cursor: default;
       }
 
+      /* The page's own scrollbar, in the same style. Browsers never draw the page behind the native one, so that one is
+         hidden and this floats on top. It is no wider than the smallest --gutter, so it never covers content. */
+      .page-bar {
+        display: none;
+        position: fixed;
+        z-index: 5;
+        inset: 0 0 0 auto;
+        width: 16px;
+        touch-action: none;
+      }
+
+      .page-bar div {
+        border: 5px solid transparent;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--muted) 55%, transparent);
+        background-clip: padding-box;
+      }
+
+      .page-bar div:hover,
+      .page-bar.is-dragging div {
+        background-color: color-mix(in srgb, var(--muted) 85%, transparent);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        html {
+          scrollbar-width: none;
+        }
+
+        html::-webkit-scrollbar {
+          display: none;
+        }
+
+        body:not(.viewing) .page-bar {
+          display: block;
+        }
+      }
+
       .prompt-block button {
         position: absolute;
         z-index: 1;
@@ -909,6 +946,8 @@
       </div>
       <noscript><p class="notice">The gallery needs JavaScript to list the scenes.</p></noscript>
     </main>
+
+    <div class="page-bar" id="page-bar" aria-hidden="true" hidden><div></div></div>
 
     <section id="viewer" aria-labelledby="viewer-title" hidden>
       <div class="bar">
@@ -1847,7 +1886,7 @@
 
       function pageDragAllowed(target) {
         if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
-        if (target.closest("button, input, textarea, select, summary, pre")) return false;
+        if (target.closest("button, input, textarea, select, summary, pre, .page-bar")) return false;
         const link = target.closest("a");
         return !link || link.classList.contains("card");
       }
@@ -2009,6 +2048,53 @@
           animatePageTo(window.scrollY + velocity * SWIPE_GLIDE, velocity);
         }
       }
+
+      const pageBar = $("page-bar");
+      const pageThumb = pageBar.firstElementChild;
+      let pageBarDrag = null;
+
+      function pageThumbHeight() {
+        return Math.max(40, innerHeight ** 2 / (innerHeight + pageMaxScroll()));
+      }
+
+      function updatePageBar() {
+        const max = pageMaxScroll();
+        pageBar.hidden = max < 1;
+        if (pageBar.hidden) return;
+        const height = pageThumbHeight();
+        const top = Math.max(0, Math.min(1, window.scrollY / max)) * (innerHeight - height);
+        pageThumb.style.height = `${height}px`;
+        pageThumb.style.transform = `translateY(${top}px)`;
+      }
+
+      pageBar.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        event.preventDefault();
+        if (event.target !== pageThumb) {
+          // A click above or below the thumb moves one screen that way.
+          const direction = event.clientY < pageThumb.getBoundingClientRect().top ? -1 : 1;
+          animatePageTo((pageAnimating ? pageGoal : window.scrollY) + direction * innerHeight * 0.875, 0);
+          return;
+        }
+        stopPageGlide();
+        pageBarDrag = { pointerId: event.pointerId, startY: event.clientY, startScroll: window.scrollY };
+        pageBar.classList.add("is-dragging");
+        pageBar.setPointerCapture(event.pointerId);
+      });
+      pageBar.addEventListener("pointermove", (event) => {
+        if (pageBarDrag?.pointerId !== event.pointerId) return;
+        const travel = innerHeight - pageThumbHeight();
+        window.scrollTo(0, pageBarDrag.startScroll + ((event.clientY - pageBarDrag.startY) * pageMaxScroll()) / travel);
+      });
+      // Also fires after pointerup and pointercancel.
+      pageBar.addEventListener("lostpointercapture", () => {
+        pageBarDrag = null;
+        pageBar.classList.remove("is-dragging");
+      });
+      addEventListener("scroll", updatePageBar, { passive: true });
+      addEventListener("resize", updatePageBar);
+      // Filters and opened prompts change the page's height.
+      new ResizeObserver(updatePageBar).observe(document.body);
 
       addEventListener("pointerdown", startPageDrag);
       addEventListener("pointermove", movePageDrag, { passive: false });
