@@ -95,6 +95,7 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~547.4K |
 | GPT-6.3 Astra | extra high | 258K | ~184.8K |
+| GPT-6.2 Sol | extra high | 475K | ~113.1K |
 
 <details>
 <summary>Show prompt</summary>
@@ -400,6 +401,7 @@ An original cinematic Three.js scene, made with complete creative freedom.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~280.8K |
 | GPT-6.3 Astra | extra high | 258K | ~150.7K |
+| Claude Opus 5.5 | high | 400K | ~213.5K |
 | GPT-6.2 Sol | extra high | 475K | ~77.4K |
 
 <details>

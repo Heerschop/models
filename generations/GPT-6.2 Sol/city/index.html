@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090e12">
+    <meta name="description" content="The Last Light. An interactive science fiction short film about memory in a forgotten world.">
+    <title>The Last Light — An Interactive Short Film</title>
+    <script type="module" crossorigin src="./assets/index-Dy2I0FPR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-C780X-uL.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-B61d0Inq.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-addons-D8Yw5b8j.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B909mFqn.css">
+  </head>
+  <body>
+    <main class="screening" id="screening">
+      <header class="masthead">
+        <a class="wordmark" href="./" aria-label="The Last Light, home">
+          <span class="logo-mark" data-icon="aperture" aria-hidden="true"></span>
+          <span>THE LAST LIGHT</span>
+        </a>
+        <div class="header-actions">
+          <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Unmute audio">
+            <span data-icon="muted" aria-hidden="true"></span><span id="sound-text">Sound off</span>
+          </button>
+          <button class="director-toggle" id="director-toggle" type="button" aria-expanded="false" aria-controls="director-panel">
+            <span data-icon="viewfinder" aria-hidden="true"></span><span id="mode-label">Director mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="frame" id="frame" aria-label="Film screen">
+        <div class="poster" aria-hidden="true"></div>
+        <canvas id="film" aria-label="Real-time view of the city's environment"></canvas>
+        <div class="frame-shade" aria-hidden="true"></div>
+        <div class="viewfinder-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+        <div class="opening" id="opening">
+          <p class="eyebrow"><span aria-hidden="true"></span>An interactive short film</p>
+          <h1>THE LAST<br><em>LIGHT</em></h1>
+          <p class="tagline">A journey through a forgotten world.</p>
+          <div class="opening-actions">
+            <button type="button" class="play-film" id="play-film"><span data-icon="play" aria-hidden="true"></span>Play film</button>
+            <span class="runtime"><span data-icon="clock" aria-hidden="true"></span>1 MIN 48 SEC</span>
+          </div>
+        </div>
+
+        <div class="shot-id" id="shot-id" aria-hidden="true">
+          <div class="shot-progress"><span class="shot-line"></span><span id="shot-count">01</span><span class="shot-total"> / 07</span></div>
+          <span class="shot-title" id="shot-title">The Awakening</span>
+        </div>
+
+        <div class="end-screen" id="end-screen" hidden>
+          <button class="play-film" id="replay" type="button"><span data-icon="restart" aria-hidden="true"></span>Replay film</button>
+        </div>
+
+        <aside class="director-panel" id="director-panel" aria-label="Director mode" hidden>
+          <div class="director-title">
+            <div><p class="eyebrow">Director mode</p><h2>Viewpoints</h2></div>
+            <button class="icon-button close-director" id="close-director" type="button" aria-label="Return to cinematic mode" title="Return to cinematic mode"><span data-icon="close" aria-hidden="true"></span></button>
+          </div>
+          <div class="viewpoints" id="viewpoints"></div>
+          <div class="director-footer">
+            <span>Drag to orbit · Scroll to zoom</span>
+            <button type="button" class="reset-button" id="reset-camera"><span data-icon="restart" aria-hidden="true"></span>Reset camera</button>
+          </div>
+        </aside>
+        <p class="notice" id="notice" role="status" hidden></p>
+      </section>
+
+      <section class="transport" aria-label="Playback controls">
+        <button class="icon-button transport-play" id="transport-play" type="button" aria-label="Play" title="Play"><span data-icon="play" aria-hidden="true"></span></button>
+        <div class="timecode"><span id="elapsed">00:00</span><span class="time-slash"> / </span><span>01:48</span></div>
+        <div class="timeline-wrap">
+          <input class="slider timeline" id="timeline" type="range" min="0" max="108" step="0.1" value="0" aria-label="Film timeline" aria-valuetext="00:00 of 01:48">
+          <div class="timeline-ticks" id="timeline-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="transport-audio">
+          <button class="icon-button" id="mute" type="button" aria-label="Unmute audio" title="Unmute audio"><span data-icon="muted" aria-hidden="true"></span></button>
+          <input class="slider volume" id="volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+        </div>
+        <span class="control-separator" aria-hidden="true"></span>
+        <button class="icon-button fullscreen" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen"><span data-icon="fullscreen" aria-hidden="true"></span></button>
+      </section>
+
+      <section class="chapter-section" aria-labelledby="chapter-heading">
+        <div class="chapter-header"><h2 id="chapter-heading">Chapters</h2><span class="chapter-rule"></span><span class="chapter-count">01 — 07</span></div>
+        <nav class="chapter-grid" id="chapter-grid" aria-label="Film chapters"></nav>
+      </section>
+      <noscript><p class="notice">Enable JavaScript to play the film.</p></noscript>
+    </main>
+  </body>
+</html>

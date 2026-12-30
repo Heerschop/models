@@ -336,10 +336,12 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "city", effort: "extra high", context: "400K", tokens: "~547.4K", date: "2026-12-27" },
     { model: "GPT-6.3 Astra", prompt: "city", effort: "extra high", context: "258K", tokens: "~184.8K", date: "2026-12-29" },
+    { model: "GPT-6.2 Sol", prompt: "city", effort: "extra high", context: "475K", tokens: "~113.1K", date: "2026-12-29" },
     { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "mantion", effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
     { model: "Claude Opus 5.6", prompt: "unlimited", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "unlimited", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
+    { model: "Claude Opus 5.5", prompt: "unlimited", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
     { model: "GPT-6.2 Sol", prompt: "unlimited", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
   ],
 };
