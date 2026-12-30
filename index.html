@@ -1461,6 +1461,7 @@
         return section?.querySelector(".grid") || visibleCarouselTracks()[0] || null;
       }
 
+      /* The whole section drags its row, prompt title included. The summary stays out so a click still opens the prompt. */
       function canStartCarouselDrag(target) {
         if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
         if (!target.closest("#gallery") || target.closest(".gallery-head")) return false;
