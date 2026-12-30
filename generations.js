@@ -5,7 +5,7 @@
 //   3. Add an entry to `generations` below
 //
 // Required: model, prompt (both match the folder names).
-// Optional: effort, context, tokens, conversation, date,
+// Optional: effort, context, tokens, date,
 //           entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
 // Models appear in the order they are first listed here, best to worst by LMArena WebDev score (23 Dec 2026).
@@ -320,10 +320,10 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "GPT-6.2 Sol", prompt: "dragon", effort: "extra high", context: "475K", tokens: "~91.9K", date: "2026-12-24" },
     { model: "GPT-6", prompt: "dragon", entry: "wyrm_dragon_threejs.html", date: "2026-12-23" },
     { model: "Muse Wonder", prompt: "dragon", entry: "dragonflight.html", date: "2026-12-23" },
-    { model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", conversation: "403 messages, ~95.1K", date: "2026-12-22" },
-    { model: "Grok 4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", conversation: "388 messages, ~110.2K", date: "2026-12-22" },
+    { model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", date: "2026-12-22" },
+    { model: "Grok 4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", date: "2026-12-22" },
     { model: "Muse Glimmer 1.5", prompt: "dragon", context: "131K", date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", conversation: "42 messages, ~12.3K", date: "2026-12-22" },
+    { model: "Composer 2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", date: "2026-12-22" },
     { model: "Claude Opus 5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", date: "2026-12-22" },
     { model: "GPT-6.3 Astra", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", date: "2026-12-23" },
     { model: "Claude Opus 5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", date: "2026-12-22" },

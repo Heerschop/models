@@ -23,7 +23,7 @@ python3 -m http.server 8080
 3. Add an entry to `generations` in `generations.js`:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", conversation: "403 messages, ~95.1K" },
+{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
 Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
