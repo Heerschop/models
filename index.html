@@ -264,23 +264,37 @@
       }
 
       .prompt-block {
-        /* Extra room for the copy button. It scrolls away with the text, leaving the 1rem block padding. */
-        --prompt-top-space: calc(36px + 0.35rem - 1rem);
+        /* A 6px thumb with 7px of space on each side. */
+        --prompt-scrollbar: 20px;
         position: relative;
         max-width: 52rem;
         margin-top: 0.5rem;
-        padding-block: 1rem;
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--raised);
       }
 
+      /* Keep 1rem clear above and below the text while it scrolls. They stop before the scrollbar. */
+      .prompt-block::before,
+      .prompt-block::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0 var(--prompt-scrollbar) auto 0;
+        height: 1rem;
+        background: var(--raised);
+        pointer-events: none;
+      }
+
+      .prompt-block::after {
+        inset: auto var(--prompt-scrollbar) 0 0;
+      }
+
       .prompt-block pre {
         margin: 0;
-        /* The 1px absorbs rounding, so a prompt of exactly six lines does not scroll. */
-        max-height: calc(6lh + var(--prompt-top-space) + 1px);
-        padding: var(--prompt-top-space) 1rem 0;
+        max-height: 12rem;
+        padding: 1rem;
         overflow: auto;
         color: var(--text);
         font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -288,6 +302,12 @@
         cursor: text;
         -webkit-user-select: text;
         user-select: text;
+      }
+
+      /* Starts the text below the copy button. It scrolls away with the text. */
+      .prompt-space {
+        display: block;
+        height: 1.6rem;
       }
 
       /* Chrome ignores ::-webkit-scrollbar once scrollbar-width or scrollbar-color is set. */
@@ -299,7 +319,7 @@
       }
 
       .prompt-block pre::-webkit-scrollbar {
-        width: 10px;
+        width: var(--prompt-scrollbar);
         cursor: default;
       }
 
@@ -315,14 +335,14 @@
         cursor: default;
       }
 
-      /* Keep the scrollbar below the copy button. */
+      /* Keeps the thumb clear of the rounded corners. */
       .prompt-block pre::-webkit-scrollbar-track {
-        margin-top: var(--prompt-top-space);
+        margin-block: 0.35rem;
       }
 
       .prompt-block pre::-webkit-scrollbar-thumb {
-        min-height: 1.75rem;
-        border: 2px solid transparent;
+        min-height: 2.4rem;
+        border: 7px solid transparent;
         border-radius: 999px;
         background: color-mix(in srgb, var(--muted) 55%, transparent);
         background-clip: padding-box;
@@ -339,7 +359,7 @@
         position: absolute;
         z-index: 1;
         top: 0.35rem;
-        right: 0.35rem;
+        right: var(--prompt-scrollbar);
         min-height: 36px;
         padding: 0 0.75rem;
         border-radius: 8px;
@@ -1040,7 +1060,7 @@
           "details",
           {},
           element("summary", { textContent: "Read the prompt" }),
-          element("div", { className: "prompt-block" }, button, element("pre", {}, element("code", { textContent: text }))),
+          element("div", { className: "prompt-block" }, button, element("pre", {}, element("span", { className: "prompt-space" }), element("code", { textContent: text }))),
         );
       }
 
