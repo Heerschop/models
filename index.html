@@ -335,6 +335,11 @@
           cursor: pointer;
         }
 
+        #gallery .gallery-head,
+        #gallery .prompt-head {
+          cursor: auto;
+        }
+
         .grid.is-dragging,
         .grid.is-dragging .card,
         body.is-page-dragging,
@@ -1308,6 +1313,44 @@
         return best;
       }
 
+      function carouselTrackForDrag(target) {
+        const section = target instanceof Element ? target.closest(".prompt") : null;
+        return section?.querySelector(".grid") || visibleCarouselTracks()[0] || null;
+      }
+
+      function canStartCarouselDrag(target) {
+        if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
+        if (!target.closest("#gallery") || target.closest(".gallery-head")) return false;
+        if (target.closest(".prompt-head, summary, button, input, textarea, select, pre, .prompt-block")) return false;
+        const link = target.closest("a");
+        return !link || link.classList.contains("card");
+      }
+
+      function beginCarouselDrag(track, event) {
+        if (!track || !event.isPrimary) return;
+        carouselLead = track;
+        carouselPointer = { track, pointerId: event.pointerId, type: event.pointerType };
+        clearTimeout(carouselSettleTimer);
+        if (event.button !== 0) return;
+        cancelAnimationFrame(carouselAnim);
+        // In the last few pixels it already looks still, so a tap there should open the card.
+        const caught = carouselAnimating && Math.abs(carouselGoal.end - carouselGoal.lead.scrollLeft) > 12;
+        carouselAnimating = false;
+        carouselDragMoved = false;
+        carouselDrag = {
+          track,
+          caught,
+          touch: event.pointerType !== "mouse",
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          startScroll: track.scrollLeft,
+          moved: false,
+          samples: [{ x: event.clientX, t: performance.now() }],
+        };
+        setLinkedCarousels(true);
+      }
+
       function endCarouselDrag(track, event) {
         if (!carouselDrag || carouselDrag.track !== track) return;
         if (event && carouselDrag.pointerId !== event.pointerId) return;
@@ -1446,28 +1489,7 @@
         );
         track.addEventListener("focusin", takeLead);
         track.addEventListener("pointerdown", (event) => {
-          if (!event.isPrimary) return;
-          takeLead();
-          carouselPointer = { track, pointerId: event.pointerId, type: event.pointerType };
-          clearTimeout(carouselSettleTimer);
-          if (event.button !== 0) return;
-          cancelAnimationFrame(carouselAnim);
-          // In the last few pixels it already looks still, so a tap there should open the card.
-          const caught = carouselAnimating && Math.abs(carouselGoal.end - carouselGoal.lead.scrollLeft) > 12;
-          carouselAnimating = false;
-          carouselDragMoved = false;
-          carouselDrag = {
-            track,
-            caught,
-            touch: event.pointerType !== "mouse",
-            pointerId: event.pointerId,
-            startX: event.clientX,
-            startY: event.clientY,
-            startScroll: track.scrollLeft,
-            moved: false,
-            samples: [{ x: event.clientX, t: performance.now() }],
-          };
-          setLinkedCarousels(true);
+          beginCarouselDrag(track, event);
         });
         const onPointerMove = (event) => {
           if (!carouselDrag || carouselDrag.track !== track || carouselDrag.pointerId !== event.pointerId) return;
@@ -1725,7 +1747,7 @@
 
       function pageDragAllowed(target) {
         if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
-        if (target.closest("button, input, textarea, select, summary, pre")) return false;
+        if (target.closest("button, input, textarea, select, summary, pre, .prompt-head")) return false;
         const link = target.closest("a");
         return !link || link.classList.contains("card");
       }
@@ -1794,12 +1816,16 @@
         if (!pageDragAllowed(event.target)) return;
         const caught = pageAnimating && Math.abs(pageGoal - window.scrollY) > 12;
         stopPageGlide();
+        // Cards already start a row drag. Elsewhere below the header, a sideways drag should do the same.
+        if (!carouselDrag && canStartCarouselDrag(event.target)) {
+          beginCarouselDrag(carouselTrackForDrag(event.target), event);
+        }
         pageDrag = {
           pointerId: event.pointerId,
           startX: event.clientX,
           startY: event.clientY,
           startScroll: window.scrollY,
-          fromCarousel: Boolean(event.target.closest(".grid")),
+          fromCarousel: Boolean(carouselDrag),
           caught,
           moved: false,
           samples: [{ y: event.clientY, t: performance.now() }],
@@ -1817,6 +1843,15 @@
               return;
             }
             if (Math.abs(dy) < 6 || Math.abs(dy) <= Math.abs(dx)) return;
+            // Vertical wins: drop the pending row drag so the page can scroll.
+            if (carouselDrag && !carouselDrag.moved) {
+              const track = carouselDrag.track;
+              if (carouselDrag.caught) endCarouselDrag(track, event);
+              else {
+                carouselDrag = null;
+                setLinkedCarousels(false);
+              }
+            }
           } else if (Math.abs(dy) < 6) {
             return;
           }
@@ -1875,6 +1910,12 @@
       addEventListener(
         "click",
         (event) => {
+          if (carouselDragMoved && event.target.closest(".card")) {
+            event.preventDefault();
+            event.stopPropagation();
+            carouselDragMoved = false;
+            return;
+          }
           if (!pageDragMoved) return;
           pageDragMoved = false;
           // A drag that ends on a card must not open it. Filters and other controls still receive the click.
