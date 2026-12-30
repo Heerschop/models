@@ -363,14 +363,16 @@
         min-height: 36px;
         padding: 0 0.75rem;
         border-radius: 8px;
-        background: var(--raised);
+        background: color-mix(in srgb, var(--raised) 25%, transparent);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
         color: var(--muted);
         font-size: 0.875rem;
       }
 
       .prompt-block button:hover {
         color: var(--text);
-        background: var(--raised-2);
+        background: color-mix(in srgb, var(--raised-2) 50%, transparent);
       }
 
       .carousel {

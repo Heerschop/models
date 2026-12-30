@@ -25,7 +25,7 @@ touches:
 
 ## Watch out
 - The clear strips cover the text and must stop before the scrollbar, or they hide the ends of it.
-- The copy button has a solid background, so moving it back to the right edge would hide the scrollbar thumb at the start.
+- The copy button has a blurred background, so moving it back to the right edge would blur over the scrollbar thumb at the start.
 
 ## In the code:
 - `index.html`: `.prompt-block pre` has `padding: 1rem` and `max-height: 12rem`, `::-webkit-scrollbar-track` has `margin-block: 0.35rem`, and `--prompt-scrollbar` is the scrollbar width that the button and the clear strips also use to stay beside it. The clear strips are `.prompt-block::before` and `::after`. `.prompt-space` is the spacer, created in `createPromptBlock`.
