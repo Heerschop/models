@@ -1,10 +1,10 @@
-# models
+# Aivora
 
 Side-by-side comparison of AI coding models. Each model gets the same prompt with no extra instructions; the generated projects are stored and reviewed against each other. Effort is listed with each run.
 
-[![Five Claude Opus 5.6 scenes in rotation: a red dragon, a stag with glowing antlers, a robot in a city, a needle and red thread, and a snowy mansion.](preview.gif)](https://heerschop.github.io/models/)
+[![Five Claude Opus 5.6 scenes in rotation: a red dragon, a stag with glowing antlers, a robot in a city, a needle and red thread, and a snowy mansion.](preview.gif)](https://aivora.dev/)
 
-Open the live gallery at <https://heerschop.github.io/models/>.
+Open the live gallery at <https://aivora.dev/>.
 
 Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
