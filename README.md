@@ -6,7 +6,7 @@ Side-by-side comparison of AI coding models. Each model gets the same prompt wit
 
 Open the live gallery at <https://aivora.dev/>.
 
-Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
+Generations live under `generations/<model>/<prompt>/v1/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
 ## Gallery
 
@@ -18,7 +18,7 @@ python3 -m http.server 8080
 
 ### Add a generation
 
-1. Put the scene in `generations/<model>/<prompt>/`. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
+1. Put the scene in `generations/<model>/<prompt>/v1/`. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
 2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
 3. Add an entry to `generations` in `generations.js`:
 

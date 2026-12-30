@@ -5,13 +5,13 @@ description: Adds generated scenes to this comparison gallery. Use when asked to
 
 # Add a generation
 
-A generation is one model's result for one prompt, stored at `generations/<model>/<prompt>/`. The gallery reads `generations.js`. Do not change generated scene code except to fix paths that would break on GitHub Pages.
+A generation is one model's result for one prompt, stored at `generations/<model>/<prompt>/v1/`. The gallery reads `generations.js`. Do not change generated scene code except to fix paths that would break on GitHub Pages.
 
 ## Find what to add
 
-Compare folders under `generations/` with the `generations` list in `generations.js`. Add every folder that is missing from that list, unless the user named specific ones.
+Compare folders under `generations/` with the `generations` list in `generations.js`. Add every `<model>/<prompt>` folder with a scene that is missing from that list, unless the user named specific ones.
 
-If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/` first. Folder names must match the `model` and `prompt` values.
+If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/v1/` first. Folder names must match the `model` and `prompt` values.
 
 ## Make the scene load from the gallery
 
@@ -28,11 +28,11 @@ Capture the running scene, not a title card, loader, or usage screenshot.
 1. Serve the repo root: `python3 -m http.server 8080`
 2. Open the scene. If it waits on a start button, start it. If it supports `?autoplay`, that is fine for the capture only.
 3. Wait until the subject is visible and any title card has faded.
-4. Save `generations/<model>/<prompt>/thumbnail.jpg`, 16:9, about 960x540. Crop letterbox bars and on-screen controls when they would dominate the card.
+4. Save `generations/<model>/<prompt>/v1/thumbnail.jpg`, 16:9, about 960x540. Crop letterbox bars and on-screen controls when they would dominate the card.
 
 ## README
 
-Copy the structure of an existing file such as `generations/Grok 4.7/dragon/README.md`. The title is `# <model> · <prompt>`. Keep the serve command, then a Usage table with Effort, Context size, and Tokens used.
+Copy the structure of an existing file such as `generations/Grok 4.7/dragon/v1/README.md`. The title is `# <model> · <prompt>`. Keep the serve command, then a Usage table with Effort, Context size, and Tokens used.
 
 Use `-` for a value that was not recorded. Do not invent token counts or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
 

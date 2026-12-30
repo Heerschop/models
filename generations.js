@@ -1,6 +1,6 @@
 // The gallery's content. To add a generation:
 //
-//   1. Put the scene in generations/<model>/<prompt>/
+//   1. Put the scene in generations/<model>/<prompt>/v1/
 //   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
 //   3. Add an entry to `generations` below
 //

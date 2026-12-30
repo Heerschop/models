@@ -1113,7 +1113,7 @@
       const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
       const scenes = generations.map((generation) => {
-        const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/`;
+        const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/v1/`;
         const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
         return {
           ...generation,
