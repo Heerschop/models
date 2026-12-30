@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The night the moon fell</title>
+<meta name="claude:search" content="A two-minute real-time 3D animated short film, made in Three.js. A stag with glowing antlers crosses a dark enchanted forest to a black lake and lifts the drowned moon out of the water. The viewer watches, pauses, scrubs, goes full screen and turns on a live synthesised score. Dark, cinematic widescreen look; also a WebGL demo, animated fairy tale or fantasy scene.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#020405;color:#efe9dc;color-scheme:dark;overflow:hidden;font:500 18px/1.4 "Cormorant Infant","Iowan Old Style",Georgia,serif}
+main{position:fixed;inset:0;display:grid;place-items:center;outline:0}
+main.idle{cursor:none}
+#frame{position:relative;overflow:hidden;background:#020405;width:min(100vw,239vh);height:min(100vh,max(41.8vw,280px))}
+canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.ready canvas{opacity:1}
+h1{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:0 6%;font-weight:400;font-size:clamp(34px,6.2vw,92px);line-height:1.05;text-wrap:balance;pointer-events:none;color:#f6efdf;text-shadow:0 0 40px rgba(255,214,150,.35),0 0 4px rgba(2,4,5,.6)}
+#load{position:absolute;left:0;right:0;top:calc(50% + clamp(34px,5vw,70px));text-align:center;transition:opacity .6s}
+#load i{display:block;width:min(240px,50%);height:1px;margin:0 auto 12px;background:rgba(239,233,220,.2)}
+#load b{display:block;height:1px;width:0;background:#ffdca4;transition:width .3s}
+.ready #load{opacity:0;pointer-events:none}
+#load a{color:#ffdca4}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:6px;padding:26px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(2,4,5,.82));opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.ready nav{opacity:1;visibility:visible}
+.ready.idle nav{opacity:0;visibility:hidden}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:22px;min-width:44px;height:44px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;white-space:nowrap}
+button:hover{background:rgba(239,233,220,.12)}
+:focus-visible{outline:2px solid #ffdca4;outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sound{border:1px solid rgba(255,220,164,.5)}
+#seek{flex:1;height:44px;margin:0 6px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;--p:0%}
+#seek::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#ffdca4 var(--p),rgba(239,233,220,.28) var(--p))}
+#seek::-moz-range-track{height:2px;background:linear-gradient(90deg,#ffdca4 var(--p),rgba(239,233,220,.28) var(--p))}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border-radius:50%;background:#ffdca4;border:0}
+#seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#ffdca4;border:0}
+#again{position:absolute;left:50%;top:calc(50% + clamp(40px,6vw,84px));transform:translateX(-50%);border:1px solid rgba(255,220,164,.5);padding:0 20px}
+[hidden]{display:none!important}
+@media(max-width:560px){#sound span{display:none}nav{gap:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage" tabindex="-1">
+  <div id="frame">
+    <canvas id="film" role="img" aria-label="A stag with glowing antlers walks through a dark forest to a lake and lifts the fallen moon out of the water"></canvas>
+    <h1 id="title">The night the moon fell</h1>
+    <div id="load" role="status"><i><b id="bar"></b></i><span id="stageText">Loading</span></div>
+    <button id="again" hidden>Watch again</button>
+  </div>
+  <nav aria-label="Film controls">
+    <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14"/></svg></button>
+    <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path id="waves" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span id="soundText">Turn sound on</span></button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the film">
+    <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</main>
+<script src="src/core.js"></script>
+<script src="src/world.js"></script>
+<script src="src/stag.js"></script>
+<script src="src/effects.js"></script>
+<script src="src/post.js"></script>
+<script src="src/film.js"></script>
+<script src="src/score.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<script type="module">
+const $ = id => document.getElementById(id), stage = $('stage'), frame = $('frame'), title = $('title');
+const fail = m => { $('stageText').textContent = m; $('bar').parentNode.hidden = true; };
+try {
+  window.THREE = await import('three');
+} catch { fail('Three.js could not be loaded. Check your connection and reload.'); throw 0; }
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: $('film'), antialias: false, alpha: false, powerPreference: 'high-performance' }); }
+catch { fail('This film needs WebGL 2, which this browser has turned off or does not support.'); throw 0; }
+renderer.autoClear = false; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+
+const film = new Film(renderer), score = new Score(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+await film.build((p, text) => { $('bar').style.width = p * 100 + '%'; $('stageText').textContent = text; });
+let playing = !calm, dragging = false, sound = false, idleAt = 0, ended = 0, last = 0, slow = 0, count = 0;
+film.onStep = (leg, shot) => score.step(leg, shot);
+
+// ── the frame: 2.39:1 where there is room, taller on narrow screens
+function layout() {
+  const W = innerWidth, H = innerHeight, a = W / H, want = a >= 1.5 ? 2.39 : a >= 1 ? 1.85 : a >= 0.7 ? 1.3 : 0.9;
+  const w = Math.min(W, H * want), h = Math.min(H, w / want);
+  frame.style.width = w + 'px'; frame.style.height = h + 'px';
+  const dpr = Math.min(devicePixelRatio || 1, 2), px = w * h * dpr * dpr, cap = Math.min(1, Math.sqrt(1.75e6 / px));
+  film.resize(w * dpr * cap, h * dpr * cap); if (!playing) film.render();
+}
+addEventListener('resize', layout);
+
+function showTitle(T) {
+  const o = ended ? 1 : pulse(1.6, 3.4, 6.2, 7.8, T);
+  title.style.opacity = o; title.style.letterSpacing = 0.012 + T * 0.0016 + 'em';
+}
+const setPlay = on => {
+  if (on && ended) { ended = 0; $('again').hidden = true; film.seek(0); }
+  playing = on; $('play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('playIcon').setAttribute('d', on ? 'M8 5v14M16 5v14' : 'M7 4.500l12 7.500-12 7.500z'); score.set(sound, on);
+};
+const setSound = on => {
+  sound = on; score.set(on, playing); $('sound').setAttribute('aria-pressed', on); $('soundText').textContent = on ? 'Sound is on' : 'Turn sound on';
+  $('waves').setAttribute('d', on ? 'M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11' : 'M16 9.500l5 5M21 9.500l-5 5');
+};
+const go = T => { ended = 0; $('again').hidden = true; film.seek(T); film.render(); sync(); };
+function sync() { const p = film.time / SHOTS.total; if (!dragging) $('seek').value = p * 1000; $('seek').style.setProperty('--p', p * 100 + '%'); $('seek').setAttribute('aria-valuetext', film.shot.name); showTitle(film.time); }
+
+stage.addEventListener('click', e => { if (e.detail) stage.focus({ preventScroll: true }); }); // a mouse click must not leave the space bar stuck on a button
+$('play').onclick = () => setPlay(!playing);
+$('sound').onclick = () => setSound(!sound);
+$('again').onclick = () => setPlay(true);
+$('seek').oninput = e => { dragging = true; go((e.target.value / 1000) * SHOTS.total); };
+$('seek').onchange = () => { dragging = false; };
+$('film').onclick = () => setPlay(!playing);
+$('full').onclick = () => { const p = document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.(); p?.catch?.(() => {}); };
+if (!document.fullscreenEnabled) $('full').hidden = true;
+addEventListener('keydown', e => {
+  wake(); if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase(), onButton = e.target.closest?.('button');
+  if (k === ' ' && !onButton) { e.preventDefault(); setPlay(!playing); }
+  if (k === 'm') setSound(!sound);
+  if (k === 'f') $('full').click();
+  if ((k === 'arrowright' || k === 'arrowleft') && e.target !== $('seek')) go(clamp(film.time + (k === 'arrowright' ? 5 : -5), 0, SHOTS.total - 0.05));
+});
+const wake = () => { stage.classList.remove('idle'); idleAt = performance.now() + (sound ? 2600 : 6000); };
+for (const n of ['pointermove', 'pointerdown', 'focusin']) addEventListener(n, wake);
+document.addEventListener('visibilitychange', () => { last = 0; score.set(sound && !document.hidden, playing); });
+
+// ── resolution follows the graphics card: measured GPU time where the browser offers it, frame time where not
+const gl = renderer.getContext(), clock = gl.getExtension('EXT_disjoint_timer_query_webgl2');
+let query = null, gpu = 0, reads = 0;
+function timed(draw) {
+  if (!clock) return draw();
+  if (query) {
+    draw(); if (!gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) return;
+    const ms = gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6; if (!gl.getParameter(clock.GPU_DISJOINT_EXT) && ms > 0) { gpu = gpu ? lerp(gpu, ms, 0.3) : ms; reads++; }
+    gl.deleteQuery(query); query = null; return;
+  }
+  query = gl.createQuery(); gl.beginQuery(clock.TIME_ELAPSED_EXT, query); draw(); gl.endQuery(clock.TIME_ELAPSED_EXT);
+}
+function setQuality(q) { q = clamp(q, 0.55, 1); film.shot.q = q; if (Math.abs(q - film.quality) > 0.02) { film.quality = q; film.applySize(); } gpu = reads = slow = count = 0; }
+film.onShot = shot => setQuality(shot.q ?? film.quality); // each shot remembers what it could afford
+function steer(dt) {
+  if (dt > 0.1) return;
+  if (clock) { if (reads < 7) return; const want = clamp(film.quality * Math.sqrt(14 / gpu), 0.55, 1), r = want / film.quality;
+    if (r < 0.92 || (r > 1.12 && film.t < 1.5)) setQuality(want); else reads = 0; return; } // sharpen only just after a cut, where nobody sees it
+  slow += dt; if (++count < 45) return; const ms = (slow / count) * 1000; if (ms > 20.5) setQuality(film.quality * (ms > 30 ? 0.8 : 0.9)); slow = count = 0;
+}
+
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = last ? (now - last) / 1000 : 1 / 60; last = now;
+  if (now > idleAt && playing && !ended && !stage.contains(document.activeElement?.closest?.('nav :focus-visible') ?? null)) stage.classList.add('idle');
+  if (ended) { if (now > ended) setPlay(true); return; }
+  if (!playing || dragging) return;
+  steer(dt);
+  if (!film.advance(Math.min(dt, 1 / 15))) { ended = now + 9000; $('again').hidden = false; stage.classList.remove('idle'); showTitle(0); return; }
+  timed(() => film.render()); score.update(film.time); sync();
+}
+layout(); film.seek(calm ? 91.4 : 0); film.render(); setPlay(playing); sync(); stage.classList.add('ready'); wake();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

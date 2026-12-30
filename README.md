@@ -71,6 +71,7 @@ A moon stag with glowing antlers moving through a magical forest.
 | Muse Glimmer 1.5 | - | 131K | ~92K |
 | Claude Opus 5.5 | extra high | 1.0M | ~298.8K |
 | Claude Opus 5.6 | extra high | 400K | ~125.2K |
+| Claude Opus 5.6 (run 2) | extra high | 400K | ~377.9K |
 | GPT-6.2 Sol | - | 475K | ~96.5K |
 
 <details>
@@ -401,6 +402,7 @@ An original cinematic Three.js scene, made with complete creative freedom.
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~280.8K |
+| Claude Opus 5.6 (run 2) | extra high | 400K | ~314.5K |
 | GPT-6.3 Astra | extra high | 258K | ~150.7K |
 | GPT-6.3 Astra (run 2) | extra high | 258K | ~152.6K |
 | Claude Opus 5.5 | high | 400K | ~213.5K |
