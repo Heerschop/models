@@ -43,6 +43,9 @@
       }
 
       body {
+        /* Always as wide as the window, so the page does not resize when the scrollbar appears or disappears. */
+        width: 100vw;
+        overflow-x: hidden;
         min-height: 100vh;
         background:
           radial-gradient(80% 50% at 12% -10%, rgba(240, 163, 94, 0.16), transparent 55%),
@@ -1796,7 +1799,11 @@
           const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
           if (card && !card.closest("li")?.hidden) {
             card.focus({ preventScroll: true });
+            // Bring the card into its row, but leave the page where it was if the row is already on screen.
+            const { top, bottom } = card.getBoundingClientRect();
+            const pageTop = window.scrollY;
             card.scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (bottom > 0 && top < innerHeight) window.scrollTo(0, pageTop);
             syncCarouselsFrom(card.closest(".grid"));
           }
         }
@@ -1906,6 +1913,11 @@
 
       function startPageDrag(event) {
         if (!event.isPrimary || event.button !== 0 || event.pointerType !== "mouse") return;
+        // The page's own scrollbar also sends this event, but the browser does that scrolling.
+        if (event.clientX >= document.documentElement.clientWidth) {
+          stopPageGlide();
+          return;
+        }
         if (!pageDragAllowed(event.target)) return;
         const caught = pageAnimating && Math.abs(pageGoal - window.scrollY) > 12;
         stopPageGlide();
@@ -1949,6 +1961,9 @@
             return;
           }
           pageDrag.moved = true;
+          // Start from here, so the first 6px do not make the page jump.
+          pageDrag.startY = event.clientY;
+          pageDrag.startScroll = pageDrag.scroll = window.scrollY;
           document.body.classList.add("is-page-dragging");
           try {
             document.documentElement.setPointerCapture(event.pointerId);
@@ -1962,7 +1977,13 @@
         while (pageDrag.samples.length > 2 && now - pageDrag.samples[0].t > 120) {
           pageDrag.samples.shift();
         }
+        // The wheel or a key moved the page during the drag: continue from there instead of jumping back.
+        if (Math.abs(window.scrollY - pageDrag.scroll) > 1) {
+          pageDrag.startY = event.clientY;
+          pageDrag.startScroll = window.scrollY;
+        }
         window.scrollTo(0, pageDrag.startScroll - (event.clientY - pageDrag.startY));
+        pageDrag.scroll = window.scrollY;
       }
 
       function endPageDrag(event) {
@@ -2000,6 +2021,10 @@
         },
         { passive: true },
       );
+      // Otherwise a running glide would pull the page back from Page Down, End and the arrow keys.
+      addEventListener("keydown", () => {
+        if (pageAnimating) stopPageGlide();
+      });
       addEventListener(
         "click",
         (event) => {
