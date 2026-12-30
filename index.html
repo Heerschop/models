@@ -51,6 +51,8 @@
         color: var(--text);
         font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
         -webkit-font-smoothing: antialiased;
+        -webkit-user-select: none;
+        user-select: none;
       }
 
       body.viewing {
@@ -267,6 +269,9 @@
         color: var(--text);
         font: 0.9rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         white-space: pre-wrap;
+        cursor: text;
+        -webkit-user-select: text;
+        user-select: text;
       }
 
       .prompt-block button {
@@ -335,8 +340,7 @@
           cursor: pointer;
         }
 
-        #gallery .gallery-head,
-        #gallery .prompt-head {
+        #gallery .gallery-head {
           cursor: auto;
         }
 
@@ -944,6 +948,8 @@
           const area = element("textarea", { value: text, readOnly: true });
           area.style.position = "fixed";
           area.style.left = "-9999px";
+          area.style.userSelect = "text";
+          area.style.webkitUserSelect = "text";
           document.body.append(area);
           area.select();
           const copied = document.execCommand("copy");
@@ -1321,7 +1327,7 @@
       function canStartCarouselDrag(target) {
         if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
         if (!target.closest("#gallery") || target.closest(".gallery-head")) return false;
-        if (target.closest(".prompt-head, summary, button, input, textarea, select, pre, .prompt-block")) return false;
+        if (target.closest("summary, button, input, textarea, select, pre, .prompt-block")) return false;
         const link = target.closest("a");
         return !link || link.classList.contains("card");
       }
@@ -1747,7 +1753,7 @@
 
       function pageDragAllowed(target) {
         if (!(target instanceof Element) || document.body.classList.contains("viewing")) return false;
-        if (target.closest("button, input, textarea, select, summary, pre, .prompt-head")) return false;
+        if (target.closest("button, input, textarea, select, summary, pre")) return false;
         const link = target.closest("a");
         return !link || link.classList.contains("card");
       }
@@ -1816,7 +1822,7 @@
         if (!pageDragAllowed(event.target)) return;
         const caught = pageAnimating && Math.abs(pageGoal - window.scrollY) > 12;
         stopPageGlide();
-        // Cards already start a row drag. Elsewhere below the header, a sideways drag should do the same.
+        // Cards already start a row drag. Elsewhere below the header, including the prompt title, a sideways drag should do the same.
         if (!carouselDrag && canStartCarouselDrag(event.target)) {
           beginCarouselDrag(carouselTrackForDrag(event.target), event);
         }
