@@ -1,4 +1,4 @@
-# Claude Opus 5.5 · unlimited
+# Claude Opus 5.5 · freedom
 
 Serve this folder, then open the scene in a browser:
 

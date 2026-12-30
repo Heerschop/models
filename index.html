@@ -993,6 +993,10 @@
 
       const { prompts = [], generations = [] } = window.GALLERY ?? {};
 
+      // Old prompt ids that may still appear in shared links.
+      const renamedPrompts = new Map([["unlimited", "freedom"]]);
+      const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
+
       const scenes = generations.map((generation) => {
         const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/`;
         const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
@@ -1126,7 +1130,7 @@
       function parseFilterParam(name, allowed) {
         const raw = new URLSearchParams(location.search).get(name);
         if (!raw) return new Set();
-        return new Set(raw.split(",").map((value) => value.trim()).filter((value) => allowed.has(value)));
+        return new Set(raw.split(",").map((value) => currentPrompt(value.trim())).filter((value) => allowed.has(value)));
       }
 
       function optionAvailable(kind, value) {
@@ -1761,7 +1765,7 @@
 
       function sceneFromHash() {
         try {
-          const id = decodeURI(location.hash.slice(1));
+          const id = decodeURI(location.hash.slice(1)).replace(/[^/]+$/, currentPrompt);
           return scenes.find((scene) => scene.id === id) ?? null;
         } catch {
           return null;

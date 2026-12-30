@@ -393,7 +393,7 @@ Create a visually breathtaking, cinematic 3D experience in Three.js about a lost
 
 </details>
 
-## Unlimited
+## Freedom
 
 An original cinematic Three.js scene, made with complete creative freedom.
 

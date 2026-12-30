@@ -303,8 +303,8 @@ Your objective is to create an emotionally memorable cinematic experience that d
       text: "Create a visually breathtaking, cinematic 3D experience in Three.js about a lost soul wandering through an ancient, abandoned mansion, searching for peace and salvation. Blend haunting beauty, subtle horror, deep emotion, atmospheric lighting, immersive sound design, and an evocative musical score. Make it feel like a mysterious, melancholic dream caught between life and death. Push visual fidelity, cinematic storytelling, and creative freedom to their absolute limits.",
     },
     {
-      id: "unlimited",
-      title: "Unlimited",
+      id: "freedom",
+      title: "Freedom",
       text: `Create an extraordinary, visually breathtaking cinematic 3D experience using Three.js. Take complete creative freedom over the concept, world, atmosphere, composition, and artistic direction. Surprise me with something truly original, beautiful, immersive, and unforgettable.
 
 Aim for the visual quality of a big-budget cinematic masterpiece, with stunning environments, sophisticated lighting, realistic materials, atmospheric effects, intricate details, and fluid animations. Make every element feel intentional, alive, and artistically exceptional.
@@ -339,9 +339,9 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "GPT-6.2 Sol", prompt: "city", effort: "extra high", context: "475K", tokens: "~113.1K", date: "2026-12-29" },
     { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "mantion", effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
-    { model: "Claude Opus 5.6", prompt: "unlimited", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "unlimited", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
-    { model: "Claude Opus 5.5", prompt: "unlimited", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
-    { model: "GPT-6.2 Sol", prompt: "unlimited", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
+    { model: "Claude Opus 5.6", prompt: "freedom", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "freedom", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
+    { model: "Claude Opus 5.5", prompt: "freedom", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
+    { model: "GPT-6.2 Sol", prompt: "freedom", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
   ],
 };
