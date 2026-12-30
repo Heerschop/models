@@ -1124,6 +1124,13 @@ function applyScale(){
 function tick(now){
   requestAnimationFrame(tick);
   const rdt = Math.min(.25, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, rdt); last = now;
+  // adapt before drawing: resizing clears the canvas, so doing it after the draw shows a black frame
+  frames++; fpsT += rdt;
+  if (fpsT > 2.5){
+    const fps = frames / fpsT; frames = 0; fpsT = 0;
+    if (fps < 40 && prScale > .5){ prScale = Math.max(.5, prScale - .15); applyScale(); }
+    else if (fps > 58 && prScale < 1){ prScale = Math.min(1, prScale + .1); applyScale(); }
+  }
   if (!paused){ W += dt; if (started) T += dt * speed; }
   U.uTime.value = W;
   if (fadeAnim){
@@ -1168,12 +1175,6 @@ function tick(now){
     statusEl.textContent = COARSE ? 'Best with headphones, in landscape' : 'Best with headphones';
     $('go-sound').disabled = false; $('go-quiet').disabled = false;
     hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
-  }
-  frames++; fpsT += rdt;
-  if (fpsT > 2.5){
-    const fps = frames / fpsT; frames = 0; fpsT = 0;
-    if (fps < 40 && prScale > .5){ prScale = Math.max(.5, prScale - .15); applyScale(); }
-    else if (fps > 58 && prScale < 1){ prScale = Math.min(1, prScale + .1); applyScale(); }
   }
 }
 try {

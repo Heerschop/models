@@ -1419,7 +1419,7 @@ function tick(now){
   // hold frame rate by trading resolution, slowly and only when it matters
   if(raw<.25&&!document.hidden){acc+=raw;frames++;
     if(acc>1.1){const ms=acc/frames*1000;let s=scale;if(ms>21)s=max(.42,scale*clamp(17.5/ms,.72,.95));else if(ms<17.4&&scale<1&&++warm>5){s=min(1,scale*1.07);warm=0;}
-      if(ms>21)warm=-6;if(abs(s-scale)>.015){scale=s;resize();}acc=frames=0;}}
+      if(ms>21)warm=-6;if(abs(s-scale)>.015){scale=s;resize();film.dirty=true;}acc=frames=0;}}
   const move=film.mode==='title'||film.playing||film.t>=END;
   if(move||film.dirty||hand.length)U.uTime.value+=dt*(move?1:.0);
   if(film.cut){                                                  // title → film, through black
