@@ -1973,6 +1973,15 @@
           filterEmpty.hidden = true;
           gallery.append(filterEmpty);
         }
+        fadeInGallery();
+      }
+
+      // Everything that generations.js adds appears at once. Not a CSS animation: that would run again after every filter.
+      function fadeInGallery() {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        for (const node of gallery.querySelectorAll(".tabs, #models-toggle, #models-clear, .prompt")) {
+          node.animate({ opacity: [0, 1] }, { duration: 400, easing: "ease-out" });
+        }
       }
 
       const pageTitle = document.title;
