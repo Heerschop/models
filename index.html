@@ -725,7 +725,51 @@
         height: 100%;
         object-fit: cover;
         pointer-events: none;
-        transition: transform 0.7s var(--ease);
+        transition: transform 0.7s var(--ease), opacity 0.8s ease-in-out;
+      }
+
+      .thumb img.is-off {
+        opacity: 0;
+      }
+
+      .version-badge {
+        position: absolute;
+        z-index: 1;
+        top: 0.5rem;
+        right: 0.5rem;
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--bg) 72%, transparent);
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .version-badge span {
+        transition: color 0.8s ease-in-out;
+      }
+
+      .version-badge .is-on {
+        color: var(--accent);
+      }
+
+      /* The details of all versions share one cell, so the card keeps its height while they fade. */
+      .version-stack {
+        display: grid;
+        min-width: 0;
+      }
+
+      .version-stack > span {
+        grid-area: 1 / 1;
+        min-width: 0;
+        transition: opacity 0.8s ease-in-out, visibility 0.8s;
+      }
+
+      .version-stack > .is-off {
+        opacity: 0;
+        visibility: hidden;
       }
 
       .thumb.missing {
@@ -884,16 +928,58 @@
         white-space: nowrap;
       }
 
-      #viewer-usage {
+      #viewer-details {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
         padding: 0 max(1rem, env(safe-area-inset-right)) 0.625rem max(1rem, env(safe-area-inset-left));
+      }
+
+      #versions {
+        display: flex;
+        flex: none;
+        padding: 2px;
+        border-radius: 8px;
+        background: var(--raised);
+        font-size: 0.875rem;
+      }
+
+      #versions a {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        height: 28px;
+        padding: 0 0.6rem;
+        border-radius: 6px;
+        color: var(--muted);
+      }
+
+      /* Makes the area to tap 44px high. */
+      #versions a::after {
+        content: "";
+        position: absolute;
+        inset: -8px 0;
+      }
+
+      #versions a:hover,
+      #versions a[aria-current] {
+        color: var(--text);
+      }
+
+      #versions a[aria-current] {
+        background: var(--line);
+      }
+
+      #versions a:focus-visible {
+        outline-offset: -2px;
+      }
+
+      #viewer-usage {
         color: var(--muted);
         font-size: 0.8125rem;
         font-variant-numeric: tabular-nums;
         line-height: 1.35;
-      }
-
-      #viewer-usage:empty {
-        display: none;
       }
 
       .tool {
@@ -1089,7 +1175,10 @@
           <span class="label">Open in new tab</span>
         </a>
       </div>
-      <p id="viewer-usage"></p>
+      <div id="viewer-details">
+        <nav id="versions" aria-label="Versions"></nav>
+        <p id="viewer-usage"></p>
+      </div>
       <div id="stage">
         <div id="backdrop"></div>
         <p id="loading" role="status">Loading scene…</p>
@@ -1113,15 +1202,21 @@
       const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
       const scenes = generations.map((generation) => {
-        const folder = `./generations/${encodeURIComponent(generation.model)}/${encodeURIComponent(generation.prompt)}/v1/`;
+        const { model, prompt, version = "v1" } = generation;
+        const folder = `./generations/${[model, prompt, version].map(encodeURIComponent).join("/")}/`;
         const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
         return {
           ...generation,
-          id: `${generation.model}/${generation.prompt}`,
+          version,
+          // The first version has no suffix, so links from before there were versions keep opening the same scene.
+          id: version === "v1" ? `${model}/${prompt}` : `${model}/${prompt}/${version}`,
           url: path(generation.entry ?? "index.html"),
           thumbnailUrl: path(generation.thumbnail ?? "thumbnail.jpg"),
         };
       });
+
+      // All versions of a scene, itself included, oldest first.
+      const versionsOf = (scene) => scenes.filter((other) => other.model === scene.model && other.prompt === scene.prompt);
 
       // A generation whose prompt isn't described in the manifest still gets a section.
       const sections = [...prompts];
@@ -1137,16 +1232,19 @@
 
       const hashFor = (scene) => `#${encodeURI(scene.id)}`;
 
-      function createThumb(scene) {
+      function createThumb(...versions) {
         const thumb = element("div", { className: "thumb" });
-        thumb.dataset.model = scene.model;
-        const image = element("img", { alt: "", decoding: "async" });
-        image.addEventListener("error", () => {
-          image.remove();
-          thumb.classList.add("missing");
-        });
-        image.src = scene.thumbnailUrl;
-        thumb.append(image);
+        thumb.dataset.model = versions[0].model;
+        for (const scene of versions) {
+          const image = element("img", { alt: "", decoding: "async" });
+          image.dataset.version = scene.version;
+          image.addEventListener("error", () => {
+            image.remove();
+            if (!thumb.querySelector("img")) thumb.classList.add("missing");
+          });
+          image.src = scene.thumbnailUrl;
+          thumb.append(image);
+        }
         return thumb;
       }
 
@@ -1165,20 +1263,75 @@
         ].filter(Boolean);
       }
 
-      function createCard(scene) {
-        const details = usageParts(scene);
-        const head = element("div", { className: "caption-head" }, element("strong", { textContent: scene.model }));
-        if (scene.date) head.append(element("span", { textContent: formatDate(scene.date) }));
+      function createVersionStack(versions, textFor) {
+        const texts = versions.map((scene) => {
+          const text = element("span", { textContent: textFor(scene) });
+          text.dataset.version = scene.version;
+          return text;
+        });
+        return element("div", { className: "version-stack" }, ...texts);
+      }
+
+      // One card for all versions of a model's scene. It starts on the newest.
+      function createCard(versions) {
+        const newest = versions.at(-1);
+        const head = element("div", { className: "caption-head" }, element("strong", { textContent: newest.model }));
+        if (versions.some((scene) => scene.date)) {
+          head.append(createVersionStack(versions, (scene) => (scene.date ? formatDate(scene.date) : "")));
+        }
 
         const caption = element("div", { className: "caption" }, head);
-        if (details.length) caption.append(element("span", { textContent: details.join(" · ") }));
+        if (versions.some((scene) => usageParts(scene).length)) {
+          caption.append(createVersionStack(versions, (scene) => usageParts(scene).join(" · ")));
+        }
 
-        const card = element("a", { className: "card", href: hashFor(scene) }, createThumb(scene), caption);
-        card.dataset.scene = scene.id;
+        const thumb = createThumb(...versions);
+        if (versions.length > 1) {
+          const labels = versions.map((scene) => {
+            const label = element("span", { textContent: scene.version });
+            label.dataset.version = scene.version;
+            return label;
+          });
+          thumb.append(element("div", { className: "version-badge" }, ...labels));
+        }
+
+        const card = element("a", { className: "card" }, thumb, caption);
+        showVersion(card, newest);
         const item = element("li", {}, card);
-        item.dataset.model = scene.model;
-        item.dataset.prompt = scene.prompt;
+        item.dataset.model = newest.model;
+        item.dataset.prompt = newest.prompt;
         return item;
+      }
+
+      function showVersion(card, scene) {
+        card.href = hashFor(scene);
+        card.dataset.scene = scene.id;
+        const order = versionsOf(scene).map((other) => other.version);
+        const active = order.indexOf(scene.version);
+        for (const node of card.querySelectorAll("[data-version]")) {
+          const index = order.indexOf(node.dataset.version);
+          // Older images stay visible underneath, so the dark background never shows through a fade.
+          node.classList.toggle("is-off", node.tagName === "IMG" ? index > active : index !== active);
+          node.classList.toggle("is-on", index === active);
+        }
+      }
+
+      const canHover = matchMedia("(hover: hover)");
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+      // A card opens the version it shows, so it must not change while someone is about to open it.
+      function cardInUse(card) {
+        return card.matches(":active, :focus-visible") || (canHover.matches && card.matches(":hover"));
+      }
+
+      function showNextVersions() {
+        if (current || document.hidden || reducedMotion.matches) return;
+        for (const card of gallery.querySelectorAll("a.card")) {
+          const scene = scenes.find((other) => other.id === card.dataset.scene);
+          const versions = versionsOf(scene);
+          if (versions.length < 2 || cardInUse(card)) continue;
+          showVersion(card, versions[(versions.indexOf(scene) + 1) % versions.length]);
+        }
       }
 
       function createPlaceholder(model, prompt) {
@@ -1931,9 +2084,9 @@
           const entries = scenes.filter((scene) => scene.prompt === section.id);
           if (!entries.length) continue;
           // Every prompt lists the same models in the same order, so the linked carousels line up.
-          const items = modelOptions.flatMap((model) => {
+          const items = modelOptions.map((model) => {
             const own = entries.filter((scene) => scene.model === model);
-            return own.length ? own.map(createCard) : [createPlaceholder(model, section.id)];
+            return own.length ? createCard(own) : createPlaceholder(model, section.id);
           });
 
           const head = element(
@@ -1990,8 +2143,12 @@
 
       function sceneFromHash() {
         try {
-          const id = decodeURI(location.hash.slice(1)).replace(/[^/]+$/, currentPrompt);
-          return scenes.find((scene) => scene.id === id) ?? null;
+          const [model, prompt, version = "v1"] = decodeURI(location.hash.slice(1)).split("/");
+          return (
+            scenes.find(
+              (scene) => scene.model === model && scene.prompt === currentPrompt(prompt) && scene.version === version,
+            ) ?? null
+          );
         } catch {
           return null;
         }
@@ -2023,21 +2180,33 @@
         stage.append(frame);
       }
 
+      // A link from the open scene to another one.
+      function createSwitchLink(scene, ...children) {
+        const link = element("a", { href: hashFor(scene) }, ...children);
+        if (scene === current) link.setAttribute("aria-current", "true");
+        link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          // Replace the history entry, so Back always returns to the gallery.
+          event.preventDefault();
+          if (scene !== current) location.replace(link.href);
+        });
+        return link;
+      }
+
+      function renderVersions(versions) {
+        const links = versions.length > 1 ? versions.map((scene) => createSwitchLink(scene, scene.version)) : [];
+        $("versions").replaceChildren(...links);
+        $("versions").hidden = !links.length;
+      }
+
       function renderStrip(scene) {
-        const siblings = scenes.filter((other) => other.prompt === scene.prompt);
-        strip.replaceChildren(
-          ...siblings.map((other) => {
-            const link = element("a", { href: hashFor(other) }, createThumb(other), other.model);
-            if (other === scene) link.setAttribute("aria-current", "true");
-            link.addEventListener("click", (event) => {
-              if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-              // Replace the history entry, so Back always returns to the gallery.
-              event.preventDefault();
-              if (other !== current) location.replace(link.href);
-            });
-            return link;
-          }),
+        // One item per model: the open version, and the newest one of the other models.
+        const siblings = scenes.filter(
+          (other) =>
+            other.prompt === scene.prompt &&
+            (other.model === scene.model ? other === scene : other === versionsOf(other).at(-1)),
         );
+        strip.replaceChildren(...siblings.map((other) => createSwitchLink(other, createThumb(other), other.model)));
         stripToggle.hidden = siblings.length < 2;
         strip.hidden = stripToggle.hidden || stripToggle.getAttribute("aria-expanded") === "false";
         centerStrip();
@@ -2057,20 +2226,28 @@
         viewer.hidden = !scene;
         gallery.inert = Boolean(scene);
         document.body.classList.toggle("viewing", Boolean(scene));
-        document.title = scene ? `${scene.model} · ${scene.prompt}` : pageTitle;
+        const versions = scene ? versionsOf(scene) : [];
+        const titleParts = scene ? [scene.model, scene.prompt, versions.length > 1 && scene.version] : [pageTitle];
+        document.title = titleParts.filter(Boolean).join(" · ");
 
         if (scene) {
           stopPageGlide();
           setModelPanelOpen(false);
           $("viewer-title").textContent = scene.model;
-          $("viewer-usage").textContent = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
+          const usage = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
+          $("viewer-usage").textContent = usage;
+          $("viewer-details").hidden = !usage && versions.length < 2;
+          renderVersions(versions);
           $("new-tab").href = scene.url;
           renderStrip(scene);
           loadScene(scene);
         } else {
           stage.querySelector("iframe")?.remove();
           openedFromGallery = false;
-          const card = [...gallery.querySelectorAll(".card")].find((node) => node.dataset.scene === previous.id);
+          const ids = versionsOf(previous).map((other) => other.id);
+          const card = [...gallery.querySelectorAll(".card")].find((node) => ids.includes(node.dataset.scene));
+          // The version may have been changed in the viewer.
+          if (card) showVersion(card, previous);
           if (card && !card.closest("li")?.hidden) {
             card.focus({ preventScroll: true });
             // Bring the card into its row, but leave the page where it was if the row is already on screen.
@@ -2384,6 +2561,7 @@
       syncFilterUi();
       applyFilters();
       sync();
+      setInterval(showNextVersions, 5000);
     </script>
   </body>
 </html>

@@ -1,11 +1,11 @@
 // The gallery's content. To add a generation:
 //
-//   1. Put the scene in generations/<model>/<prompt>/v1/
+//   1. Put the scene in generations/<model>/<prompt>/<version>/
 //   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
-//   3. Add an entry to `generations` below
+//   3. Add an entry to `generations` below. For a new version, add it below the previous one
 //
 // Required: model, prompt (both match the folder names).
-// Optional: effort, context, tokens, date,
+// Optional: version (folder name, default "v1"), effort, context, tokens, date,
 //           entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
 // Models appear in the order they are first listed here, best to worst by LMArena WebDev score (23 Dec 2026).
@@ -342,6 +342,7 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     { model: "GPT-6.2 Sol", prompt: "mantion", effort: "extra high", context: "475K", tokens: "~109.2K", date: "2026-12-30" },
     { model: "Claude Opus 5.6", prompt: "freedom", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
     { model: "GPT-6.3 Astra", prompt: "freedom", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "freedom", version: "v2", effort: "extra high", context: "258K", tokens: "~152.6K", date: "2026-12-30" },
     { model: "Claude Opus 5.5", prompt: "freedom", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
     { model: "GPT-6.2 Sol", prompt: "freedom", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
   ],
