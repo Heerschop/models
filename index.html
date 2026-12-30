@@ -83,7 +83,20 @@
       /* Gallery */
 
       #gallery {
-        padding-bottom: 5rem;
+        --bar-height: 57px;
+        --row-gap: clamp(1.75rem, 4vw, 3rem);
+        --carousel-gap: clamp(1rem, 2vw, 1.5rem);
+        --carousel-cards: 1.18;
+        --carousel-gaps: 1;
+        --card-width: calc(
+          (min(100vw, var(--page)) - 2 * var(--gutter) - var(--carousel-gaps) * var(--carousel-gap)) / var(--carousel-cards)
+        );
+        /* The text below a card, with room for details that wrap onto a second line. */
+        --caption-height: 5.5rem;
+        /* Title line, thumbnail and caption. */
+        --row-height: calc(44px + 0.5rem + var(--card-width) * 9 / 16 + var(--caption-height));
+        /* At the end of the page, two complete rows come first. Only the room left over goes to the space below them. */
+        padding-bottom: clamp(1.4rem, 100svh - var(--bar-height) - 2 * var(--row-height) - var(--row-gap), 5rem);
       }
 
       .topbar {
@@ -293,7 +306,7 @@
       }
 
       .prompt {
-        margin-top: clamp(1.75rem, 4vw, 3rem);
+        margin-top: var(--row-gap);
       }
 
       .prompt-head {
@@ -516,9 +529,6 @@
       }
 
       .carousel {
-        --carousel-gap: clamp(1rem, 2vw, 1.5rem);
-        --carousel-cards: 1.18;
-        --carousel-gaps: 1;
         position: relative;
       }
 
@@ -655,14 +665,14 @@
       }
 
       @media (min-width: 720px) {
-        .carousel {
+        #gallery {
           --carousel-cards: 2.18;
           --carousel-gaps: 2;
         }
       }
 
       @media (min-width: 1100px) {
-        .carousel {
+        #gallery {
           --carousel-cards: 3.18;
           --carousel-gaps: 3;
         }
@@ -674,11 +684,9 @@
           padding-top: 1.25rem;
         }
 
-        .prompt {
-          margin-top: 2rem;
-        }
-
-        .carousel {
+        #gallery {
+          --row-gap: 2rem;
+          --caption-height: 3.7rem;
           --carousel-gap: 1.35rem;
           --carousel-cards: 3.28;
           --carousel-gaps: 3;
@@ -783,6 +791,10 @@
 
       /* No room for one row: the prompts move below the logo and scroll sideways. */
       @media (max-width: 860px) {
+        #gallery {
+          --bar-height: 93px;
+        }
+
         .topbar {
           grid-template-columns: auto minmax(0, 1fr);
           padding-top: 0.25rem;
@@ -806,6 +818,13 @@
 
         .tab::after {
           inset-inline: 0.75rem;
+        }
+      }
+
+      /* The details below a card need a third line here. */
+      @media (max-width: 380px) {
+        #gallery {
+          --caption-height: 7.5rem;
         }
       }
 
