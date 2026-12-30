@@ -1,10 +1,10 @@
 // The gallery's content. To add a generation:
 //
-//   1. Put the scene in generations/<model>/<prompt>/
+//   1. Put the scene in generations/<model>/<prompt>/run-1/
 //   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
-//   3. Add an entry to `generations` below
+//   3. Add an entry to `generations` below. A second run of the same prompt goes below run 1
 //
-// Required: model, prompt (both match the folder names).
+// Required: model, prompt, run (all match the folder names, `run: 1` is the folder run-1).
 // Optional: effort, context, tokens, date,
 //           entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
@@ -314,35 +314,36 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
   ],
 
   generations: [
-    { model: "Claude Opus 5.6", prompt: "dragon", effort: "high", entry: "Dragon flight.html", date: "2026-12-22" },
-    { model: "GPT-6.3 Astra", prompt: "dragon", date: "2026-12-23" },
-    { model: "Claude Opus 5.5", prompt: "dragon", effort: "extra high", context: "1.0M", tokens: "~422.2K", date: "2026-12-22" },
-    { model: "GPT-6.2 Sol", prompt: "dragon", effort: "extra high", context: "475K", tokens: "~91.9K", date: "2026-12-24" },
-    { model: "GPT-6", prompt: "dragon", entry: "wyrm_dragon_threejs.html", date: "2026-12-23" },
-    { model: "Muse Wonder", prompt: "dragon", entry: "dragonflight.html", date: "2026-12-23" },
-    { model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K", date: "2026-12-22" },
-    { model: "Grok 4.6", prompt: "dragon", effort: "high", context: "256K", tokens: "~126.4K", date: "2026-12-22" },
-    { model: "Muse Glimmer 1.5", prompt: "dragon", context: "131K", date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "dragon", effort: "high", context: "200K", tokens: "~26.2K", date: "2026-12-22" },
-    { model: "Claude Opus 5.6", prompt: "forest", effort: "extra high", context: "400K", tokens: "~125.2K", date: "2026-12-22" },
-    { model: "GPT-6.3 Astra", prompt: "forest", effort: "extra high", context: "258K", tokens: "~168.7K", date: "2026-12-23" },
-    { model: "Claude Opus 5.5", prompt: "forest", effort: "extra high", context: "1.0M", tokens: "~298.8K", date: "2026-12-22" },
-    { model: "GPT-6.2 Sol", prompt: "forest", context: "475K", tokens: "~96.5K", date: "2026-12-23" },
-    { model: "GPT-6", prompt: "forest", entry: "moon_stag_threejs.html", date: "2026-12-23" },
-    { model: "Muse Wonder", prompt: "forest", effort: "high", context: "256K", tokens: "~132.1K", date: "2026-12-27" },
-    { model: "Grok 4.7", prompt: "forest", effort: "high", context: "256K", tokens: "~152.2K", date: "2026-12-27" },
-    { model: "Grok 4.6", prompt: "forest", effort: "high", context: "256K", tokens: "~117.1K", date: "2026-12-27" },
-    { model: "Muse Glimmer 1.5", prompt: "forest", context: "131K", tokens: "~92K", date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "forest", context: "200K", tokens: "~26.5K", date: "2026-12-22" },
-    { model: "Claude Opus 5.6", prompt: "city", effort: "extra high", context: "400K", tokens: "~547.4K", date: "2026-12-27" },
-    { model: "GPT-6.3 Astra", prompt: "city", effort: "extra high", context: "258K", tokens: "~184.8K", date: "2026-12-29" },
-    { model: "GPT-6.2 Sol", prompt: "city", effort: "extra high", context: "475K", tokens: "~113.1K", date: "2026-12-29" },
-    { model: "Claude Opus 5.6", prompt: "mantion", effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "mantion", effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
-    { model: "GPT-6.2 Sol", prompt: "mantion", effort: "extra high", context: "475K", tokens: "~109.2K", date: "2026-12-30" },
-    { model: "Claude Opus 5.6", prompt: "freedom", effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "freedom", effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
-    { model: "Claude Opus 5.5", prompt: "freedom", effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
-    { model: "GPT-6.2 Sol", prompt: "freedom", effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
+    { model: "Claude Opus 5.6", prompt: "dragon", run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22" },
+    { model: "GPT-6.3 Astra", prompt: "dragon", run: 1, date: "2026-12-23" },
+    { model: "Claude Opus 5.5", prompt: "dragon", run: 1, effort: "extra high", context: "1.0M", tokens: "~422.2K", date: "2026-12-22" },
+    { model: "GPT-6.2 Sol", prompt: "dragon", run: 1, effort: "extra high", context: "475K", tokens: "~91.9K", date: "2026-12-24" },
+    { model: "GPT-6", prompt: "dragon", run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" },
+    { model: "Muse Wonder", prompt: "dragon", run: 1, entry: "dragonflight.html", date: "2026-12-23" },
+    { model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K", date: "2026-12-22" },
+    { model: "Grok 4.6", prompt: "dragon", run: 1, effort: "high", context: "256K", tokens: "~126.4K", date: "2026-12-22" },
+    { model: "Muse Glimmer 1.5", prompt: "dragon", run: 1, context: "131K", date: "2026-12-24" },
+    { model: "Composer 2.5", prompt: "dragon", run: 1, effort: "high", context: "200K", tokens: "~26.2K", date: "2026-12-22" },
+    { model: "Claude Opus 5.6", prompt: "forest", run: 1, effort: "extra high", context: "400K", tokens: "~125.2K", date: "2026-12-22" },
+    { model: "GPT-6.3 Astra", prompt: "forest", run: 1, effort: "extra high", context: "258K", tokens: "~168.7K", date: "2026-12-23" },
+    { model: "Claude Opus 5.5", prompt: "forest", run: 1, effort: "extra high", context: "1.0M", tokens: "~298.8K", date: "2026-12-22" },
+    { model: "GPT-6.2 Sol", prompt: "forest", run: 1, context: "475K", tokens: "~96.5K", date: "2026-12-23" },
+    { model: "GPT-6", prompt: "forest", run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" },
+    { model: "Muse Wonder", prompt: "forest", run: 1, effort: "high", context: "256K", tokens: "~132.1K", date: "2026-12-27" },
+    { model: "Grok 4.7", prompt: "forest", run: 1, effort: "high", context: "256K", tokens: "~152.2K", date: "2026-12-27" },
+    { model: "Grok 4.6", prompt: "forest", run: 1, effort: "high", context: "256K", tokens: "~117.1K", date: "2026-12-27" },
+    { model: "Muse Glimmer 1.5", prompt: "forest", run: 1, context: "131K", tokens: "~92K", date: "2026-12-24" },
+    { model: "Composer 2.5", prompt: "forest", run: 1, context: "200K", tokens: "~26.5K", date: "2026-12-22" },
+    { model: "Claude Opus 5.6", prompt: "city", run: 1, effort: "extra high", context: "400K", tokens: "~547.4K", date: "2026-12-27" },
+    { model: "GPT-6.3 Astra", prompt: "city", run: 1, effort: "extra high", context: "258K", tokens: "~184.8K", date: "2026-12-29" },
+    { model: "GPT-6.2 Sol", prompt: "city", run: 1, effort: "extra high", context: "475K", tokens: "~113.1K", date: "2026-12-29" },
+    { model: "Claude Opus 5.6", prompt: "mantion", run: 1, effort: "extra high", context: "400K", tokens: "~325.1K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "mantion", run: 1, effort: "extra high", context: "258K", tokens: "~170.5K", date: "2026-12-28" },
+    { model: "GPT-6.2 Sol", prompt: "mantion", run: 1, effort: "extra high", context: "475K", tokens: "~109.2K", date: "2026-12-30" },
+    { model: "Claude Opus 5.6", prompt: "freedom", run: 1, effort: "extra high", context: "400K", tokens: "~280.8K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "freedom", run: 1, effort: "extra high", context: "258K", tokens: "~150.7K", date: "2026-12-28" },
+    { model: "GPT-6.3 Astra", prompt: "freedom", run: 2, effort: "extra high", context: "258K", tokens: "~152.6K", date: "2026-12-30" },
+    { model: "Claude Opus 5.5", prompt: "freedom", run: 1, effort: "high", context: "400K", tokens: "~213.5K", date: "2026-12-30" },
+    { model: "GPT-6.2 Sol", prompt: "freedom", run: 1, effort: "extra high", context: "475K", tokens: "~77.4K", date: "2026-12-28" },
   ],
 };

@@ -22,7 +22,7 @@ src: agent
 - The default slowdown does not trigger every page. GPT-6.2 Sol city only steps down below 26 fps, so it needs a slowdown of 3 and the film playing.
 
 ## In the code:
-- `generations/Claude Opus 5.6/freedom/index.html`: `film.dirty=true` after `resize()` in `tick`.
-- `generations/Claude Opus 5.6/mantion/index.html`: `br.due`, applied in `Es` when `Qn<=0`.
+- `generations/Claude Opus 5.6/freedom/run-1/index.html`: `film.dirty=true` after `resize()` in `tick`.
+- `generations/Claude Opus 5.6/mantion/run-1/index.html`: `br.due`, applied in `Es` when `Qn<=0`.
 - `generations/GPT-6.2 Sol/`: `resizeDue` in city, `S.due` in dragon, `_.due` in forest. Bundles are edited directly because their source is not in this repo.
 - Probe options: `--click '#play-film' --slow 3` for GPT-6.2 Sol city, `--click '#go-quiet'` for Claude Opus 5.5 freedom, `--click '#begin'` for the mansion.

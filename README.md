@@ -6,7 +6,7 @@ Side-by-side comparison of AI coding models. Each model gets the same prompt wit
 
 Open the live gallery at <https://aivora.dev/>.
 
-Generations live under `generations/<model>/<prompt>/`. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
+Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can have several runs of the same prompt. The number only tells them apart, a later run is not a better one. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
 
 ## Gallery
 
@@ -18,15 +18,15 @@ python3 -m http.server 8080
 
 ### Add a generation
 
-1. Put the scene in `generations/<model>/<prompt>/`. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
+1. Put the scene in `generations/<model>/<prompt>/run-1/`, or in `run-2/`, `run-3/` and so on if that model already has a scene for the prompt. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
 2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
 3. Add an entry to `generations` in `generations.js`:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", effort: "high", context: "500K", tokens: "~110.9K" },
+{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K" },
 ```
 
-Only `model` and `prompt` are required. Set `entry` if the scene's page isn't called `index.html`. For a new prompt, also add it to `prompts` in the same file.
+Only `model`, `prompt` and `run` are required. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, set `run: 2` and put the entry below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
 
 ## Dragon
 
@@ -402,6 +402,7 @@ An original cinematic Three.js scene, made with complete creative freedom.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~280.8K |
 | GPT-6.3 Astra | extra high | 258K | ~150.7K |
+| GPT-6.3 Astra (run 2) | extra high | 258K | ~152.6K |
 | Claude Opus 5.5 | high | 400K | ~213.5K |
 | GPT-6.2 Sol | extra high | 475K | ~77.4K |
 

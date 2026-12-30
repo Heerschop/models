@@ -1,7 +1,7 @@
 ---
 name: fix-blink
 description: Find and fix black frames (blinks) in a generation's canvas, and prove the fix by measuring the page before and after.
-argument-hint: "[path to a generation folder, e.g. generations/Claude Opus 5.5/dragon]"
+argument-hint: "[path to a generation folder, e.g. generations/Claude Opus 5.5/dragon/run-1]"
 disable-model-invocation: true
 ---
 
