@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e11" />
+  <meta name="description" content="A cinematic Gothic exploration of memory, grief, and letting go." />
+  <title>The Hollow Estate</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+  <link rel="preload" href="./art/the-arrival.jpg" as="image" />
+  <script type="module" crossorigin src="./assets/index-kEAmNnWM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-X9_EI2NQ.css">
+</head>
+<body>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mark" viewBox="0 0 42 46">
+      <path d="M21 2 38 12v22L21 44 4 34V12L21 2Z" />
+      <path d="M21 8v29M11 33V21c0-6 10-12 10-12s10 6 10 12v12M16 33V23c0-4 5-7 5-7s5 3 5 7v10M11 33h20M4 23h3m28 0h3" />
+      <path d="m19 28 2 2 2-2-2-2-2 2Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 5 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-contract" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M9 20v-5H4m11 5v-5h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-2-2-6-3-9-2v13c3-1 7 0 9 2 2-2 6-3 9-2V5c-3-1-7 0-9 2Zm0 0v13"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 20 24"><rect x="4" y="2" width="12" height="19" rx="6"/><path d="M10 6v4"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+  </svg>
+
+  <div id="app">
+    <section class="landing" id="landing" aria-labelledby="title">
+      <div class="key-art" id="key-art"></div>
+      <canvas class="weather" id="weather" aria-hidden="true"></canvas>
+      <div class="art-grade"></div>
+      <span class="frame-corner frame-nw" aria-hidden="true"></span>
+      <span class="frame-corner frame-ne" aria-hidden="true"></span>
+      <span class="frame-corner frame-sw" aria-hidden="true"></span>
+      <span class="frame-corner frame-se" aria-hidden="true"></span>
+
+      <main class="hero-copy">
+        <p class="eyebrow"><span class="filigree" aria-hidden="true"></span>A GOTHIC REVERIE</p>
+        <h1 id="title">The Hollow<br /><em>Estate</em></h1>
+        <p class="synopsis">A lost soul. A house that remembers.<br />Some doors only open from the other side.</p>
+        <div class="hero-actions">
+          <button class="button button-primary" id="begin"><svg class="icon"><use href="#i-play"/></svg>Enter the Estate<svg class="icon trailing"><use href="#i-arrow"/></svg></button>
+          <button class="button button-ghost" id="chapters"><svg class="icon"><use href="#i-book"/></svg>Chapters</button>
+        </div>
+      </main>
+
+      <div class="location">
+        <span class="location-label"><i></i>ACT I</span>
+        <span class="location-name">The Arrival</span>
+      </div>
+
+      <footer class="landing-footer">
+        <div class="control-list" aria-label="Keyboard and mouse controls">
+          <span class="control"><span class="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> <span>Move</span></span>
+          <span class="control"><svg class="icon mouse"><use href="#i-mouse"/></svg> <span>Look</span></span>
+          <span class="control"><kbd>E</kbd> <span>Interact</span></span>
+        </div>
+        <div class="touch-tip">Touch controls supported</div>
+        <p class="headphones"><span aria-hidden="true">◈</span> Best with headphones</p>
+      </footer>
+    </section>
+
+    <header class="topbar">
+      <button class="brand" id="home" aria-label="The Hollow Estate home">
+        <svg class="brand-symbol icon"><use href="#i-mark"/></svg>
+        <span><span class="brand-name">THE HOLLOW ESTATE</span><span class="brand-sub">INTERACTIVE EXPERIENCE</span></span>
+      </button>
+      <div class="top-actions">
+        <button class="sound-button" id="sound" type="button" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="icon"><use href="#i-muted"/></svg><span>SOUND <b>OFF</b></span>
+        </button>
+        <button class="icon-button fullscreen" id="fullscreen" type="button" title="Fullscreen" aria-label="Enter fullscreen"><svg class="icon"><use href="#i-expand"/></svg></button>
+        <button class="icon-button" id="pause-button" type="button" title="Pause (Esc)" aria-label="Pause" hidden><svg class="icon"><use href="#i-pause"/></svg></button>
+      </div>
+    </header>
+
+    <section class="experience" id="experience" aria-label="Mansion exploration" hidden>
+      <div id="view" aria-label="3D mansion. Use WASD or arrow keys to move, and drag to look."></div>
+      <div class="game-grade"></div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="chapter-intro" id="chapter-intro" aria-hidden="true"><p class="eyebrow" id="intro-act"></p><h2 id="intro-title"></h2></div>
+      <div class="game-objective"><p class="eyebrow" id="act"></p><p id="objective"></p></div>
+      <p class="game-tip" id="game-tip">WASD to move · Drag to look · E to interact</p>
+      <button class="interact button button-ghost" id="interact" hidden><kbd>E</kbd><span></span></button>
+      <div class="touch-controls" aria-label="Touch movement controls">
+        <div class="direction-pad">
+          <button data-key="KeyW" aria-label="Move forward">↑</button>
+          <button data-key="KeyA" aria-label="Move left">←</button>
+          <button data-key="KeyS" aria-label="Move backward">↓</button>
+          <button data-key="KeyD" aria-label="Move right">→</button>
+        </div>
+        <span>Drag to look</span>
+      </div>
+    </section>
+
+    <div class="transition" id="transition" aria-hidden="true"></div>
+    <div class="sr-only" id="status" role="status"></div>
+
+    <dialog id="chapter-dialog" class="modal chapter-modal" aria-labelledby="chapter-title">
+      <div class="modal-top">
+        <div><p class="eyebrow"><span class="filigree" aria-hidden="true"></span>THE HOLLOW ESTATE</p><h2 id="chapter-title">Chapters</h2></div>
+        <button class="icon-button close-dialog" autofocus aria-label="Close chapters"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="chapter-grid" id="chapter-grid"></div>
+    </dialog>
+
+    <dialog id="story-dialog" class="modal story-modal" aria-labelledby="story-title">
+      <p class="eyebrow" id="story-label"></p>
+      <div class="memory-sigil" aria-hidden="true"><svg class="icon"><use href="#i-mark"/></svg></div>
+      <h2 id="story-title"></h2>
+      <p class="story-text" id="story-text"></p>
+      <button class="button button-primary" id="story-next"><span></span><svg class="icon"><use href="#i-arrow"/></svg></button>
+    </dialog>
+
+    <dialog id="pause-dialog" class="modal story-modal" aria-labelledby="pause-title">
+      <p class="eyebrow">THE HOLLOW ESTATE</p>
+      <h2 id="pause-title">Paused</h2>
+      <div class="pause-actions">
+        <button class="button button-primary close-dialog">Resume</button>
+        <button class="button button-ghost" id="pause-chapters">Chapters</button>
+        <button class="button button-ghost" id="leave">Return to title</button>
+      </div>
+    </dialog>
+
+    <dialog id="error-dialog" class="modal story-modal" aria-labelledby="error-title">
+      <h2 id="error-title">The estate could not open</h2>
+      <p class="story-text" id="error-text"></p>
+      <button class="button button-ghost close-dialog">Return to title</button>
+    </dialog>
+  </div>
+</body>
+</html>

@@ -383,6 +383,7 @@ A lost soul wandering through an ancient, abandoned mansion.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~325.1K |
 | GPT-6.3 Astra | extra high | 258K | ~170.5K |
+| GPT-6.2 Sol | extra high | 475K | ~109.2K |
 
 <details>
 <summary>Show prompt</summary>
