@@ -1563,6 +1563,46 @@
         carouselSettleTimer = setTimeout(() => settleCarouselWheel(track), 150);
       }
 
+      // The wheel takes over from a running glide.
+      function takeOverWithWheel(track, event) {
+        cancelAnimationFrame(carouselAnim);
+        carouselAnimating = false;
+        carouselWheelDirection = Math.sign(event.deltaX || event.deltaY);
+        setLinkedCarousels(true);
+        queueWheelSettle(track);
+      }
+
+      let sectionSwipe = null;
+
+      /* A sideways swipe or wheel next to the cards moves the row, in the same places where a drag does. The browser
+         itself only scrolls a row while the pointer is over its cards. */
+      function swipeSection(event) {
+        if (event.ctrlKey) return;
+        const now = performance.now();
+        // One swipe keeps the direction it started in, so scrolling down a little crooked does not move the rows.
+        if (!sectionSwipe || now - sectionSwipe.time > 150) {
+          sectionSwipe = { sideways: event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY), left: null };
+        }
+        sectionSwipe.time = now;
+        const target = event.target;
+        if (!sectionSwipe.sideways || carouselDrag || target.closest(".grid")) return;
+        // Unlike a drag, a swipe cannot be mistaken for a click, so it also works on the section's buttons.
+        if (!canStartCarouselDrag(target) && !target.closest(".prompt button:not(.prompt-block button)")) return;
+        const track = carouselTrackForDrag(target);
+        if (!track || carouselMaxScroll(track) < 1) return;
+        // Also stops the browser from going back a page.
+        event.preventDefault();
+        const delta = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+        if (!delta) return;
+        carouselLead = track;
+        takeOverWithWheel(track, event);
+        // Browsers round scrollLeft, which would swallow the slow end of a swipe. Keep the exact position here.
+        const { left } = sectionSwipe;
+        const from = left === null || Math.abs(left - track.scrollLeft) > 1 ? track.scrollLeft : left;
+        sectionSwipe.left = Math.max(0, Math.min(carouselMaxScroll(track), from + delta));
+        track.scrollLeft = sectionSwipe.left;
+      }
+
       function carouselDragVelocity(drag) {
         const samples = drag.samples || [];
         if (samples.length < 2) return 0;
@@ -1766,12 +1806,7 @@
             if (carouselDrag || (!event.deltaX && !event.shiftKey)) return;
             takeLead();
             if (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
-            // The wheel takes over from a running glide.
-            cancelAnimationFrame(carouselAnim);
-            carouselAnimating = false;
-            carouselWheelDirection = Math.sign(event.deltaX || event.deltaY);
-            setLinkedCarousels(true);
-            queueWheelSettle(track);
+            takeOverWithWheel(track, event);
           },
           { passive: true },
         );
@@ -2268,6 +2303,7 @@
       // Filters and opened prompts change the page's height.
       new ResizeObserver(updatePageBar).observe(document.body);
 
+      gallery.addEventListener("wheel", swipeSection, { passive: false });
       addEventListener("pointerdown", startPageDrag);
       addEventListener("pointermove", movePageDrag, { passive: false });
       addEventListener("pointerup", endPageDrag);
