@@ -95,6 +95,7 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 | Model | Effort | Context size | Tokens used |
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~547.4K |
+| Claude Opus 5.6 (run 2) | extra high | 400K | ~97.8K |
 | GPT-6.3 Astra | extra high | 258K | ~184.8K |
 | GPT-6.2 Sol | extra high | 475K | ~113.1K |
 
@@ -384,6 +385,7 @@ A lost soul wandering through an ancient, abandoned mansion.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | 400K | ~325.1K |
 | GPT-6.3 Astra | extra high | 258K | ~170.5K |
+| Claude Opus 5.5 | extra high | 400K | ~143.5K |
 | GPT-6.2 Sol | extra high | 475K | ~109.2K |
 
 <details>
