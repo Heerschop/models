@@ -11,5 +11,5 @@ python3 -m http.server 8080
 | | |
 | --- | --- |
 | Effort | high |
-| Context size | 256K |
 | Tokens used | ~152.2K |
+| Compactions | - |

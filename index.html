@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://aivora.dev/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A red dragon flying over water past a rocky cliff, from the Claude Opus 5.6 scene." />
+    <meta property="og:image:alt" content="A stag with glowing antlers standing in a dark, misty forest, from the Claude Opus 5.6 scene." />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Aivora</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -312,13 +312,16 @@
       }
 
       .prompt {
+        position: relative;
         margin-top: var(--row-gap);
       }
 
+      /* Equal outer columns keep the description in the middle of the row. */
       .prompt-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+        align-items: baseline;
+        align-content: center;
         gap: 1rem;
         min-height: 44px;
         margin-bottom: 0.5rem;
@@ -344,9 +347,18 @@
         font-variant-numeric: tabular-nums;
       }
 
+      .prompt-description {
+        grid-column: 2;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        text-align: center;
+        text-wrap: pretty;
+      }
+
       .prompt-head .prompt-toggle {
         position: relative;
-        flex: none;
+        grid-column: 3;
+        justify-self: end;
         min-height: 36px;
         margin-right: -0.75rem;
         background: none;
@@ -387,14 +399,16 @@
       .prompt-block {
         /* A 6px thumb with 7px of space on each side. */
         --prompt-scrollbar: 20px;
-        position: relative;
-        max-width: 52rem;
-        /* On the right, below the button that opens it. */
-        margin: 0 0 1.35rem auto;
+        /* Opens over the carousel, on the right below its button. Without a top it stays where it is in the page flow. */
+        position: absolute;
+        z-index: 3;
+        right: var(--gutter);
+        width: min(100% - 2 * var(--gutter), 52rem);
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--raised);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
       }
 
       /* Keep 1rem clear above and below the text while it scrolls. They stop before the scrollbar. */
@@ -716,6 +730,12 @@
         overflow: hidden;
         border-radius: 10px;
         background: var(--raised);
+        transition: opacity 0.25s var(--ease);
+      }
+
+      /* Dims the row's images behind its opened prompt. On the thumb, because the images fade between runs with their own opacity. */
+      .prompt:has(.prompt-block:not([hidden])) .thumb {
+        opacity: 0.35;
       }
 
       .thumb img {
@@ -738,7 +758,6 @@
         top: 0.5rem;
         right: 0.5rem;
         display: flex;
-        gap: 0.5rem;
         padding: 0.15rem 0.6rem;
         border-radius: 999px;
         background: color-mix(in srgb, var(--bg) 72%, transparent);
@@ -747,11 +766,7 @@
         font-variant-numeric: tabular-nums;
       }
 
-      .run-badge span {
-        transition: color 0.8s ease-in-out;
-      }
-
-      .run-badge .is-on {
+      .run-badge .run-stack {
         color: var(--accent);
       }
 
@@ -843,6 +858,23 @@
       @media (max-width: 860px) {
         #gallery {
           --bar-height: 93px;
+        }
+
+        /* The description gets its own line below the title and the button. */
+        .prompt-head {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 0.6rem;
+        }
+
+        .prompt-description {
+          order: 1;
+          flex-basis: 100%;
+          text-align: left;
+        }
+
+        .prompt-head .prompt-toggle {
+          margin-left: auto;
         }
 
         .topbar {
@@ -1195,25 +1227,31 @@
       const strip = $("strip");
       const stripToggle = $("strip-toggle");
 
-      const { prompts = [], generations = [] } = window.GALLERY ?? {};
+      const { prompts = [], models = [] } = window.GALLERY ?? {};
 
       // Old prompt ids that may still appear in shared links.
       const renamedPrompts = new Map([["unlimited", "freedom"]]);
       const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
-      const scenes = generations.map((generation) => {
-        const { model, prompt, run = 1 } = generation;
+      function createScene(model, prompt, generation) {
+        const { run = 1 } = generation;
         const folder = `./generations/${[model, prompt, `run-${run}`].map(encodeURIComponent).join("/")}/`;
         const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
         return {
           ...generation,
+          model,
+          prompt,
           run,
           // Run 1 has no suffix, so links from before there were several runs keep opening the same scene.
           id: run === 1 ? `${model}/${prompt}` : `${model}/${prompt}/run-${run}`,
           url: path(generation.entry ?? "index.html"),
           thumbnailUrl: path(generation.thumbnail ?? "thumbnail.jpg"),
         };
-      });
+      }
+
+      const scenes = models.flatMap(({ name, generations = {} }) =>
+        Object.entries(generations).flatMap(([prompt, runs]) => runs.map((generation) => createScene(name, prompt, generation))),
+      );
 
       // All runs of the same model and prompt, the scene itself included.
       const runsOf = (scene) => scenes.filter((other) => other.model === scene.model && other.prompt === scene.prompt);
@@ -1229,6 +1267,8 @@
         node.append(...children);
         return node;
       }
+
+      const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
 
       const hashFor = (scene) => `#${encodeURI(scene.id)}`;
 
@@ -1258,8 +1298,8 @@
       function usageParts(scene) {
         return [
           scene.effort && `${scene.effort} effort`,
-          scene.context && `${scene.context} context`,
           scene.tokens && `${scene.tokens} tokens`,
+          scene.compactions && `${scene.compactions}×\u00a0compacted`,
         ].filter(Boolean);
       }
 
@@ -1272,7 +1312,12 @@
         return element("div", { className: "run-stack" }, ...texts);
       }
 
-      // One card for all runs of a model. It starts on the first, the one that links without a run open.
+      // The cards with several runs, and the ones among them that flipped in this round.
+      const runCards = [];
+      const flippedCards = new Set();
+      let lastFlipped = null;
+
+      // One card for all runs of a model. It starts on a random one, so every page load looks different.
       function createCard(runs) {
         const first = runs[0];
         const head = element("div", { className: "caption-head" }, element("strong", { textContent: first.model }));
@@ -1287,16 +1332,13 @@
 
         const thumb = createThumb(...runs);
         if (runs.length > 1) {
-          const labels = runs.map((scene) => {
-            const label = element("span", { textContent: scene.run });
-            label.dataset.run = scene.run;
-            return label;
-          });
-          thumb.append(element("div", { className: "run-badge" }, "Run", ...labels));
+          const position = createRunStack(runs, (scene) => runs.indexOf(scene) + 1);
+          thumb.append(element("div", { className: "run-badge" }, position, `/${runs.length}`));
         }
 
         const card = element("a", { className: "card" }, thumb, caption);
-        showRun(card, first);
+        showRun(card, randomFrom(runs));
+        if (runs.length > 1) runCards.push(card);
         const item = element("li", {}, card);
         item.dataset.model = first.model;
         item.dataset.prompt = first.prompt;
@@ -1312,7 +1354,6 @@
           const index = order.indexOf(Number(node.dataset.run));
           // Older images stay visible underneath, so the dark background never shows through a fade.
           node.classList.toggle("is-off", node.tagName === "IMG" ? index > active : index !== active);
-          node.classList.toggle("is-on", index === active);
         }
       }
 
@@ -1324,14 +1365,25 @@
         return card.matches(":active, :focus-visible") || (canHover.matches && card.matches(":hover"));
       }
 
-      function showNextRuns() {
+      // Flips one random card at a time. A card that flipped waits until all other cards have flipped too.
+      function flipRandomCard() {
         if (current || document.hidden || reducedMotion.matches) return;
-        for (const card of gallery.querySelectorAll("a.card")) {
-          const scene = scenes.find((other) => other.id === card.dataset.scene);
-          const runs = runsOf(scene);
-          if (runs.length < 2 || cardInUse(card)) continue;
-          showRun(card, runs[(runs.indexOf(scene) + 1) % runs.length]);
-        }
+        const shown = runCards.filter((card) => !card.closest("[hidden]"));
+        const newRound = shown.every((card) => flippedCards.has(card));
+        // A new round must not start with the card that ended the last one.
+        const waiting = shown.filter((card) =>
+          newRound ? card !== lastFlipped || shown.length === 1 : !flippedCards.has(card),
+        );
+        const free = waiting.filter((card) => !cardInUse(card));
+        if (!free.length) return;
+        if (newRound) flippedCards.clear();
+
+        const card = randomFrom(free);
+        const scene = scenes.find((other) => other.id === card.dataset.scene);
+        const runs = runsOf(scene);
+        showRun(card, runs[(runs.indexOf(scene) + 1) % runs.length]);
+        flippedCards.add(card);
+        lastFlipped = card;
       }
 
       function createPlaceholder(model, prompt) {
@@ -1362,21 +1414,49 @@
         }
       }
 
-      function createPromptBlock(text) {
+      function createPromptBlock(text, onCopied) {
         const button = element("button", { type: "button", textContent: "Copy" });
         button.addEventListener("click", async () => {
+          let copied = true;
           try {
             await copyText(text);
-            button.textContent = "Copied";
           } catch {
-            button.textContent = "Copy failed";
+            copied = false;
           }
+          button.textContent = copied ? "Copied" : "Copy failed";
           clearTimeout(button.resetTimer);
-          button.resetTimer = setTimeout(() => {
-            button.textContent = "Copy";
-          }, 1600);
+          // Shows "Copied" for a moment before the prompt closes. After a failure it stays open, to copy by hand.
+          button.resetTimer = setTimeout(
+            () => {
+              button.textContent = "Copy";
+              if (copied) onCopied();
+            },
+            copied ? 600 : 1600,
+          );
         });
         return element("div", { className: "prompt-block" }, button, element("pre", {}, element("span", { className: "prompt-space" }), element("code", { textContent: text })));
+      }
+
+      function setPromptOpen(toggle, open) {
+        const block = $(toggle.getAttribute("aria-controls"));
+        // Closing hides the focused copy button, so keep the keyboard focus nearby.
+        if (!open && block.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+        block.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      // The row whose prompt was closed by the current press, if the press was on that row.
+      let dimmedRow = null;
+
+      // On the press rather than the click, so dragging a row, the page or its scrollbar closes an opened prompt too.
+      function closePromptsOutside(event) {
+        dimmedRow = null;
+        for (const toggle of gallery.querySelectorAll('.prompt-toggle[aria-expanded="true"]')) {
+          if (toggle.contains(event.target) || $(toggle.getAttribute("aria-controls")).contains(event.target)) continue;
+          setPromptOpen(toggle, false);
+          const row = toggle.closest(".prompt");
+          if (row.contains(event.target)) dimmedRow = row;
+        }
       }
 
       const modelOptions = [...new Set(scenes.map((scene) => scene.model))];
@@ -1464,7 +1544,7 @@
       }
 
       function createModelPanel() {
-        // "Claude Opus 5.6" and "GPT-6" belong to the families "Claude" and "GPT".
+        // "Claude Opus 5.6" and "GPT-6 Sol" belong to the families "Claude" and "GPT".
         const familyOf = (model) => model.split(/[\s-]/)[0];
         const groups = [...new Set(modelOptions.map(familyOf))].map((family) =>
           element(
@@ -2094,10 +2174,13 @@
             { className: "prompt-head" },
             element("div", { className: "prompt-title" }, element("h2", { textContent: section.title }), element("span", { className: "prompt-count" })),
           );
+          if (section.description) {
+            head.append(element("p", { className: "prompt-description", textContent: section.description }));
+          }
           const node = element("section", { className: "prompt" }, head);
           node.dataset.prompt = section.id;
           if (section.text) {
-            const block = createPromptBlock(section.text);
+            const block = createPromptBlock(section.text, () => setPromptOpen(toggle, false));
             block.id = `prompt-text-${section.id}`;
             block.hidden = true;
             const toggle = element("button", { className: "tool prompt-toggle", type: "button", textContent: "Read prompt" });
@@ -2105,10 +2188,7 @@
             toggle.setAttribute("aria-label", `Read prompt for ${section.title}`);
             toggle.setAttribute("aria-controls", block.id);
             toggle.setAttribute("aria-expanded", "false");
-            toggle.addEventListener("click", () => {
-              block.hidden = !block.hidden;
-              toggle.setAttribute("aria-expanded", String(!block.hidden));
-            });
+            toggle.addEventListener("click", () => setPromptOpen(toggle, block.hidden));
             head.append(toggle);
             node.append(block);
           }
@@ -2512,10 +2592,11 @@
       });
       addEventListener("scroll", updatePageBar, { passive: true });
       addEventListener("resize", updatePageBar);
-      // Filters and opened prompts change the page's height.
+      // Filters change the page's height.
       new ResizeObserver(updatePageBar).observe(document.body);
 
       gallery.addEventListener("wheel", swipeSection, { passive: false });
+      addEventListener("pointerdown", closePromptsOutside);
       addEventListener("pointerdown", startPageDrag);
       addEventListener("pointermove", movePageDrag, { passive: false });
       addEventListener("pointerup", endPageDrag);
@@ -2534,6 +2615,11 @@
       addEventListener(
         "click",
         (event) => {
+          // Someone who clicks a dimmed card wants to close the prompt, not open that scene. Enter sends a click without a detail.
+          if (event.detail && dimmedRow?.contains(event.target) && event.target.closest(".card")) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
           if (carouselDragMoved && event.target.closest(".card")) {
             event.preventDefault();
             event.stopPropagation();
@@ -2561,7 +2647,7 @@
       syncFilterUi();
       applyFilters();
       sync();
-      setInterval(showNextRuns, 5000);
+      setInterval(flipRandomCard, 2000);
     </script>
   </body>
 </html>

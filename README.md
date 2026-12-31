@@ -6,7 +6,7 @@ Side-by-side comparison of AI coding models. Each model gets the same prompt wit
 
 Open the live gallery at <https://aivora.dev/>.
 
-Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can have several runs of the same prompt. The number only tells them apart, a later run is not a better one. Each folder has a `README.md` with the command to serve and open the scene, plus the effort and context usage for that run.
+Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can have several runs of the same prompt. The number only tells them apart, a later run is not a better one. Each folder has a `README.md` with the command to serve and open the scene, plus the effort, tokens used and compactions for that run.
 
 ## Gallery
 
@@ -20,30 +20,35 @@ python3 -m http.server 8080
 
 1. Put the scene in `generations/<model>/<prompt>/run-1/`, or in `run-2/`, `run-3/` and so on if that model already has a scene for the prompt. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
 2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
-3. Add an entry to `generations` in `generations.js`:
+3. In `generations.js`, find the model in `models`, or add it, and add the run under its prompt:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K" },
+{
+  name: "Grok 4.7",
+  generations: {
+    dragon: [{ run: 1, effort: "high", tokens: "~110.9K" }],
+  },
+},
 ```
 
-Only `model`, `prompt` and `run` are required. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, set `run: 2` and put the entry below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
+Only `run` is required for a run. The gallery shows the models in the order of `models`. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, add one with `run: 2` below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
 
 ## Dragon
 
 A cinematic Three.js dragon flying through an immersive environment.
 
-| Model | Effort | Context size | Tokens used |
+| Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Composer 2.5 | high | 200K | ~26.2K |
-| Grok 4.6 | high | 256K | ~126.4K |
-| Grok 4.7 | high | 500K | ~110.9K |
-| GPT-6 | - | - | - |
+| Composer 2.5 | high | ~26.2K | - |
+| Grok 4.6 | high | ~126.4K | - |
+| Grok 4.7 | high | ~110.9K | - |
+| GPT-6 Sol | - | - | - |
 | GPT-6.3 Astra | - | - | - |
 | Muse Wonder | - | - | - |
-| Muse Glimmer 1.5 | - | 131K | - |
-| Claude Opus 5.5 | extra high | 1.0M | ~422.2K |
+| Muse Glimmer 1.5 | - | - | - |
+| Claude Opus 5.5 | extra high | ~422.2K | 0 |
 | Claude Opus 5.6 | high | - | - |
-| GPT-6.2 Sol | extra high | 475K | ~91.9K |
+| GPT-6.2 Sol | extra high | ~91.9K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -60,19 +65,19 @@ camera movement, beautiful cinematic lighting and make the scene visually stunni
 
 A moon stag with glowing antlers moving through a magical forest.
 
-| Model | Effort | Context size | Tokens used |
+| Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Composer 2.5 | - | 200K | ~26.5K |
-| Grok 4.6 | high | 256K | ~117.1K |
-| Grok 4.7 | high | 256K | ~152.2K |
-| GPT-6 | - | - | - |
-| GPT-6.3 Astra | extra high | 258K | ~168.7K |
-| Muse Wonder | high | 256K | ~132.1K |
-| Muse Glimmer 1.5 | - | 131K | ~92K |
-| Claude Opus 5.5 | extra high | 1.0M | ~298.8K |
-| Claude Opus 5.6 | extra high | 400K | ~125.2K |
-| Claude Opus 5.6 (run 2) | extra high | 400K | ~377.9K |
-| GPT-6.2 Sol | - | 475K | ~96.5K |
+| Composer 2.5 | - | ~26.5K | - |
+| Grok 4.6 | high | ~117.1K | - |
+| Grok 4.7 | high | ~152.2K | - |
+| GPT-6 Sol | - | - | - |
+| GPT-6.3 Astra | extra high | ~168.7K | 0 |
+| Muse Wonder | high | ~132.1K | - |
+| Muse Glimmer 1.5 | - | ~92K | - |
+| Claude Opus 5.5 | extra high | ~298.8K | 0 |
+| Claude Opus 5.6 | extra high | ~510.5K | 1 |
+| Claude Opus 5.6 (run 2) | extra high | ~377.9K | 0 |
+| GPT-6.2 Sol | extra high | ~96.5K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -92,11 +97,13 @@ unforgettable cinematic moment. The scenery, mood, and choreography are yours to
 
 An abandoned futuristic metropolis, told as a short cinematic film.
 
-| Model | Effort | Context size | Tokens used |
+| Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Claude Opus 5.6 | extra high | 400K | ~547.4K |
-| GPT-6.3 Astra | extra high | 258K | ~184.8K |
-| GPT-6.2 Sol | extra high | 475K | ~113.1K |
+| Claude Opus 5.6 | extra high | ~932.3K | 2 |
+| Claude Opus 5.6 (run 2) | extra high | ~860K | 2 |
+| GPT-6.3 Astra | extra high | ~184.8K | 0 |
+| GPT-6.2 Sol | extra high | ~113.1K | 0 |
+| GPT-6 Sol | extra high | ~126.7K | - |
 
 <details>
 <summary>Show prompt</summary>
@@ -380,11 +387,12 @@ Your objective is to create an emotionally memorable cinematic experience that d
 
 A lost soul wandering through an ancient, abandoned mansion.
 
-| Model | Effort | Context size | Tokens used |
+| Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Claude Opus 5.6 | extra high | 400K | ~325.1K |
-| GPT-6.3 Astra | extra high | 258K | ~170.5K |
-| GPT-6.2 Sol | extra high | 475K | ~109.2K |
+| Claude Opus 5.6 | extra high | ~696K | 1 |
+| GPT-6.3 Astra | extra high | ~170.5K | 0 |
+| Claude Opus 5.5 | extra high | ~510.5K | 1 |
+| GPT-6.2 Sol | extra high | ~109.2K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -399,14 +407,14 @@ Create a visually breathtaking, cinematic 3D experience in Three.js about a lost
 
 An original cinematic Three.js scene, made with complete creative freedom.
 
-| Model | Effort | Context size | Tokens used |
+| Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Claude Opus 5.6 | extra high | 400K | ~280.8K |
-| Claude Opus 5.6 (run 2) | extra high | 400K | ~314.5K |
-| GPT-6.3 Astra | extra high | 258K | ~150.7K |
-| GPT-6.3 Astra (run 2) | extra high | 258K | ~152.6K |
-| Claude Opus 5.5 | high | 400K | ~213.5K |
-| GPT-6.2 Sol | extra high | 475K | ~77.4K |
+| Claude Opus 5.6 | extra high | ~280.8K | 0 |
+| Claude Opus 5.6 (run 2) | extra high | ~314.5K | 0 |
+| GPT-6.3 Astra | extra high | ~150.7K | 0 |
+| GPT-6.3 Astra (run 2) | extra high | ~152.6K | 0 |
+| Claude Opus 5.5 | high | ~213.5K | 0 |
+| GPT-6.2 Sol | extra high | ~77.4K | 0 |
 
 <details>
 <summary>Show prompt</summary>

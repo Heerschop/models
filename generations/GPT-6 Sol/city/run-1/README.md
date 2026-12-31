@@ -1,4 +1,4 @@
-# GPT-6 · forest
+# GPT-6 Sol · city
 
 Serve this folder, then open the scene in a browser:
 
@@ -10,6 +10,6 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | - |
-| Context size | - |
-| Tokens used | - |
+| Effort | extra high |
+| Tokens used | ~126.7K |
+| Compactions | - |

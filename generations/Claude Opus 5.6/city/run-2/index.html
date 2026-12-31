@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="A real-time cinematic short film. A small robot, a drowned city, and the last lit window in it.">
+  <title>The Last Light</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1013'/%3E%3Ccircle cx='16' cy='17' r='8.5' fill='none' stroke='%23b9c4c6' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='19' r='4' fill='%23f3b468'/%3E%3C/svg%3E">
+  <style>body{background:#000}#card,#ending,nav{opacity:0}</style>
+  <script type="module" crossorigin src="./assets/index-DapwuHbx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSC6--Ix.css">
+</head>
+<body data-mode="title" class="loading">
+  <main id="stage"><canvas id="picture" aria-label="The Last Light, a real-time film"></canvas></main>
+  <div class="bar bar-top" aria-hidden="true"></div>
+  <div class="bar bar-bottom" aria-hidden="true"></div>
+
+  <section id="opening" aria-label="Opening">
+    <div class="opening-title">
+      <h1>The Last Light</h1>
+      <p class="tagline">A journey through a forgotten world</p>
+      <div class="opening-actions">
+        <button id="play-film" class="primary" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg><span>Play film</span></button>
+        <button id="open-director" class="quiet" disabled>Explore the city</button>
+      </div>
+      <div class="loading-line" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    </div>
+  </section>
+
+  <section id="ending" aria-label="End of the film">
+    <p class="end-title">The Last Light</p>
+    <div class="opening-actions">
+      <button id="replay" class="primary"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8L13 8z"/></svg><span>Watch again</span></button>
+      <button id="explore-after" class="quiet">Explore the city</button>
+    </div>
+  </section>
+  <p id="card" aria-hidden="true">The Last Light</p>
+
+  <button id="sound" class="sound" aria-pressed="true"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound on</span></button>
+
+  <nav id="transport" aria-label="Playback">
+    <button id="toggle" class="icon" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.3v11.4L13.4 8z"/><path class="i-pause" d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z"/></svg></button>
+    <div class="menu"><button id="chapters" class="chapter-name" aria-haspopup="true" aria-expanded="false" aria-controls="chapter-list"><span></span></button><ol id="chapter-list" hidden></ol></div>
+    <div id="timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><div class="segments"></div><output class="tip"></output></div>
+    <time id="time">0:00</time>
+    <div class="volume"><button id="mute" class="icon" aria-label="Mute"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h2.6L8 13V3L4.6 6z"/><path class="wave" d="M10.2 5.4a3.7 3.7 0 0 1 0 5.2M12 3.6a6.2 6.2 0 0 1 0 8.8"/><path class="cross" d="M10.6 6.2l3.6 3.6m0-3.6l-3.6 3.6"/></svg></button><input id="volume" type="range" min="0" max="100" value="85" aria-label="Volume"></div>
+    <button id="director" class="text">Director Mode</button>
+    <button id="fullscreen" class="icon" aria-label="Full screen"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="line" d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></button>
+  </nav>
+
+  <nav id="desk" aria-label="Director Mode">
+    <button id="return" class="text"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="line" d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>Return to film</span></button>
+    <ol id="views"></ol>
+    <div class="desk-end"><button id="reset" class="text">Reset camera</button><button id="desk-mute" class="icon" aria-label="Mute"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6v4h2.6L8 13V3L4.6 6z"/><path class="wave" d="M10.2 5.4a3.7 3.7 0 0 1 0 5.2M12 3.6a6.2 6.2 0 0 1 0 8.8"/><path class="cross" d="M10.6 6.2l3.6 3.6m0-3.6l-3.6 3.6"/></svg></button></div>
+  </nav>
+  <p id="hint" role="status"></p>
+  <div id="fault" role="alert" hidden><p></p><button class="primary" type="button"><span>Reload</span></button></div>
+</body>
+</html>

@@ -9,9 +9,9 @@ A generation is one model's result for one prompt, stored at `generations/<model
 
 ## Find what to add
 
-Compare folders under `generations/` with the `generations` list in `generations.js`. Add every `<model>/<prompt>/run-<number>` folder with a scene that is missing from that list, unless the user named specific ones.
+Compare folders under `generations/` with the `models` list in `generations.js`, which nests runs as model > prompt > runs. Add every `<model>/<prompt>/run-<number>` folder with a scene that is missing from that list, unless the user named specific ones.
 
-If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/run-<number>/` first. Folder names must match the `model`, `prompt` and `run` values.
+If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/run-<number>/` first. Folder names must match the model's `name`, the prompt id and the `run` value.
 
 ## Make the scene load from the gallery
 
@@ -32,21 +32,30 @@ Capture the running scene, not a title card, loader, or usage screenshot.
 
 ## README
 
-Copy the structure of an existing file such as `generations/Grok 4.7/dragon/run-1/README.md`. The title is `# <model> · <prompt>`, with ` · run 2` added for a second run. Keep the serve command, then a Usage table with Effort, Context size, and Tokens used.
+Copy the structure of an existing file such as `generations/Grok 4.7/dragon/run-1/README.md`. The title is `# <model> · <prompt>`, with ` · run 2` added for a second run. Keep the serve command, then a Usage table with Effort, Tokens used, and Compactions.
 
-Use `-` for a value that was not recorded. Do not invent token counts or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
+Compactions is how often the session was compacted. Tokens used counts every context window: the size before each compaction plus the final size. In a Claude Code transcript (`~/.claude/projects/<folder>/<session-id>.jsonl`), each compaction is a `compact_boundary` entry with the size before it in `preTokens`. Ignore a compaction after the last assistant message, it did not affect the result. Use `1+` when it compacted but the count is unknown.
+
+Use `-` for a value that was not recorded. Do not invent token counts, compactions or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
 
 ## Manifest and root README
 
-Add one object to `generations` in `generations.js`. Cards appear in list order. Group by prompt, and keep models in the same order within each prompt.
+In `generations.js`, find the model in `models` and add the run to the list under its prompt. Keep the prompts within a model in the same order as `prompts`.
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", context: "500K", tokens: "~110.9K" },
+{
+  name: "Claude Opus 5.5",
+  generations: {
+    mantion: [{ run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1 }],
+  },
+},
 ```
 
-Only `model`, `prompt` and `run` are required. For a second run, set `run: 2` and put the entry directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Include `conversation` only when a message count was recorded.
+If the model is new, add it to `models`. Cards appear in the order of that list, best to worst as described in the comment at the top of the file, so put it in its place there and not simply at the end.
 
-If the prompt is new, add it to `prompts` with the prompt text from the root `README.md`.
+Only `run` is required for a run. For a second run, add one with `run: 2` directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
+
+If the prompt is new, add it to `prompts` with the prompt text from the root `README.md` and a one-sentence `description` of what it asks for.
 
 In the root `README.md`, add a row to that prompt's usage table. Name a second run `<model> (run 2)`. Create the table if the prompt is new. Match the columns already used there.
 
