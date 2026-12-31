@@ -376,6 +376,7 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       generations: {
         dragon: [{ run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" }],
         forest: [{ run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" }],
+        city: [{ run: 1, effort: "extra high", tokens: "~126.7K", date: "2026-12-30" }],
       },
     },
     {

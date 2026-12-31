@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#071116" />
+  <title>The Last Light — An interactive short film</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-CxlBqfcj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BCWOD7CF.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Animated abandoned futuristic city"></canvas>
+    <div class="vignette"></div><div class="grain"></div><div id="fade" class="shot-fade"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◈</span> THE LAST LIGHT</div>
+      <div class="top-actions">
+        <span id="mode-label" class="mode-label">CINEMATIC MODE</span>
+        <button id="sound-toggle" class="icon-button sound-toggle off" aria-label="Unmute sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-wave" d="M16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span id="sound-state">SOUND OFF</span></button>
+      </div>
+    </header>
+    <section id="opening" class="opening" aria-labelledby="film-title">
+      <div class="opening-content">
+        <div class="eyebrow"><span></span> AN INTERACTIVE SHORT FILM <span></span></div>
+        <h1 id="film-title">THE LAST<br /><em>LIGHT</em></h1>
+        <p>A journey through a forgotten world.</p>
+        <button id="start-film" class="primary-button"><span class="play-triangle"></span><span>PLAY FILM</span><span>↗</span></button>
+        <div class="opening-footnote">A 108 SECOND JOURNEY &nbsp;·&nbsp; HEADPHONES RECOMMENDED</div>
+      </div>
+      <div class="opening-side">MEMORY / LONELINESS / HOPE</div>
+    </section>
+    <div id="chapter-card" class="chapter-card" aria-live="polite"><span id="chapter-number">01 / 07</span><i></i><span id="chapter-name">THE AWAKENING</span></div>
+    <div id="director-panel" class="director-panel" aria-label="Director mode viewpoints">
+      <div class="panel-kicker">DIRECTOR MODE <span>— EXPLORE THE WORLD</span></div>
+      <div id="view-list" class="view-list"></div>
+      <div class="panel-hint">DRAG TO LOOK AROUND &nbsp;·&nbsp; SCROLL TO ZOOM</div>
+      <div class="panel-actions"><button id="reset-view">RESET CAMERA</button><button id="return-film">RETURN TO FILM ↗</button></div>
+    </div>
+    <footer id="controls" class="controls hidden">
+      <div class="control-row">
+        <button id="play-pause" class="transport-button" aria-label="Pause film"><span class="pause-icon"></span></button>
+        <div class="time-label"><span id="current-time">00:00</span><span>/</span><span>01:48</span></div>
+        <div class="timeline-wrap"><div id="chapter-ticks" class="chapter-ticks"></div><input id="timeline" type="range" min="0" max="108" step="0.01" value="0" aria-label="Film timeline" /></div>
+        <button id="chapter-button" class="chapter-button"><span id="footer-chapter">01 — THE AWAKENING</span> ⌄</button>
+        <button id="director-toggle" class="director-button"><span>✣</span> DIRECTOR MODE</button>
+      </div>
+      <div id="chapter-menu" class="chapter-menu" aria-label="Jump to chapter"></div>
+      <div class="volume-row"><span>VOLUME</span><input id="volume" type="range" min="0" max="1" value=".7" step=".01" aria-label="Volume" /></div>
+    </footer>
+    <div id="notice" class="notice" role="status"></div>
+  </div>
+</body>
+</html>
