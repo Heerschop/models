@@ -10,6 +10,6 @@ python3 -m http.server 8080
 
 | | |
 | --- | --- |
-| Effort | - |
+| Effort | extra high |
 | Tokens used | ~96.5K |
-| Compactions | - |
+| Compactions | 0 |

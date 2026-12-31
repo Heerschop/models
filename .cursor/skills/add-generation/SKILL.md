@@ -34,7 +34,7 @@ Capture the running scene, not a title card, loader, or usage screenshot.
 
 Copy the structure of an existing file such as `generations/Grok 4.7/dragon/run-1/README.md`. The title is `# <model> · <prompt>`, with ` · run 2` added for a second run. Keep the serve command, then a Usage table with Effort, Tokens used, and Compactions.
 
-Compactions is how often the session was compacted. Tokens used counts every context window: the size before each compaction plus the final size. In a Claude Code transcript (`~/.claude/projects/<folder>/<session-id>.jsonl`), each compaction is a `compact_boundary` entry with the size before it in `preTokens`. Use `1+` when it compacted but the count is unknown.
+Compactions is how often the session was compacted. Tokens used counts every context window: the size before each compaction plus the final size. In a Claude Code transcript (`~/.claude/projects/<folder>/<session-id>.jsonl`), each compaction is a `compact_boundary` entry with the size before it in `preTokens`. Ignore a compaction after the last assistant message, it did not affect the result. Use `1+` when it compacted but the count is unknown.
 
 Use `-` for a value that was not recorded. Do not invent token counts, compactions or effort. Take usage from the user, a usage screenshot they provided, or notes already in the folder.
 

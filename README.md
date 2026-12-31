@@ -41,9 +41,9 @@ A cinematic Three.js dragon flying through an immersive environment.
 | GPT-6.3 Astra | - | - | - |
 | Muse Wonder | - | - | - |
 | Muse Glimmer 1.5 | - | - | - |
-| Claude Opus 5.5 | extra high | ~422.2K | - |
+| Claude Opus 5.5 | extra high | ~422.2K | 0 |
 | Claude Opus 5.6 | high | - | - |
-| GPT-6.2 Sol | extra high | ~91.9K | - |
+| GPT-6.2 Sol | extra high | ~91.9K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -66,13 +66,13 @@ A moon stag with glowing antlers moving through a magical forest.
 | Grok 4.6 | high | ~117.1K | - |
 | Grok 4.7 | high | ~152.2K | - |
 | GPT-6 | - | - | - |
-| GPT-6.3 Astra | extra high | ~168.7K | - |
+| GPT-6.3 Astra | extra high | ~168.7K | 0 |
 | Muse Wonder | high | ~132.1K | - |
 | Muse Glimmer 1.5 | - | ~92K | - |
-| Claude Opus 5.5 | extra high | ~298.8K | - |
-| Claude Opus 5.6 | extra high | ~125.2K | - |
+| Claude Opus 5.5 | extra high | ~298.8K | 0 |
+| Claude Opus 5.6 | extra high | ~510.5K | 1 |
 | Claude Opus 5.6 (run 2) | extra high | ~377.9K | 0 |
-| GPT-6.2 Sol | - | ~96.5K | - |
+| GPT-6.2 Sol | extra high | ~96.5K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -94,10 +94,10 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 
 | Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Claude Opus 5.6 | extra high | ~547.4K | 1+ |
+| Claude Opus 5.6 | extra high | ~932.3K | 2 |
 | Claude Opus 5.6 (run 2) | extra high | ~860K | 2 |
-| GPT-6.3 Astra | extra high | ~184.8K | - |
-| GPT-6.2 Sol | extra high | ~113.1K | - |
+| GPT-6.3 Astra | extra high | ~184.8K | 0 |
+| GPT-6.2 Sol | extra high | ~113.1K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -383,10 +383,10 @@ A lost soul wandering through an ancient, abandoned mansion.
 
 | Model | Effort | Tokens used | Compactions |
 | --- | --- | --- | --- |
-| Claude Opus 5.6 | extra high | ~325.1K | - |
-| GPT-6.3 Astra | extra high | ~170.5K | - |
+| Claude Opus 5.6 | extra high | ~696K | 1 |
+| GPT-6.3 Astra | extra high | ~170.5K | 0 |
 | Claude Opus 5.5 | extra high | ~510.5K | 1 |
-| GPT-6.2 Sol | extra high | ~109.2K | - |
+| GPT-6.2 Sol | extra high | ~109.2K | 0 |
 
 <details>
 <summary>Show prompt</summary>
@@ -405,10 +405,10 @@ An original cinematic Three.js scene, made with complete creative freedom.
 | --- | --- | --- | --- |
 | Claude Opus 5.6 | extra high | ~280.8K | 0 |
 | Claude Opus 5.6 (run 2) | extra high | ~314.5K | 0 |
-| GPT-6.3 Astra | extra high | ~150.7K | - |
-| GPT-6.3 Astra (run 2) | extra high | ~152.6K | - |
+| GPT-6.3 Astra | extra high | ~150.7K | 0 |
+| GPT-6.3 Astra (run 2) | extra high | ~152.6K | 0 |
 | Claude Opus 5.5 | high | ~213.5K | 0 |
-| GPT-6.2 Sol | extra high | ~77.4K | - |
+| GPT-6.2 Sol | extra high | ~77.4K | 0 |
 
 <details>
 <summary>Show prompt</summary>
