@@ -312,6 +312,7 @@
       }
 
       .prompt {
+        position: relative;
         margin-top: var(--row-gap);
       }
 
@@ -387,14 +388,16 @@
       .prompt-block {
         /* A 6px thumb with 7px of space on each side. */
         --prompt-scrollbar: 20px;
-        position: relative;
-        max-width: 52rem;
-        /* On the right, below the button that opens it. */
-        margin: 0 0 1.35rem auto;
+        /* Opens over the carousel, on the right below its button. Without a top it stays where it is in the page flow. */
+        position: absolute;
+        z-index: 3;
+        right: var(--gutter);
+        width: min(100% - 2 * var(--gutter), 52rem);
         overflow: hidden;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--raised);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
       }
 
       /* Keep 1rem clear above and below the text while it scrolls. They stop before the scrollbar. */
@@ -716,6 +719,12 @@
         overflow: hidden;
         border-radius: 10px;
         background: var(--raised);
+        transition: opacity 0.25s var(--ease);
+      }
+
+      /* Dims the row's images behind its opened prompt. On the thumb, because the images fade between runs with their own opacity. */
+      .prompt:has(.prompt-block:not([hidden])) .thumb {
+        opacity: 0.35;
       }
 
       .thumb img {
@@ -1371,21 +1380,49 @@
         }
       }
 
-      function createPromptBlock(text) {
+      function createPromptBlock(text, onCopied) {
         const button = element("button", { type: "button", textContent: "Copy" });
         button.addEventListener("click", async () => {
+          let copied = true;
           try {
             await copyText(text);
-            button.textContent = "Copied";
           } catch {
-            button.textContent = "Copy failed";
+            copied = false;
           }
+          button.textContent = copied ? "Copied" : "Copy failed";
           clearTimeout(button.resetTimer);
-          button.resetTimer = setTimeout(() => {
-            button.textContent = "Copy";
-          }, 1600);
+          // Shows "Copied" for a moment before the prompt closes. After a failure it stays open, to copy by hand.
+          button.resetTimer = setTimeout(
+            () => {
+              button.textContent = "Copy";
+              if (copied) onCopied();
+            },
+            copied ? 600 : 1600,
+          );
         });
         return element("div", { className: "prompt-block" }, button, element("pre", {}, element("span", { className: "prompt-space" }), element("code", { textContent: text })));
+      }
+
+      function setPromptOpen(toggle, open) {
+        const block = $(toggle.getAttribute("aria-controls"));
+        // Closing hides the focused copy button, so keep the keyboard focus nearby.
+        if (!open && block.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+        block.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      // The row whose prompt was closed by the current press, if the press was on that row.
+      let dimmedRow = null;
+
+      // On the press rather than the click, so dragging a row, the page or its scrollbar closes an opened prompt too.
+      function closePromptsOutside(event) {
+        dimmedRow = null;
+        for (const toggle of gallery.querySelectorAll('.prompt-toggle[aria-expanded="true"]')) {
+          if (toggle.contains(event.target) || $(toggle.getAttribute("aria-controls")).contains(event.target)) continue;
+          setPromptOpen(toggle, false);
+          const row = toggle.closest(".prompt");
+          if (row.contains(event.target)) dimmedRow = row;
+        }
       }
 
       const modelOptions = [...new Set(scenes.map((scene) => scene.model))];
@@ -2106,7 +2143,7 @@
           const node = element("section", { className: "prompt" }, head);
           node.dataset.prompt = section.id;
           if (section.text) {
-            const block = createPromptBlock(section.text);
+            const block = createPromptBlock(section.text, () => setPromptOpen(toggle, false));
             block.id = `prompt-text-${section.id}`;
             block.hidden = true;
             const toggle = element("button", { className: "tool prompt-toggle", type: "button", textContent: "Read prompt" });
@@ -2114,10 +2151,7 @@
             toggle.setAttribute("aria-label", `Read prompt for ${section.title}`);
             toggle.setAttribute("aria-controls", block.id);
             toggle.setAttribute("aria-expanded", "false");
-            toggle.addEventListener("click", () => {
-              block.hidden = !block.hidden;
-              toggle.setAttribute("aria-expanded", String(!block.hidden));
-            });
+            toggle.addEventListener("click", () => setPromptOpen(toggle, block.hidden));
             head.append(toggle);
             node.append(block);
           }
@@ -2521,10 +2555,11 @@
       });
       addEventListener("scroll", updatePageBar, { passive: true });
       addEventListener("resize", updatePageBar);
-      // Filters and opened prompts change the page's height.
+      // Filters change the page's height.
       new ResizeObserver(updatePageBar).observe(document.body);
 
       gallery.addEventListener("wheel", swipeSection, { passive: false });
+      addEventListener("pointerdown", closePromptsOutside);
       addEventListener("pointerdown", startPageDrag);
       addEventListener("pointermove", movePageDrag, { passive: false });
       addEventListener("pointerup", endPageDrag);
@@ -2543,6 +2578,11 @@
       addEventListener(
         "click",
         (event) => {
+          // Someone who clicks a dimmed card wants to close the prompt, not open that scene. Enter sends a click without a detail.
+          if (event.detail && dimmedRow?.contains(event.target) && event.target.closest(".card")) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
           if (carouselDragMoved && event.target.closest(".card")) {
             event.preventDefault();
             event.stopPropagation();
