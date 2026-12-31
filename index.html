@@ -1227,25 +1227,31 @@
       const strip = $("strip");
       const stripToggle = $("strip-toggle");
 
-      const { prompts = [], generations = [] } = window.GALLERY ?? {};
+      const { prompts = [], models = [] } = window.GALLERY ?? {};
 
       // Old prompt ids that may still appear in shared links.
       const renamedPrompts = new Map([["unlimited", "freedom"]]);
       const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
-      const scenes = generations.map((generation) => {
-        const { model, prompt, run = 1 } = generation;
+      function createScene(model, prompt, generation) {
+        const { run = 1 } = generation;
         const folder = `./generations/${[model, prompt, `run-${run}`].map(encodeURIComponent).join("/")}/`;
         const path = (file) => folder + file.split("/").map(encodeURIComponent).join("/");
         return {
           ...generation,
+          model,
+          prompt,
           run,
           // Run 1 has no suffix, so links from before there were several runs keep opening the same scene.
           id: run === 1 ? `${model}/${prompt}` : `${model}/${prompt}/run-${run}`,
           url: path(generation.entry ?? "index.html"),
           thumbnailUrl: path(generation.thumbnail ?? "thumbnail.jpg"),
         };
-      });
+      }
+
+      const scenes = models.flatMap(({ name, generations = {} }) =>
+        Object.entries(generations).flatMap(([prompt, runs]) => runs.map((generation) => createScene(name, prompt, generation))),
+      );
 
       // All runs of the same model and prompt, the scene itself included.
       const runsOf = (scene) => scenes.filter((other) => other.model === scene.model && other.prompt === scene.prompt);

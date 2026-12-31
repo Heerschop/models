@@ -2,13 +2,14 @@
 //
 //   1. Put the scene in generations/<model>/<prompt>/run-1/
 //   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
-//   3. Add an entry to `generations` below. A second run of the same prompt goes below run 1
+//   3. Find the model in `models` below, or add it, and add the run to the list under its prompt.
+//      A second run of the same prompt goes below run 1
 //
-// Required: model, prompt, run (all match the folder names, `run: 1` is the folder run-1).
-// Optional: effort, tokens, compactions, date,
-//           entry (default "index.html"), thumbnail (default "thumbnail.jpg").
+// The model's `name`, the prompt id and `run` match the folder names (`run: 1` is the folder run-1).
+// Optional for a run: effort, tokens, compactions, date,
+//                     entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
-// Models appear in the order they are first listed here, best to worst by LMArena WebDev score (23 Dec 2026).
+// The gallery shows the models in the order of `models`, best to worst by LMArena WebDev score (23 Dec 2026).
 // GPT-6, Muse Glimmer 1.5 and Composer 2.5 have no score there, so their places are estimates.
 // A prompt's optional `description` is the short line next to its title. A prompt without generations stays hidden.
 
@@ -318,41 +319,99 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
     },
   ],
 
-  generations: [
-    { model: "Claude Opus 5.6", prompt: "dragon", run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22" },
-    { model: "GPT-6.3 Astra", prompt: "dragon", run: 1, date: "2026-12-23" },
-    { model: "Claude Opus 5.5", prompt: "dragon", run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22" },
-    { model: "GPT-6.2 Sol", prompt: "dragon", run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24" },
-    { model: "GPT-6", prompt: "dragon", run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" },
-    { model: "Muse Wonder", prompt: "dragon", run: 1, entry: "dragonflight.html", date: "2026-12-23" },
-    { model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", tokens: "~110.9K", date: "2026-12-22" },
-    { model: "Grok 4.6", prompt: "dragon", run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22" },
-    { model: "Muse Glimmer 1.5", prompt: "dragon", run: 1, date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "dragon", run: 1, effort: "high", tokens: "~26.2K", date: "2026-12-22" },
-    { model: "Claude Opus 5.6", prompt: "forest", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22" },
-    { model: "Claude Opus 5.6", prompt: "forest", run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30" },
-    { model: "GPT-6.3 Astra", prompt: "forest", run: 1, effort: "extra high", tokens: "~168.7K", compactions: 0, date: "2026-12-23" },
-    { model: "Claude Opus 5.5", prompt: "forest", run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22" },
-    { model: "GPT-6.2 Sol", prompt: "forest", run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23" },
-    { model: "GPT-6", prompt: "forest", run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" },
-    { model: "Muse Wonder", prompt: "forest", run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27" },
-    { model: "Grok 4.7", prompt: "forest", run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27" },
-    { model: "Grok 4.6", prompt: "forest", run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27" },
-    { model: "Muse Glimmer 1.5", prompt: "forest", run: 1, tokens: "~92K", date: "2026-12-24" },
-    { model: "Composer 2.5", prompt: "forest", run: 1, tokens: "~26.5K", date: "2026-12-22" },
-    { model: "Claude Opus 5.6", prompt: "city", run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27" },
-    { model: "Claude Opus 5.6", prompt: "city", run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30" },
-    { model: "GPT-6.3 Astra", prompt: "city", run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29" },
-    { model: "GPT-6.2 Sol", prompt: "city", run: 1, effort: "extra high", tokens: "~113.1K", compactions: 0, date: "2026-12-29" },
-    { model: "Claude Opus 5.6", prompt: "mantion", run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "mantion", run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28" },
-    { model: "Claude Opus 5.5", prompt: "mantion", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30" },
-    { model: "GPT-6.2 Sol", prompt: "mantion", run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30" },
-    { model: "Claude Opus 5.6", prompt: "freedom", run: 1, effort: "extra high", tokens: "~280.8K", compactions: 0, date: "2026-12-28" },
-    { model: "Claude Opus 5.6", prompt: "freedom", run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30" },
-    { model: "GPT-6.3 Astra", prompt: "freedom", run: 1, effort: "extra high", tokens: "~150.7K", compactions: 0, date: "2026-12-28" },
-    { model: "GPT-6.3 Astra", prompt: "freedom", run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30" },
-    { model: "Claude Opus 5.5", prompt: "freedom", run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30" },
-    { model: "GPT-6.2 Sol", prompt: "freedom", run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28" },
+  models: [
+    {
+      name: "Claude Opus 5.6",
+      generations: {
+        dragon: [{ run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22" }],
+        forest: [
+          { run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22" },
+          { run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30" },
+        ],
+        city: [
+          { run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27" },
+          { run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30" },
+        ],
+        mantion: [{ run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28" }],
+        freedom: [
+          { run: 1, effort: "extra high", tokens: "~280.8K", compactions: 0, date: "2026-12-28" },
+          { run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30" },
+        ],
+      },
+    },
+    {
+      name: "GPT-6.3 Astra",
+      generations: {
+        dragon: [{ run: 1, date: "2026-12-23" }],
+        forest: [{ run: 1, effort: "extra high", tokens: "~168.7K", compactions: 0, date: "2026-12-23" }],
+        city: [{ run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29" }],
+        mantion: [{ run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28" }],
+        freedom: [
+          { run: 1, effort: "extra high", tokens: "~150.7K", compactions: 0, date: "2026-12-28" },
+          { run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30" },
+        ],
+      },
+    },
+    {
+      name: "Claude Opus 5.5",
+      generations: {
+        dragon: [{ run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22" }],
+        forest: [{ run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22" }],
+        mantion: [{ run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30" }],
+        freedom: [{ run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30" }],
+      },
+    },
+    {
+      name: "GPT-6.2 Sol",
+      generations: {
+        dragon: [{ run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24" }],
+        forest: [{ run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23" }],
+        city: [{ run: 1, effort: "extra high", tokens: "~113.1K", compactions: 0, date: "2026-12-29" }],
+        mantion: [{ run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30" }],
+        freedom: [{ run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28" }],
+      },
+    },
+    {
+      name: "GPT-6",
+      generations: {
+        dragon: [{ run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" }],
+        forest: [{ run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" }],
+      },
+    },
+    {
+      name: "Muse Wonder",
+      generations: {
+        dragon: [{ run: 1, entry: "dragonflight.html", date: "2026-12-23" }],
+        forest: [{ run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27" }],
+      },
+    },
+    {
+      name: "Grok 4.7",
+      generations: {
+        dragon: [{ run: 1, effort: "high", tokens: "~110.9K", date: "2026-12-22" }],
+        forest: [{ run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27" }],
+      },
+    },
+    {
+      name: "Grok 4.6",
+      generations: {
+        dragon: [{ run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22" }],
+        forest: [{ run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27" }],
+      },
+    },
+    {
+      name: "Muse Glimmer 1.5",
+      generations: {
+        dragon: [{ run: 1, date: "2026-12-24" }],
+        forest: [{ run: 1, tokens: "~92K", date: "2026-12-24" }],
+      },
+    },
+    {
+      name: "Composer 2.5",
+      generations: {
+        dragon: [{ run: 1, effort: "high", tokens: "~26.2K", date: "2026-12-22" }],
+        forest: [{ run: 1, tokens: "~26.5K", date: "2026-12-22" }],
+      },
+    },
   ],
 };

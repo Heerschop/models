@@ -20,13 +20,18 @@ python3 -m http.server 8080
 
 1. Put the scene in `generations/<model>/<prompt>/run-1/`, or in `run-2/`, `run-3/` and so on if that model already has a scene for the prompt. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
 2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
-3. Add an entry to `generations` in `generations.js`:
+3. In `generations.js`, find the model in `models`, or add it, and add the run under its prompt:
 
 ```js
-{ model: "Grok 4.7", prompt: "dragon", run: 1, effort: "high", tokens: "~110.9K" },
+{
+  name: "Grok 4.7",
+  generations: {
+    dragon: [{ run: 1, effort: "high", tokens: "~110.9K" }],
+  },
+},
 ```
 
-Only `model`, `prompt` and `run` are required. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, set `run: 2` and put the entry below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
+Only `run` is required for a run. The gallery shows the models in the order of `models`. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, add one with `run: 2` below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
 
 ## Dragon
 

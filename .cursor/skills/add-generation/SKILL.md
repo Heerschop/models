@@ -9,9 +9,9 @@ A generation is one model's result for one prompt, stored at `generations/<model
 
 ## Find what to add
 
-Compare folders under `generations/` with the `generations` list in `generations.js`. Add every `<model>/<prompt>/run-<number>` folder with a scene that is missing from that list, unless the user named specific ones.
+Compare folders under `generations/` with the `models` list in `generations.js`, which nests runs as model > prompt > runs. Add every `<model>/<prompt>/run-<number>` folder with a scene that is missing from that list, unless the user named specific ones.
 
-If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/run-<number>/` first. Folder names must match the `model`, `prompt` and `run` values.
+If the scene is not in the repo yet, put it in `generations/<model>/<prompt>/run-<number>/` first. Folder names must match the model's `name`, the prompt id and the `run` value.
 
 ## Make the scene load from the gallery
 
@@ -40,13 +40,20 @@ Use `-` for a value that was not recorded. Do not invent token counts, compactio
 
 ## Manifest and root README
 
-Add one object to `generations` in `generations.js`. Cards appear in list order. Group by prompt, and keep models in the same order within each prompt.
+In `generations.js`, find the model in `models` and add the run to the list under its prompt. Keep the prompts within a model in the same order as `prompts`.
 
 ```js
-{ model: "Claude Opus 5.5", prompt: "mantion", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1 },
+{
+  name: "Claude Opus 5.5",
+  generations: {
+    mantion: [{ run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1 }],
+  },
+},
 ```
 
-Only `model`, `prompt` and `run` are required. For a second run, set `run: 2` and put the entry directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
+If the model is new, add it to `models`. Cards appear in the order of that list, best to worst as described in the comment at the top of the file, so put it in its place there and not simply at the end.
+
+Only `run` is required for a run. For a second run, add one with `run: 2` directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
 
 If the prompt is new, add it to `prompts` with the prompt text from the root `README.md` and a one-sentence `description` of what it asks for.
 
