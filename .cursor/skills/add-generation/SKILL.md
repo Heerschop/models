@@ -48,7 +48,7 @@ Add one object to `generations` in `generations.js`. Cards appear in list order.
 
 Only `model`, `prompt` and `run` are required. For a second run, set `run: 2` and put the entry directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
 
-If the prompt is new, add it to `prompts` with the prompt text from the root `README.md`.
+If the prompt is new, add it to `prompts` with the prompt text from the root `README.md` and a one-sentence `description` of what it asks for.
 
 In the root `README.md`, add a row to that prompt's usage table. Name a second run `<model> (run 2)`. Create the table if the prompt is new. Match the columns already used there.
 

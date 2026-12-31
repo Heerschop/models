@@ -316,10 +316,12 @@
         margin-top: var(--row-gap);
       }
 
+      /* Equal outer columns keep the description in the middle of the row. */
       .prompt-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+        align-items: baseline;
+        align-content: center;
         gap: 1rem;
         min-height: 44px;
         margin-bottom: 0.5rem;
@@ -345,9 +347,18 @@
         font-variant-numeric: tabular-nums;
       }
 
+      .prompt-description {
+        grid-column: 2;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        text-align: center;
+        text-wrap: pretty;
+      }
+
       .prompt-head .prompt-toggle {
         position: relative;
-        flex: none;
+        grid-column: 3;
+        justify-self: end;
         min-height: 36px;
         margin-right: -0.75rem;
         background: none;
@@ -847,6 +858,23 @@
       @media (max-width: 860px) {
         #gallery {
           --bar-height: 93px;
+        }
+
+        /* The description gets its own line below the title and the button. */
+        .prompt-head {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 0.6rem;
+        }
+
+        .prompt-description {
+          order: 1;
+          flex-basis: 100%;
+          text-align: left;
+        }
+
+        .prompt-head .prompt-toggle {
+          margin-left: auto;
         }
 
         .topbar {
@@ -2140,6 +2168,9 @@
             { className: "prompt-head" },
             element("div", { className: "prompt-title" }, element("h2", { textContent: section.title }), element("span", { className: "prompt-count" })),
           );
+          if (section.description) {
+            head.append(element("p", { className: "prompt-description", textContent: section.description }));
+          }
           const node = element("section", { className: "prompt" }, head);
           node.dataset.prompt = section.id;
           if (section.text) {
