@@ -357,6 +357,7 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       generations: {
         dragon: [{ run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22" }],
         forest: [{ run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22" }],
+        city: [{ run: 1, effort: "extra high", tokens: "~745.9K", compactions: 1, date: "2026-12-31" }],
         mantion: [{ run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30" }],
         freedom: [{ run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30" }],
       },

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light</title>
+<meta name="claude:search" content="A two-minute real-time science-fiction short film made with Three.js: a small robot wanders an abandoned, rain-soaked neon metropolis, finds an old holographic recording of a family, and watches the sun break through the clouds. Press play to watch it with a synthesized orchestral score, or switch to Director Mode to fly between six viewpoints. Cinematic, melancholic, Blade Runner-like atmosphere.">
+<meta name="description" content="THE LAST LIGHT: an interactive cinematic short film in Three.js. A journey through a forgotten world.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='18' r='6' fill='%23f2c48d'/%3E%3Crect x='4' y='24' width='24' height='1.5' fill='%23e9e4da'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-label="The Last Light, a film rendered in real time"></canvas>
+
+<section id="loader" aria-live="polite">
+  <div class="loader-inner">
+    <p class="loader-title">The Last Light</p>
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+    <p id="loader-msg" class="loader-msg">Preparing the city</p>
+  </div>
+</section>
+
+<section id="intro" hidden>
+  <div class="intro-center">
+    <h1>The Last Light</h1>
+    <p class="tagline">A journey through a forgotten world.</p>
+    <div class="intro-actions">
+      <button id="btn-start" class="primary" type="button">Play film</button>
+      <button id="btn-explore" class="ghost" type="button">Director mode</button>
+    </div>
+  </div>
+  <button id="sound-hint" class="sound-hint" type="button" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span id="sound-hint-text">Turn on sound · best with headphones</span>
+  </button>
+  <p class="intro-meta">A real-time film · 2 minutes · every image and sound generated live</p>
+</section>
+
+<div id="titlecard" aria-hidden="true"><h2>The Last Light</h2></div>
+
+<div id="hud" hidden>
+  <div class="hud-top">
+    <p class="chapter-label"><span id="chapter-n">I</span><span id="chapter-t">The Awakening</span></p>
+  </div>
+  <div class="hud-bar">
+    <button id="btn-play" class="icon" type="button" aria-label="Pause">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+    <span id="time" class="time">0:00</span>
+    <div id="timeline" class="timeline" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="118" aria-valuenow="0">
+      <div class="track"><div id="timeline-fill" class="fill"></div><div id="timeline-marks" class="marks"></div><div id="timeline-head" class="head"></div></div>
+      <div id="timeline-tip" class="tip" hidden></div>
+    </div>
+    <span id="duration" class="time">1:58</span>
+    <div class="menu-wrap">
+      <button id="btn-chapters" class="text" type="button" aria-haspopup="true" aria-expanded="false">Chapters</button>
+      <ol id="chapters" class="menu" hidden></ol>
+    </div>
+    <div class="volume">
+      <button id="btn-mute" class="icon" type="button" aria-label="Mute">
+        <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+    </div>
+    <button id="btn-director" class="text" type="button" aria-pressed="false">Director</button>
+    <button id="btn-fs" class="icon" type="button" aria-label="Full screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<aside id="director" hidden aria-label="Director mode">
+  <h3>Director mode</h3>
+  <ol id="viewpoints"></ol>
+  <div class="director-actions">
+    <button id="btn-reset" class="ghost small" type="button">Reset camera</button>
+    <button id="btn-return" class="primary small" type="button">Return to film</button>
+  </div>
+  <p class="hint">Drag to look · Scroll or W A S D to move · Q / E down and up · Shift for speed · Right-drag to pan · Keys 1–6 for viewpoints</p>
+</aside>
+
+<section id="end" hidden>
+  <div class="end-actions">
+    <button id="btn-again" class="ghost" type="button">Watch again</button>
+    <button id="btn-end-director" class="ghost" type="button">Explore the city</button>
+  </div>
+</section>
+
+<div id="error" hidden>
+  <p>This film needs WebGL 2, which this browser or device does not provide.</p>
+  <p class="small">Try a current desktop version of Chrome, Edge, Firefox or Safari.</p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
