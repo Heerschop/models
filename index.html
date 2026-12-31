@@ -1225,6 +1225,8 @@
         return node;
       }
 
+      const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
+
       const hashFor = (scene) => `#${encodeURI(scene.id)}`;
 
       function createThumb(...runs) {
@@ -1272,7 +1274,7 @@
       const flippedCards = new Set();
       let lastFlipped = null;
 
-      // One card for all runs of a model. It starts on the first, the one that links without a run open.
+      // One card for all runs of a model. It starts on a random one, so every page load looks different.
       function createCard(runs) {
         const first = runs[0];
         const head = element("div", { className: "caption-head" }, element("strong", { textContent: first.model }));
@@ -1292,7 +1294,7 @@
         }
 
         const card = element("a", { className: "card" }, thumb, caption);
-        showRun(card, first);
+        showRun(card, randomFrom(runs));
         if (runs.length > 1) runCards.push(card);
         const item = element("li", {}, card);
         item.dataset.model = first.model;
@@ -1333,7 +1335,7 @@
         if (!free.length) return;
         if (newRound) flippedCards.clear();
 
-        const card = free[Math.floor(Math.random() * free.length)];
+        const card = randomFrom(free);
         const scene = scenes.find((other) => other.id === card.dataset.scene);
         const runs = runsOf(scene);
         showRun(card, runs[(runs.indexOf(scene) + 1) % runs.length]);
