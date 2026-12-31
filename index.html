@@ -738,7 +738,6 @@
         top: 0.5rem;
         right: 0.5rem;
         display: flex;
-        gap: 0.5rem;
         padding: 0.15rem 0.6rem;
         border-radius: 999px;
         background: color-mix(in srgb, var(--bg) 72%, transparent);
@@ -747,11 +746,7 @@
         font-variant-numeric: tabular-nums;
       }
 
-      .run-badge span {
-        transition: color 0.8s ease-in-out;
-      }
-
-      .run-badge .is-on {
+      .run-badge .run-stack {
         color: var(--accent);
       }
 
@@ -1272,6 +1267,11 @@
         return element("div", { className: "run-stack" }, ...texts);
       }
 
+      // The cards with several runs, and the ones among them that flipped in this round.
+      const runCards = [];
+      const flippedCards = new Set();
+      let lastFlipped = null;
+
       // One card for all runs of a model. It starts on the first, the one that links without a run open.
       function createCard(runs) {
         const first = runs[0];
@@ -1287,16 +1287,13 @@
 
         const thumb = createThumb(...runs);
         if (runs.length > 1) {
-          const labels = runs.map((scene) => {
-            const label = element("span", { textContent: scene.run });
-            label.dataset.run = scene.run;
-            return label;
-          });
-          thumb.append(element("div", { className: "run-badge" }, "Run", ...labels));
+          const position = createRunStack(runs, (scene) => runs.indexOf(scene) + 1);
+          thumb.append(element("div", { className: "run-badge" }, position, `/${runs.length}`));
         }
 
         const card = element("a", { className: "card" }, thumb, caption);
         showRun(card, first);
+        if (runs.length > 1) runCards.push(card);
         const item = element("li", {}, card);
         item.dataset.model = first.model;
         item.dataset.prompt = first.prompt;
@@ -1312,7 +1309,6 @@
           const index = order.indexOf(Number(node.dataset.run));
           // Older images stay visible underneath, so the dark background never shows through a fade.
           node.classList.toggle("is-off", node.tagName === "IMG" ? index > active : index !== active);
-          node.classList.toggle("is-on", index === active);
         }
       }
 
@@ -1324,14 +1320,25 @@
         return card.matches(":active, :focus-visible") || (canHover.matches && card.matches(":hover"));
       }
 
-      function showNextRuns() {
+      // Flips one random card at a time. A card that flipped waits until all other cards have flipped too.
+      function flipRandomCard() {
         if (current || document.hidden || reducedMotion.matches) return;
-        for (const card of gallery.querySelectorAll("a.card")) {
-          const scene = scenes.find((other) => other.id === card.dataset.scene);
-          const runs = runsOf(scene);
-          if (runs.length < 2 || cardInUse(card)) continue;
-          showRun(card, runs[(runs.indexOf(scene) + 1) % runs.length]);
-        }
+        const shown = runCards.filter((card) => !card.closest("[hidden]"));
+        const newRound = shown.every((card) => flippedCards.has(card));
+        // A new round must not start with the card that ended the last one.
+        const waiting = shown.filter((card) =>
+          newRound ? card !== lastFlipped || shown.length === 1 : !flippedCards.has(card),
+        );
+        const free = waiting.filter((card) => !cardInUse(card));
+        if (!free.length) return;
+        if (newRound) flippedCards.clear();
+
+        const card = free[Math.floor(Math.random() * free.length)];
+        const scene = scenes.find((other) => other.id === card.dataset.scene);
+        const runs = runsOf(scene);
+        showRun(card, runs[(runs.indexOf(scene) + 1) % runs.length]);
+        flippedCards.add(card);
+        lastFlipped = card;
       }
 
       function createPlaceholder(model, prompt) {
@@ -2561,7 +2568,7 @@
       syncFilterUi();
       applyFilters();
       sync();
-      setInterval(showNextRuns, 5000);
+      setInterval(flipRandomCard, 5000);
     </script>
   </body>
 </html>
