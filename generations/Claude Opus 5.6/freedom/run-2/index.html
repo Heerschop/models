@@ -912,8 +912,9 @@ class Orchestra{
     for(const [f,q,w,k] of[[900,1.1,.62,.05],[2600,1.4,.30,.022],[330,2.5,.9,.11]]){const n=x.createBufferSource();n.buffer=this.noise;const b=x.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=q;const g=x.createGain();g.gain.setValueAtTime(v*w,t);g.gain.setTargetAtTime(0,t+.004,k);n.connect(b).connect(g);g.connect(this.out);g.connect(this.rev);this.track([n],g,t,t+1.2)}}
   swell(t,m,d,v){const x=this.x,n=x.createBufferSource();n.buffer=this.noise;n.loop=true;const b=x.createBiquadFilter();b.type='bandpass';b.Q.value=.5;b.frequency.setValueAtTime(400,t);b.frequency.linearRampToValueAtTime(3000,t+1.4);b.frequency.linearRampToValueAtTime(900,t+d);const g=x.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.12,t+1);g.gain.linearRampToValueAtTime(0,t+d);n.connect(b).connect(g).connect(this.rev);this.track([n],g,t,t+d)}
   bird(t,m,d,v,o){const x=this.x,r=rng(o.s*7+1),k=2+r()*4|0;for(let i=0;i<k;i++){const s=x.createOscillator(),g=x.createGain(),q=t+i*(.11+r()*.05),f=hz(m)*(1.6+r()*.5);s.frequency.setValueAtTime(f*(1+r()*.3),q);s.frequency.exponentialRampToValueAtTime(f*(.75+r()*.5),q+.07);g.gain.setValueAtTime(0,q);g.gain.linearRampToValueAtTime(v*.5,q+.015);g.gain.linearRampToValueAtTime(0,q+.085);s.connect(g).connect(this.rev);this.track([s],g,q,q+.1)}}
-  track(nodes,e,t0,t1){const v={nodes,e};this.live.add(v);for(const n of nodes){n.start(t0);n.stop(t1)}nodes[0].onended=()=>this.live.delete(v)}
-  hush(){const t=this.x.currentTime;for(const v of this.live){v.e.gain.cancelScheduledValues(t);v.e.gain.setTargetAtTime(0,t,.05);for(const n of v.nodes)try{n.stop(t+.4)}catch{}}this.live.clear()}
+  track(nodes,e,t0,t1){const v={nodes,e,t0};this.live.add(v);for(const n of nodes){n.start(t0);n.stop(t1)}nodes[0].onended=()=>this.live.delete(v)}
+  // a voice that has not started yet is stopped before it starts: clearing its envelope would leave its gain at 1 and blip
+  hush(){const t=this.x.currentTime;for(const v of this.live){if(v.t0>t){for(const n of v.nodes)try{n.stop(t)}catch{}continue}v.e.gain.cancelScheduledValues(t);v.e.gain.setTargetAtTime(0,t,.05);for(const n of v.nodes)try{n.stop(t+.4)}catch{}}this.live.clear()}
   play(n,at){this[n.k](at,n.m,n.d,n.v,n)}
   mood(t){const x=this.x.currentTime,o=smooth(120,128,t),s=smooth(41,46,t)*(1-smooth(58,62,t));this.room.gain.setTargetAtTime(.022*(1-s*.8)*(1-o),x,.4);this.wind.gain.setTargetAtTime(.012*o,x,.8);this.leaves.gain.setTargetAtTime(.006*o,x,.8)}
 }
@@ -1007,11 +1008,18 @@ function freeFrame(t,dt){
    10 · THE AUDIENCE
    ──────────────────────────────────────────────────────────────────────────── */
 const $=id=>document.getElementById(id), veil=$('veil'), go=$('go'), say=$('say'), bar=$('bar'), tip=$('tip');
-let orch=null, muted=false, playing=false, started=false, now=0, prev=0, next=0, idle=0, line=null, freeT=0, slow=0, fast=0;
+let orch=null, muted=false, playing=false, started=false, now=0, prev=0, next=0, idle=0, line=null, freeT=0, slow=0, fast=0, base=0, wait=0;
 const cue=t=>{next=SCORE.findIndex(n=>n.t>=t);if(next<0)next=SCORE.length};
-function schedule(){if(!orch||!playing)return;while(next<SCORE.length&&SCORE[next].t<now+.25){const n=SCORE[next++];orch.play(n,orch.x.currentTime+Math.max(0,n.t-now)+.03)}orch.mood(now)}
-function setPlay(on){playing=on;$('play').textContent=on?'Pause':'Play';if(orch)on?orch.x.resume():orch.x.suspend()}
-function seek(t){now=clamp(t,0,LENGTH-.01);if(orch){orch.hush();cue(now)}}
+/* The score is laid on the audio clock: film time t sounds at audio time base+t. Timing notes from the frames
+   instead let slow or uneven frames, and audio clocks that move in coarse steps, push them off the beat. */
+const heard=()=>orch&&orch.x.state==='running', anchor=()=>{if(orch)base=orch.x.currentTime+.06-now};
+function schedule(){if(!orch||!playing)return;if(!heard()){cue(now);return}
+  const ct=orch.x.currentTime;while(next<SCORE.length&&base+SCORE[next].t<ct+.4){const n=SCORE[next++];orch.play(n,Math.max(ct,base+n.t))}orch.mood(now)}
+/* The picture follows the music: after a slow frame it skips ahead rather than holding the beat back. Sound can
+   take a moment to start after Play, so tick holds the picture for it, for at most 1.5 s, then plays on silently. */
+function clock(dt){now+=dt;if(!heard())return anchor();wait=0;const e=orch.x.currentTime-base-now;now+=Math.abs(e)>.25?e:e*Math.min(1,dt*4)}
+function setPlay(on){playing=on;wait=0;$('play').textContent=on?'Pause':'Play';if(orch)on?orch.x.resume():orch.x.suspend()}
+function seek(t){now=clamp(t,0,LENGTH-.01);if(orch){orch.hush();cue(now);anchor()}}
 function tell(m,ms=7000){tip.textContent=m;tip.classList.add('on');clearTimeout(tell.t);tell.t=setTimeout(()=>tip.classList.remove('on'),ms)}
 function caption(){const l=free.on?null:LINES.find(l=>now>=l[0]&&now<l[1])||null;if(l===line)return;line=l;if(l){say.children[0].textContent=l[2];say.children[1].textContent=l[3]}say.classList.toggle('on',!!l)}
 function begin(){started=true;veil.classList.add('off');free.on=false;document.body.classList.remove('free');
@@ -1048,7 +1056,7 @@ function pace(ms){if(ms>90||document.hidden||locked)return;avg+=(ms-avg)*.06;if(
 function tick(ts){requestAnimationFrame(tick);const raw=ts-prev,dt=Math.min(raw/1000,.1);prev=ts;frameNo++;pace(raw);resize();
   look.x+=(look.tx-look.x)*(1-Math.exp(-dt*2.2));look.y+=(look.ty-look.y)*(1-Math.exp(-dt*2.2));extraPulse*=Math.exp(-dt*2.6);
   if(!started){const t=ts/1000;wood(9);U.uT.value=t;stage({az:22+4*Math.sin(t*.05),el:60,sun:.85,sky:.9,haze:.008,mist:0,exp:.92,ap:.2,foc:26});cam.fov=cam.aspect<1?74:58;cam.position.set(Math.sin(t*.07)*.8,3.7+Math.sin(t*.09)*.3,-31.5);cam.quaternion.copy(lookQ(cam.position,V3(look.x*1.5,5.4-look.y,8)));P.uFade.value=.9;P.uWhite.value=0;renderFrame();return}
-  if(free.on){freeT+=dt;freeFrame(freeT,dt)}else{if(playing){now+=dt;schedule();if(now>=LENGTH-.05){release('out');freeT=0;caption();return}}frame(now);const p=now/LENGTH;$('seek').value=p*1000;$('seek').style.setProperty('--p',p*100+'%')}
+  if(free.on){freeT+=dt;freeFrame(freeT,dt)}else{if(playing){if(orch&&!heard()&&wait<1.5)wait+=dt;else{clock(raw/1000);schedule()}if(now>=LENGTH-.05){release('out');freeT=0;caption();return}}frame(now);const p=now/LENGTH;$('seek').value=p*1000;$('seek').style.setProperty('--p',p*100+'%')}
   caption();idle+=dt;bar.classList.toggle('on',free.on||!playing||idle<2.4);document.body.style.cursor=idle>3&&playing&&!free.on?'none':''}
 async function boot(){
   const yieldUp=()=>new Promise(r=>setTimeout(r,0)),max=R.capabilities.maxTextureSize,small=Math.min(innerWidth,innerHeight)<500;

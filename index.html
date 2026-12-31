@@ -643,6 +643,12 @@
         color: var(--text);
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
         backdrop-filter: blur(12px);
+        /* Hover answers at once. Enabling and disabling take a little longer, to run alongside the glide. */
+        transition:
+          opacity 0.3s var(--ease),
+          visibility 0.3s,
+          background-color 0.15s ease-out,
+          border-color 0.15s ease-out;
       }
 
       .carousel-btn:hover:not(:disabled) {
@@ -673,8 +679,11 @@
         right: 0.35rem;
       }
 
+      /* Hidden rather than removed, so the buttons can fade out. Visibility keeps them out of the tab order. */
       .carousel:not(.is-scrollable) .carousel-btn {
-        display: none;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
       }
 
       /* The buttons sit over the cards and would swallow swipes that start on them. */
@@ -1693,9 +1702,15 @@
         const next = carousel.querySelector(".carousel-next");
         const max = track.scrollWidth - track.clientWidth;
         const scrollable = max > 2;
+        /* During a glide the buttons show where it is heading, so they fade as it sets off. The spring takes about a
+           second to land within 2px, which made the buttons change well after the row looked still. */
+        const left =
+          carouselAnimating && carouselGoal
+            ? linkedCarouselLeft(track, carouselGoal.end, carouselGoal.lead)
+            : track.scrollLeft;
         carousel.classList.toggle("is-scrollable", scrollable);
-        prev.disabled = !scrollable || track.scrollLeft <= 2;
-        next.disabled = !scrollable || track.scrollLeft >= max - 2;
+        prev.disabled = !scrollable || left <= 2;
+        next.disabled = !scrollable || left >= max - 2;
         updateCarouselFade(track);
       }
 
@@ -1782,6 +1797,14 @@
         for (const track of visibleCarouselTracks()) track.classList.toggle("is-linked", linked);
       }
 
+      // Where a track sits while the source track is at the given position.
+      function linkedCarouselLeft(track, left, source) {
+        const max = carouselMaxScroll(track);
+        const sourceMax = source ? carouselMaxScroll(source) : max;
+        const next = source && sourceMax > 0 && Math.abs(sourceMax - max) > 2 ? (left / sourceMax) * max : left;
+        return Math.max(0, Math.min(max, next));
+      }
+
       function applyCarouselScroll(left, source, includeSource = true) {
         carouselSyncing = true;
         for (const track of visibleCarouselTracks()) {
@@ -1789,10 +1812,7 @@
             updateCarousel(track.closest(".carousel"));
             continue;
           }
-          const max = carouselMaxScroll(track);
-          const sourceMax = source ? carouselMaxScroll(source) : max;
-          const next = source && sourceMax > 0 && Math.abs(sourceMax - max) > 2 ? (left / sourceMax) * max : left;
-          track.scrollLeft = Math.max(0, Math.min(max, next));
+          track.scrollLeft = linkedCarouselLeft(track, left, source);
           updateCarousel(track.closest(".carousel"));
         }
         carouselSyncing = false;

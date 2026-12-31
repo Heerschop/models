@@ -102,6 +102,7 @@ An abandoned futuristic metropolis, told as a short cinematic film.
 | Claude Opus 5.6 | extra high | ~932.3K | 2 |
 | Claude Opus 5.6 (run 2) | extra high | ~860K | 2 |
 | GPT-6.3 Astra | extra high | ~184.8K | 0 |
+| Claude Opus 5.5 | extra high | ~745.9K | 1 |
 | GPT-6.2 Sol | extra high | ~113.1K | 0 |
 | GPT-6 Sol | extra high | ~126.7K | - |
 
