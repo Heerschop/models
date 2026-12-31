@@ -1258,8 +1258,8 @@
       function usageParts(scene) {
         return [
           scene.effort && `${scene.effort} effort`,
-          scene.context && `${scene.context} context`,
           scene.tokens && `${scene.tokens} tokens`,
+          scene.compactions != null && `${scene.compactions}×\u00a0compacted`,
         ].filter(Boolean);
       }
 
