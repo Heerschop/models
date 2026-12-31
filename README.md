@@ -42,7 +42,7 @@ A cinematic Three.js dragon flying through an immersive environment.
 | Composer 2.5 | high | ~26.2K | - |
 | Grok 4.6 | high | ~126.4K | - |
 | Grok 4.7 | high | ~110.9K | - |
-| GPT-6 | - | - | - |
+| GPT-6 Sol | - | - | - |
 | GPT-6.3 Astra | - | - | - |
 | Muse Wonder | - | - | - |
 | Muse Glimmer 1.5 | - | - | - |
@@ -70,7 +70,7 @@ A moon stag with glowing antlers moving through a magical forest.
 | Composer 2.5 | - | ~26.5K | - |
 | Grok 4.6 | high | ~117.1K | - |
 | Grok 4.7 | high | ~152.2K | - |
-| GPT-6 | - | - | - |
+| GPT-6 Sol | - | - | - |
 | GPT-6.3 Astra | extra high | ~168.7K | 0 |
 | Muse Wonder | high | ~132.1K | - |
 | Muse Glimmer 1.5 | - | ~92K | - |

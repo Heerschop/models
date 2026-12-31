@@ -10,7 +10,7 @@
 //                     entry (default "index.html"), thumbnail (default "thumbnail.jpg").
 //
 // The gallery shows the models in the order of `models`, best to worst by LMArena WebDev score (23 Dec 2026).
-// GPT-6, Muse Glimmer 1.5 and Composer 2.5 have no score there, so their places are estimates.
+// GPT-6 Sol, Muse Glimmer 1.5 and Composer 2.5 have no score there, so their places are estimates.
 // A prompt's optional `description` is the short line next to its title. A prompt without generations stays hidden.
 
 window.GALLERY = {
@@ -372,7 +372,7 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       },
     },
     {
-      name: "GPT-6",
+      name: "GPT-6 Sol",
       generations: {
         dragon: [{ run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" }],
         forest: [{ run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" }],
