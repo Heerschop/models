@@ -1259,7 +1259,7 @@
         return [
           scene.effort && `${scene.effort} effort`,
           scene.tokens && `${scene.tokens} tokens`,
-          scene.compactions != null && `${scene.compactions}×\u00a0compacted`,
+          scene.compactions && `${scene.compactions}×\u00a0compacted`,
         ].filter(Boolean);
       }
 
