@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The night the moon fell</title>
 <meta name="claude:search" content="A two-minute real-time 3D animated short film, made in Three.js. A stag with glowing antlers crosses a dark enchanted forest to a black lake and lifts the drowned moon out of the water. The viewer watches, pauses, scrubs, goes full screen and turns on a live synthesised score. Dark, cinematic widescreen look; also a WebGL demo, animated fairy tale or fantasy scene.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-infant/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-infant/500.css">
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -63,7 +63,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 <script src="src/post.js"></script>
 <script src="src/film.js"></script>
 <script src="src/score.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.187.0/build/three.module.js"}}</script>
 <script type="module">
 const $ = id => document.getElementById(id), stage = $('stage'), frame = $('frame'), title = $('title');
 const fail = m => { $('stageText').textContent = m; $('bar').parentNode.hidden = true; };
