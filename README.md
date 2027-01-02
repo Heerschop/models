@@ -16,13 +16,13 @@ Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can
 python3 scripts/serve.py
 ```
 
-It also opens links to a scene, such as <http://localhost:8080/0000>. With `python3 -m http.server` the gallery works too, but reloading an open scene gives a 404. Opening `index.html` from disk shows the gallery, but not the scenes.
+It also opens links to a scene, such as <http://localhost:8080/0000>, and shows `404.html` for missing pages, like the live site. With `python3 -m http.server` the gallery works too, but reloading an open scene gives a 404. Opening `index.html` from disk shows the gallery, but not the scenes.
 
 ### Deployment
 
 A push to `main` publishes the site with [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). In the repo settings, Pages > Source must be "GitHub Actions".
 
-The workflow also runs `scripts/share-pages.mjs`. It makes a copy of `index.html` for every run with that run's title and thumbnail in the preview tags, so that <https://aivora.dev/0000> shows them when someone shares it. Those pages are not in Git.
+The workflow also runs `scripts/share-pages.mjs`. It makes a copy of `index.html` for every run with that run's title, description and thumbnail in the preview tags, so that <https://aivora.dev/0000> shows them when someone shares it. Those pages are not in Git.
 
 ### Add a generation
 
@@ -36,12 +36,12 @@ The workflow also runs `scripts/share-pages.mjs`. It makes a copy of `index.html
   id: "06",
   name: "Grok 4.7",
   generations: {
-    dragon: [{ id: "0004", run: 1, effort: "high", tokens: "~110.9K" }],
+    dragon: [{ id: "0004", run: 1, effort: "high", tokens: "~110.9K", description: "A dark dragon flies over jagged mountains under a hazy orange sky." }],
   },
 },
 ```
 
-`id` and `run` are required for a run. The `id` is its link, as in <https://aivora.dev/0000>. Use the next free number, and never change or reuse one, so shared links keep working. This prints the highest one in use:
+`id`, `run` and `description` are required for a run. The `description` is one short sentence about what this scene shows, not what the prompt asks for. The viewer shows it above the scene, and it is the text in the preview when someone shares the link. The `id` is its link, as in <https://aivora.dev/0000>. Use the next free number, and never change or reuse one, so shared links keep working. This prints the highest one in use:
 
 ```sh
 grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
