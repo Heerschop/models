@@ -6,8 +6,9 @@
 //      A second run of the same prompt goes below run 1
 //   4. Give the run the next free `id`. This prints the highest one in use:
 //      grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
-//   5. Give the run a `description`: one short sentence about what this scene shows, not what the prompt asks for.
-//      The viewer shows it above the scene, and it is the text in the preview when someone shares the run's link
+//   5. Give the run a `description`: one sentence of at most 75 characters about what this scene shows, not what
+//      the prompt asks for. The viewer shows it above the scene, and it is the text in the preview when someone shares
+//      the run's link
 //
 // The `id` is the run's link (https://aivora.dev/0000), so never change or reuse one.
 // The same goes for a model's two-digit `id`, which filter links use (https://aivora.dev/?models=00,01).
@@ -331,19 +332,19 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       id: "00",
       name: "Claude Opus 5.6",
       generations: {
-        dragon: [{ id: "0000", run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22", description: "A red dragon flies low over misty water, through rock arches and past steep cliffs." }],
+        dragon: [{ id: "0000", run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22", description: "A red dragon flies over misty water and through rock arches." }],
         forest: [
-          { id: "0001", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22", description: "On a night without a moon, a stag gives up the light in his antlers to bring it back." },
-          { id: "0028", run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30", description: "The moon has fallen into a lake, and a stag crosses the forest to lift it out again." },
+          { id: "0001", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22", description: "On a moonless night, a stag gives up his light to bring the moon back." },
+          { id: "0028", run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30", description: "The moon has fallen into a lake, and a stag comes to lift it out again." },
         ],
         city: [
-          { id: "0017", run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27", description: "A small robot in a red scarf wanders an overgrown city and finds the hologram of a family." },
-          { id: "0029", run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30", description: "A small robot walks through a drowned, neon-lit city toward the last lit window." },
+          { id: "0017", run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27", description: "A robot in a red scarf finds a family's hologram in an overgrown city." },
+          { id: "0029", run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30", description: "A small robot walks through a drowned neon city to the last lit window." },
         ],
-        mantion: [{ id: "0021", run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28", description: "A ghost returns home through the snow and lights the candles of a dark, empty mansion." }],
+        mantion: [{ id: "0021", run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28", description: "A ghost comes home through the snow and lights a dark mansion's candles." }],
         freedom: [
           { id: "0022", run: 1, effort: "extra high", tokens: "~280.8K", compactions: 0, date: "2026-12-28", description: "A giant needle sews a torn sea of silk back together with red thread." },
-          { id: "0030", run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30", description: "A journey inside a cello, where a forest grows in the light that falls through its openings." },
+          { id: "0030", run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30", description: "Inside a cello, a forest grows where light falls through the openings." },
         ],
       },
     },
@@ -351,13 +352,13 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       id: "01",
       name: "GPT-6.3 Astra",
       generations: {
-        dragon: [{ id: "0008", run: 1, date: "2026-12-23", description: "A dark dragon with ember-red wings soars over mountain ridges in front of a low sun." }],
+        dragon: [{ id: "0008", run: 1, date: "2026-12-23", description: "A dark dragon with ember-red wings soars over mountains in a low sun." }],
         forest: [{ id: "0009", run: 1, effort: "extra high", tokens: "~168.7K", compactions: 0, date: "2026-12-23", description: "A luminous white stag follows a golden light through a moonlit forest pool." }],
-        city: [{ id: "0026", run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29", description: "A small robot with a screen for a face walks the rainy, overgrown streets of an empty city." }],
-        mantion: [{ id: "0023", run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28", description: "A mother's ghost climbs the stairs of her old house every midnight, searching for her child." }],
+        city: [{ id: "0026", run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29", description: "A small robot walks the rainy, overgrown streets of an empty city." }],
+        mantion: [{ id: "0023", run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28", description: "A mother's ghost searches her old house for her child every midnight." }],
         freedom: [
           { id: "0024", run: 1, effort: "extra high", tokens: "~150.7K", compactions: 0, date: "2026-12-28", description: "A small ship with an orange sail crosses the ocean beneath a total eclipse." },
-          { id: "0031", run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30", description: "Glowing jellyfish drift through the deep sea and light up when you send them a pulse." },
+          { id: "0031", run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30", description: "Glowing jellyfish drift through the deep sea and light up when you tap." },
         ],
       },
     },
@@ -366,29 +367,29 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       name: "Claude Opus 5.5",
       generations: {
         dragon: [{ id: "0002", run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22", description: "A red dragon flies over green valleys and a river toward sunlit mountains." }],
-        forest: [{ id: "0003", run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22", description: "A stag's light falters in a dark clearing, until he rears up and brings the forest into bloom." }],
-        city: [{ id: "0036", run: 1, effort: "extra high", tokens: "~745.9K", compactions: 1, date: "2026-12-31", description: "In a dark room of an abandoned city, a robot finds the glowing hologram of a family." }],
-        mantion: [{ id: "0032", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30", description: "A wandering soul drifts through six rooms of a snowbound mansion to find its way home." }],
-        freedom: [{ id: "0033", run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30", description: "Giant jellyfish float over a twilight sea, past a drowned gate and beneath green auroras." }],
+        forest: [{ id: "0003", run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22", description: "A stag's light falters, until he rears up and the forest bursts into bloom." }],
+        city: [{ id: "0036", run: 1, effort: "extra high", tokens: "~745.9K", compactions: 1, date: "2026-12-31", description: "A robot finds the glowing hologram of a family in an abandoned city." }],
+        mantion: [{ id: "0032", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30", description: "A wandering soul drifts through a snowbound mansion to find its way home." }],
+        freedom: [{ id: "0033", run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30", description: "Giant jellyfish float over a twilight sea beneath green auroras." }],
       },
     },
     {
       id: "03",
       name: "GPT-6.2 Sol",
       generations: {
-        dragon: [{ id: "0014", run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24", description: "A fireborn dragon crosses the cold, cloud-wrapped peaks of the Frostfang Range." }],
-        forest: [{ id: "0010", run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23", description: "A pale stag with golden antlers carries the moon's light through a flooded forest." }],
+        dragon: [{ id: "0014", run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24", description: "A fireborn dragon crosses the cold, cloudy peaks of the Frostfang Range." }],
+        forest: [{ id: "0010", run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23", description: "A pale stag with golden antlers carries moonlight through a flooded forest." }],
         city: [{ id: "0027", run: 1, effort: "extra high", tokens: "~113.1K", compactions: 0, date: "2026-12-29", description: "A small robot on tracks rolls through the rain in an empty city at night." }],
-        mantion: [{ id: "0034", run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30", description: "A lost soul follows the candles through a Gothic mansion to a bell, a portrait and a white rose." }],
-        freedom: [{ id: "0025", run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28", description: "A solar eclipse hangs over a dark volcanic sea, until the first light returns to the coast." }],
+        mantion: [{ id: "0034", run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30", description: "A lost soul follows candles through a Gothic mansion to a white rose." }],
+        freedom: [{ id: "0025", run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28", description: "A solar eclipse hangs over a dark volcanic sea until the light returns." }],
       },
     },
     {
       id: "04",
       name: "GPT-6 Sol",
       generations: {
-        dragon: [{ id: "0011", run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23", description: "A jade-green dragon with bronze wings glides over snowy peaks and banks of cloud." }],
-        forest: [{ id: "0012", run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23", description: "A stag walks into a clearing of standing stones, where its antlers light up the forest." }],
+        dragon: [{ id: "0011", run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23", description: "A jade-green dragon with bronze wings glides over snowy, cloudy peaks." }],
+        forest: [{ id: "0012", run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23", description: "In a clearing of standing stones, a stag's antlers light up the forest." }],
         city: [{ id: "0035", run: 1, effort: "extra high", tokens: "~126.7K", date: "2026-12-30", description: "In a dark, rainy city, a round robot comes across the hologram of a family." }],
       },
     },
@@ -396,8 +397,8 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       id: "05",
       name: "Muse Wonder",
       generations: {
-        dragon: [{ id: "0013", run: 1, entry: "dragonflight.html", date: "2026-12-23", description: "A green dragon with red wings flies over a lake and pine forest at golden hour." }],
-        forest: [{ id: "0018", run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27", description: "A stag with shining antlers stands among drifting lights in a pale night forest." }],
+        dragon: [{ id: "0013", run: 1, entry: "dragonflight.html", date: "2026-12-23", description: "A green dragon with red wings flies over a lake and forest at golden hour." }],
+        forest: [{ id: "0018", run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27", description: "A stag with shining antlers stands among drifting lights in a pale forest." }],
       },
     },
     {
@@ -405,23 +406,23 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
       name: "Grok 4.7",
       generations: {
         dragon: [{ id: "0004", run: 1, effort: "high", tokens: "~110.9K", date: "2026-12-22", description: "A dark dragon flies over jagged mountains under a hazy orange sky." }],
-        forest: [{ id: "0019", run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27", description: "A blue stag with glowing antlers walks through a dark forest under the stars." }],
+        forest: [{ id: "0019", run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27", description: "A blue stag with glowing antlers walks through a dark, starlit forest." }],
       },
     },
     {
       id: "07",
       name: "Grok 4.6",
       generations: {
-        dragon: [{ id: "0005", run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22", description: "A pale dragon with crimson wings glides past the moon, trailing sparks through the night." }],
-        forest: [{ id: "0020", run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27", description: "A stag's antlers light up beneath a full moon, like a crown above the dark forest." }],
+        dragon: [{ id: "0005", run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22", description: "A pale dragon with crimson wings glides past the moon, trailing sparks." }],
+        forest: [{ id: "0020", run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27", description: "A stag's antlers light up like a crown beneath a full moon." }],
       },
     },
     {
       id: "08",
       name: "Muse Glimmer 1.5",
       generations: {
-        dragon: [{ id: "0015", run: 1, date: "2026-12-24", description: "A dark-scaled dragon flies between floating islands in the last light of the day." }],
-        forest: [{ id: "0016", run: 1, tokens: "~92K", date: "2026-12-24", description: "A stag follows an old path past glowing mushrooms, until moonlight touches its antlers." }],
+        dragon: [{ id: "0015", run: 1, date: "2026-12-24", description: "A dark-scaled dragon flies between floating islands at sunset." }],
+        forest: [{ id: "0016", run: 1, tokens: "~92K", date: "2026-12-24", description: "A stag walks past glowing mushrooms until moonlight touches its antlers." }],
       },
     },
     {
