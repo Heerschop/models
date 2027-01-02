@@ -34,7 +34,7 @@ Scenes load nothing from the internet. Search the scene's HTML, JS and CSS for `
 
 Capture the running scene, not a title card, loader, or usage screenshot.
 
-1. Serve the repo root: `python3 -m http.server 8080`
+1. Serve the repo root: `python3 scripts/serve.py`
 2. Open the scene. If it waits on a start button, start it. If it supports `?autoplay`, that is fine for the capture only.
 3. Wait until the subject is visible and any title card has faded.
 4. Save `generations/<model>/<prompt>/run-<number>/thumbnail.jpg`, 16:9, about 960x540. Crop letterbox bars and on-screen controls when they would dominate the card.
@@ -71,7 +71,7 @@ In the root `README.md`, add a row to that prompt's usage table. Name a second r
 
 ## Check
 
-Serve the repo root and open the gallery.
+Serve the repo root with `python3 scripts/serve.py` and open the gallery.
 
 - The new card shows its thumbnail, model name, and usage.
 - Opening it loads the scene, and the viewer shows the same usage.

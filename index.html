@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="The same prompt given to different AI coding models. Open each result and compare." />
     <meta name="theme-color" content="#0c0d0f" />
+    <meta property="og:site_name" content="Aivora" />
     <meta property="og:title" content="Aivora" />
     <meta property="og:description" content="The same prompt given to different AI coding models. Open each result and compare." />
     <meta property="og:type" content="website" />
@@ -1192,7 +1193,7 @@
     <main id="gallery">
       <header class="topbar" id="topbar">
         <!-- Site version. .claude/skills/update-version/SKILL.md says when to raise it. -->
-        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.2</small></h1>
+        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.3</small></h1>
         <div class="topbar-end">
           <a class="tool github-link" href="https://github.com/Heerschop/models" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -1286,13 +1287,11 @@
 
       const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
 
-      const galleryPath = location.pathname;
-
-      // The live site has a page for each scene, made by scripts/share-pages.mjs during deployment. It gives the link its
-      // own preview image, which a #id can't: that part is never sent to the server. Elsewhere those pages don't exist.
-      const hasSharePages = location.hostname === "aivora.dev";
-      const linkFor = (scene, search = "") =>
-        hasSharePages ? `/${scene.id}${search}` : `${galleryPath}${search}#${scene.id}`;
+      // A scene opens at /<id>. On the live site that is a copy of this page with the scene's own preview image, made by
+      // scripts/share-pages.mjs. Locally, scripts/serve.py answers /<id> with this page. Not a #id, because that part is
+      // never sent to the server, so the link couldn't have its own preview.
+      const galleryPath = new URL("./", location.href).pathname;
+      const linkFor = (scene, search = "") => `${galleryPath}${scene.id}${search}`;
 
       // Opens the scene in this page. A click for a new tab or window still follows the link.
       function onPlainClick(link, open) {
@@ -1554,7 +1553,7 @@
         else params.delete("prompts");
         // Commas are legal in a query string, so keep them readable.
         const search = params.toString().replaceAll("%2C", ",");
-        history.replaceState(null, "", location.pathname + (search ? `?${search}` : "") + location.hash);
+        history.replaceState(null, "", location.pathname + (search ? `?${search}` : ""));
       }
 
       function filtersChanged() {
@@ -2270,13 +2269,12 @@
         }
       }
 
-      const pageTitle = document.title;
+      const pageTitle = "Aivora";
       let current = null;
       let openedFromGallery = false;
 
-      // The share pages and older links open a scene with #id.
       function sceneFromUrl() {
-        const id = location.hash.slice(1) || /^\/(\d+)$/.exec(location.pathname)?.[1];
+        const id = /\/(\d{4})$/.exec(location.pathname)?.[1];
         return scenes.find((scene) => scene.id === id) ?? null;
       }
 
@@ -2296,11 +2294,7 @@
           frame.classList.add("ready");
           $("loading").hidden = true;
           frame.focus();
-          try {
-            frame.contentWindow.addEventListener("keydown", onEscape);
-          } catch {
-            // Opened from disk, where the browser isolates the iframe. Esc then only works outside the scene.
-          }
+          frame.contentWindow.addEventListener("keydown", onEscape);
         });
         frame.src = scene.url;
         stage.append(frame);
@@ -2344,7 +2338,6 @@
 
       function sync() {
         const scene = sceneFromUrl();
-        if (scene && location.hash) history.replaceState(null, "", linkFor(scene, location.search));
         if (scene === current) return;
         const previous = current;
         current = scene;
@@ -2417,10 +2410,6 @@
         frame.requestFullscreen().then(() => frame.focus(), () => {});
       });
       addEventListener("keydown", onEscape);
-      addEventListener("hashchange", () => {
-        if (!current && sceneFromUrl()) openedFromGallery = true;
-        sync();
-      });
       addEventListener("popstate", () => {
         readFilters();
         writeFilters();
