@@ -25,7 +25,7 @@ The site is served from the repo root, including on GitHub Pages under `/models/
 
 Scenes load nothing from the internet. Search the scene's HTML, JS and CSS for `cdn.jsdelivr.net`, `unpkg.com`, `fonts.googleapis.com` and `fonts.gstatic.com`. Ignore URLs inside comments.
 
-- Three.js: in the import map, replace the CDN prefix `https://cdn.jsdelivr.net/npm/three@<version>/` or `https://unpkg.com/three@<version>/` with `../../../../shared/three/<version>/`, and keep the rest of each entry.
+- Three.js: in the import map, replace the CDN prefix `https://cdn.jsdelivr.net/npm/three@<version>/` or `https://unpkg.com/three@<version>/` with `../../../../shared/three/<version>/`, and keep the rest of each entry. The exception is `build/three.module.js`: point it at `build/three.module.min.js` when the npm package ships that file, so each version is in `shared/` only once. If npm has no minified build (0.187.0 and 0.188.0), use `build/three.module.js`, even when the scene asked for `.min.js`.
 - Google Fonts: remove the `preconnect` links. Replace the stylesheet link, or a CSS `@import`, with one per face the URL asks for: `../../../../shared/fonts/<family>/<weight>[-italic].css`. Link only those faces, not all the family has, or the scene renders different weights.
 - If a version, addon, family or face is missing from `shared/`, add it as `shared/README.md` describes. Use the exact version the scene asked for.
 - Also move a Three.js copy or Google font the scene ships itself (a `vendor/` folder, for example) into `shared/` when it is an unmodified release file. Compare it with the npm package first, and leave custom bundles in the scene.

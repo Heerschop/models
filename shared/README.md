@@ -6,12 +6,12 @@ A scene folder is always four levels below the repo root (`generations/<model>/<
 
 ## Three.js
 
-`three/<version>/` holds only the files the scenes use, in the same layout as the npm package. The full package is about 21 MB per version. A scene's import map keeps its own entries and only swaps the CDN prefix:
+`three/<version>/` holds only the files the scenes use, in the same layout as the npm package. The full package is about 21 MB per version. A scene's import map keeps its own entries, swaps the CDN prefix, and points `three` at the minified build when the npm package has one:
 
 ```html
 <script type="importmap">
 { "imports": {
-  "three": "../../../../shared/three/0.170.0/build/three.module.js",
+  "three": "../../../../shared/three/0.170.0/build/three.module.min.js",
   "three/addons/": "../../../../shared/three/0.170.0/examples/jsm/"
 } }
 </script>
@@ -22,10 +22,10 @@ This works for scenes that used jsDelivr (`https://cdn.jsdelivr.net/npm/three@<v
 To add a version or an addon:
 
 1. `npm pack three@<version>` in a temporary folder and extract it.
-2. Copy the files the scene imports into `three/<version>/`, with their paths kept. Then copy every file those import with a relative path (`./…`, `../…`), and keep going until nothing new comes up. For example, `three.module.js` in 0.180 and later needs `three.core.js` (0.170 doesn't), and `UnrealBloomPass.js` needs `Pass.js` and two shaders.
+2. Copy the files the scene imports into `three/<version>/`, with their paths kept. Then copy every file those import with a relative path (`./…`, `../…`), and keep going until nothing new comes up. For example, `three.module.min.js` in 0.180 needs `three.core.min.js` (0.170 has no core file), and `UnrealBloomPass.js` needs `Pass.js` and two shaders.
 3. Copy the package's `LICENSE` into `three/<version>/`.
 
-jsDelivr makes a `.min.js` on request even when the package has none (three 0.187.0 ships no `three.module.min.js`). Point the scene at the unminified file then, and don't keep a CDN-generated copy.
+Use `three.module.min.js` when the npm package ships it, even if the scene asked for `three.module.js`, so each version is here only once. three 0.187.0 and 0.188.0 ship none. jsDelivr makes a `.min.js` on request even then, but don't keep a CDN-generated copy: point the scene at the unminified file.
 
 ## Fonts
 
