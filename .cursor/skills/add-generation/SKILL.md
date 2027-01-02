@@ -56,7 +56,7 @@ In `generations.js`, find the model in `models` and add the run to the list unde
   id: "02",
   name: "Claude Opus 5.5",
   generations: {
-    mantion: [{ id: "0032", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, description: "A wandering soul drifts through six rooms of a snowbound mansion to find its way home." }],
+    mantion: [{ id: "0032", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, description: "A wandering soul drifts through a snowbound mansion to find its way home." }],
   },
 },
 ```
@@ -65,7 +65,7 @@ If the model is new, add it to `models`. Cards appear in the order of that list,
 
 `id`, `run` and `description` are required for a run. The `id` is its link (`https://aivora.dev/0000`): take the next free number, and never change or reuse one. `grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1` prints the highest one in use. For a second run, add one with `run: 2` directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
 
-The viewer shows the `description` above the scene, and it is the text in the preview when someone shares the run's link. Write one sentence of at most about 100 characters that says what this scene shows, so it differs from the model's other runs and from the prompt's own `description`. Watch the scene first, and describe only what is in it. Don't judge the quality.
+The viewer shows the `description` above the scene, and it is the text in the preview when someone shares the run's link. Write one sentence of at most 75 characters that says what this scene shows, so it differs from the model's other runs and from the prompt's own `description`. Watch the scene first, and describe only what is in it. Don't judge the quality.
 
 If the prompt is new, add it to `prompts` with the prompt text from the root `README.md` and a one-sentence `description` of what it asks for.
 

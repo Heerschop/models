@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { runInNewContext } from "node:vm";
 
 const SITE = "https://aivora.dev/";
+const MAX_DESCRIPTION = 75;
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const window = {};
@@ -53,6 +54,9 @@ for (const { name, generations = {} } of models) {
     for (const { id, run, description, thumbnail = "thumbnail.jpg" } of runs) {
       if (!/^\d{4}$/.test(id) || pages.has(id)) throw new Error(`Invalid or duplicate id ${id}: ${name}, ${promptId}`);
       if (!description) throw new Error(`Missing description for id ${id}: ${name}, ${promptId}`);
+      if (description.length > MAX_DESCRIPTION) {
+        throw new Error(`Description of id ${id} has ${description.length} characters, the maximum is ${MAX_DESCRIPTION}`);
+      }
       const file = ["generations", name, promptId, `run-${run}`, ...thumbnail.split("/")];
       if (!existsSync(join(root, ...file))) throw new Error(`Missing thumbnail: ${file.join("/")}`);
       pages.set(
