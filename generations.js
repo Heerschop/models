@@ -4,7 +4,12 @@
 //   2. Add a 16:9 screenshot there named thumbnail.jpg (about 960x540)
 //   3. Find the model in `models` below, or add it, and add the run to the list under its prompt.
 //      A second run of the same prompt goes below run 1
+//   4. Give the run the next free `id`. This prints the highest one in use:
+//      grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
 //
+// The `id` is the run's link (https://aivora.dev/#0000), so never change or reuse one.
+// The same goes for a model's two-digit `id`, which filter links use (https://aivora.dev/?models=00,01).
+// A new model gets the next free one, wherever it goes in the list.
 // The model's `name`, the prompt id and `run` match the folder names (`run: 1` is the folder run-1).
 // Optional for a run: effort, tokens, compactions, date,
 //                     entry (default "index.html"), thumbnail (default "thumbnail.jpg").
@@ -321,98 +326,108 @@ Push creativity and visual fidelity to the absolute limit. Don't settle for some
 
   models: [
     {
+      id: "00",
       name: "Claude Opus 5.6",
       generations: {
-        dragon: [{ run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22" }],
+        dragon: [{ id: "0000", run: 1, effort: "high", entry: "Dragon flight.html", date: "2026-12-22" }],
         forest: [
-          { run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22" },
-          { run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30" },
+          { id: "0001", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-22" },
+          { id: "0028", run: 2, effort: "extra high", tokens: "~377.9K", compactions: 0, date: "2026-12-30" },
         ],
         city: [
-          { run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27" },
-          { run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30" },
+          { id: "0017", run: 1, effort: "extra high", tokens: "~932.3K", compactions: 2, date: "2026-12-27" },
+          { id: "0029", run: 2, effort: "extra high", tokens: "~860K", compactions: 2, date: "2026-12-30" },
         ],
-        mantion: [{ run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28" }],
+        mantion: [{ id: "0021", run: 1, effort: "extra high", tokens: "~696K", compactions: 1, date: "2026-12-28" }],
         freedom: [
-          { run: 1, effort: "extra high", tokens: "~280.8K", compactions: 0, date: "2026-12-28" },
-          { run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30" },
+          { id: "0022", run: 1, effort: "extra high", tokens: "~280.8K", compactions: 0, date: "2026-12-28" },
+          { id: "0030", run: 2, effort: "extra high", tokens: "~314.5K", compactions: 0, date: "2026-12-30" },
         ],
       },
     },
     {
+      id: "01",
       name: "GPT-6.3 Astra",
       generations: {
-        dragon: [{ run: 1, date: "2026-12-23" }],
-        forest: [{ run: 1, effort: "extra high", tokens: "~168.7K", compactions: 0, date: "2026-12-23" }],
-        city: [{ run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29" }],
-        mantion: [{ run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28" }],
+        dragon: [{ id: "0008", run: 1, date: "2026-12-23" }],
+        forest: [{ id: "0009", run: 1, effort: "extra high", tokens: "~168.7K", compactions: 0, date: "2026-12-23" }],
+        city: [{ id: "0026", run: 1, effort: "extra high", tokens: "~184.8K", compactions: 0, date: "2026-12-29" }],
+        mantion: [{ id: "0023", run: 1, effort: "extra high", tokens: "~170.5K", compactions: 0, date: "2026-12-28" }],
         freedom: [
-          { run: 1, effort: "extra high", tokens: "~150.7K", compactions: 0, date: "2026-12-28" },
-          { run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30" },
+          { id: "0024", run: 1, effort: "extra high", tokens: "~150.7K", compactions: 0, date: "2026-12-28" },
+          { id: "0031", run: 2, effort: "extra high", tokens: "~152.6K", compactions: 0, date: "2026-12-30" },
         ],
       },
     },
     {
+      id: "02",
       name: "Claude Opus 5.5",
       generations: {
-        dragon: [{ run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22" }],
-        forest: [{ run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22" }],
-        city: [{ run: 1, effort: "extra high", tokens: "~745.9K", compactions: 1, date: "2026-12-31" }],
-        mantion: [{ run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30" }],
-        freedom: [{ run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30" }],
+        dragon: [{ id: "0002", run: 1, effort: "extra high", tokens: "~422.2K", compactions: 0, date: "2026-12-22" }],
+        forest: [{ id: "0003", run: 1, effort: "extra high", tokens: "~298.8K", compactions: 0, date: "2026-12-22" }],
+        city: [{ id: "0036", run: 1, effort: "extra high", tokens: "~745.9K", compactions: 1, date: "2026-12-31" }],
+        mantion: [{ id: "0032", run: 1, effort: "extra high", tokens: "~510.5K", compactions: 1, date: "2026-12-30" }],
+        freedom: [{ id: "0033", run: 1, effort: "high", tokens: "~213.5K", compactions: 0, date: "2026-12-30" }],
       },
     },
     {
+      id: "03",
       name: "GPT-6.2 Sol",
       generations: {
-        dragon: [{ run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24" }],
-        forest: [{ run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23" }],
-        city: [{ run: 1, effort: "extra high", tokens: "~113.1K", compactions: 0, date: "2026-12-29" }],
-        mantion: [{ run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30" }],
-        freedom: [{ run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28" }],
+        dragon: [{ id: "0014", run: 1, effort: "extra high", tokens: "~91.9K", compactions: 0, date: "2026-12-24" }],
+        forest: [{ id: "0010", run: 1, effort: "extra high", tokens: "~96.5K", compactions: 0, date: "2026-12-23" }],
+        city: [{ id: "0027", run: 1, effort: "extra high", tokens: "~113.1K", compactions: 0, date: "2026-12-29" }],
+        mantion: [{ id: "0034", run: 1, effort: "extra high", tokens: "~109.2K", compactions: 0, date: "2026-12-30" }],
+        freedom: [{ id: "0025", run: 1, effort: "extra high", tokens: "~77.4K", compactions: 0, date: "2026-12-28" }],
       },
     },
     {
+      id: "04",
       name: "GPT-6 Sol",
       generations: {
-        dragon: [{ run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" }],
-        forest: [{ run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" }],
-        city: [{ run: 1, effort: "extra high", tokens: "~126.7K", date: "2026-12-30" }],
+        dragon: [{ id: "0011", run: 1, entry: "wyrm_dragon_threejs.html", date: "2026-12-23" }],
+        forest: [{ id: "0012", run: 1, entry: "moon_stag_threejs.html", date: "2026-12-23" }],
+        city: [{ id: "0035", run: 1, effort: "extra high", tokens: "~126.7K", date: "2026-12-30" }],
       },
     },
     {
+      id: "05",
       name: "Muse Wonder",
       generations: {
-        dragon: [{ run: 1, entry: "dragonflight.html", date: "2026-12-23" }],
-        forest: [{ run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27" }],
+        dragon: [{ id: "0013", run: 1, entry: "dragonflight.html", date: "2026-12-23" }],
+        forest: [{ id: "0018", run: 1, effort: "high", tokens: "~132.1K", date: "2026-12-27" }],
       },
     },
     {
+      id: "06",
       name: "Grok 4.7",
       generations: {
-        dragon: [{ run: 1, effort: "high", tokens: "~110.9K", date: "2026-12-22" }],
-        forest: [{ run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27" }],
+        dragon: [{ id: "0004", run: 1, effort: "high", tokens: "~110.9K", date: "2026-12-22" }],
+        forest: [{ id: "0019", run: 1, effort: "high", tokens: "~152.2K", date: "2026-12-27" }],
       },
     },
     {
+      id: "07",
       name: "Grok 4.6",
       generations: {
-        dragon: [{ run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22" }],
-        forest: [{ run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27" }],
+        dragon: [{ id: "0005", run: 1, effort: "high", tokens: "~126.4K", date: "2026-12-22" }],
+        forest: [{ id: "0020", run: 1, effort: "high", tokens: "~117.1K", date: "2026-12-27" }],
       },
     },
     {
+      id: "08",
       name: "Muse Glimmer 1.5",
       generations: {
-        dragon: [{ run: 1, date: "2026-12-24" }],
-        forest: [{ run: 1, tokens: "~92K", date: "2026-12-24" }],
+        dragon: [{ id: "0015", run: 1, date: "2026-12-24" }],
+        forest: [{ id: "0016", run: 1, tokens: "~92K", date: "2026-12-24" }],
       },
     },
     {
+      id: "09",
       name: "Composer 2.5",
       generations: {
-        dragon: [{ run: 1, effort: "high", tokens: "~26.2K", date: "2026-12-22" }],
-        forest: [{ run: 1, tokens: "~26.5K", date: "2026-12-22" }],
+        dragon: [{ id: "0006", run: 1, effort: "high", tokens: "~26.2K", date: "2026-12-22" }],
+        forest: [{ id: "0007", run: 1, tokens: "~26.5K", date: "2026-12-22" }],
       },
     },
   ],

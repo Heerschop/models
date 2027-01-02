@@ -1192,7 +1192,7 @@
     <main id="gallery">
       <header class="topbar" id="topbar">
         <!-- Site version. .claude/skills/update-version/SKILL.md says when to raise it. -->
-        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.0</small></h1>
+        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.1</small></h1>
         <div class="topbar-end">
           <a class="tool github-link" href="https://github.com/Heerschop/models" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -1247,7 +1247,7 @@
 
       const { prompts = [], models = [] } = window.GALLERY ?? {};
 
-      // Old prompt ids that may still appear in shared links.
+      // Old prompt ids that may still appear in shared filter links.
       const renamedPrompts = new Map([["unlimited", "freedom"]]);
       const currentPrompt = (id) => renamedPrompts.get(id) ?? id;
 
@@ -1260,8 +1260,6 @@
           model,
           prompt,
           run,
-          // Run 1 has no suffix, so links from before there were several runs keep opening the same scene.
-          id: run === 1 ? `${model}/${prompt}` : `${model}/${prompt}/run-${run}`,
           url: path(generation.entry ?? "index.html"),
           thumbnailUrl: path(generation.thumbnail ?? "thumbnail.jpg"),
         };
@@ -1288,7 +1286,7 @@
 
       const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
 
-      const hashFor = (scene) => `#${encodeURI(scene.id)}`;
+      const hashFor = (scene) => `#${scene.id}`;
 
       function createThumb(...runs) {
         const thumb = element("div", { className: "thumb" });
@@ -1488,10 +1486,12 @@
         node.replaceChildren(String(count), element("span", { className: "sr-only", textContent: unit }));
       }
 
-      function parseFilterParam(name, allowed) {
-        const raw = new URLSearchParams(location.search).get(name);
-        if (!raw) return new Set();
-        return new Set(raw.split(",").map((value) => currentPrompt(value.trim())).filter((value) => allowed.has(value)));
+      // The URL has the ids of the selected models, not their names.
+      const modelIds = new Map(models.map(({ name, id }) => [name, id]));
+
+      function parseFilterParam(name) {
+        const raw = new URLSearchParams(location.search).get(name) ?? "";
+        return raw.split(",").map((value) => value.trim());
       }
 
       function optionAvailable(kind, value) {
@@ -1516,8 +1516,10 @@
       }
 
       function readFilters() {
-        filters.models = parseFilterParam("models", new Set(modelOptions));
-        filters.prompts = parseFilterParam("prompts", new Set(promptOptions.map((section) => section.id)));
+        const ids = parseFilterParam("models");
+        const prompts = parseFilterParam("prompts").map(currentPrompt);
+        filters.models = new Set(modelOptions.filter((model) => ids.includes(modelIds.get(model))));
+        filters.prompts = new Set(promptOptions.map((section) => section.id).filter((id) => prompts.includes(id)));
         pruneUnavailableFilters();
       }
 
@@ -1525,11 +1527,12 @@
         const params = new URLSearchParams(location.search);
         const models = modelOptions.filter((model) => filters.models.has(model));
         const prompts = promptOptions.map((section) => section.id).filter((id) => filters.prompts.has(id));
-        if (models.length) params.set("models", models.join(","));
+        if (models.length) params.set("models", models.map((model) => modelIds.get(model)).join(","));
         else params.delete("models");
         if (prompts.length) params.set("prompts", prompts.join(","));
         else params.delete("prompts");
-        const search = params.toString();
+        // Commas are legal in a query string, so keep them readable.
+        const search = params.toString().replaceAll("%2C", ",");
         history.replaceState(null, "", location.pathname + (search ? `?${search}` : "") + location.hash);
       }
 
@@ -2251,16 +2254,7 @@
       let openedFromGallery = false;
 
       function sceneFromHash() {
-        try {
-          const [model, prompt, run = "run-1"] = decodeURI(location.hash.slice(1)).split("/");
-          return (
-            scenes.find(
-              (scene) => scene.model === model && scene.prompt === currentPrompt(prompt) && `run-${scene.run}` === run,
-            ) ?? null
-          );
-        } catch {
-          return null;
-        }
+        return scenes.find((scene) => hashFor(scene) === location.hash) ?? null;
       }
 
       function onEscape(event) {
@@ -2676,7 +2670,7 @@
       syncFilterUi();
       applyFilters();
       sync();
-      setInterval(flipRandomCard, 2000);
+      setInterval(flipRandomCard, 4000);
     </script>
   </body>
 </html>
