@@ -1025,11 +1025,27 @@
         outline-offset: -2px;
       }
 
+      /* The description and the usage share a line when they fit, otherwise the usage goes below. */
+      #viewer-about {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.125rem 1.5rem;
+        min-width: 0;
+        line-height: 1.35;
+      }
+
+      #viewer-description {
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+
       #viewer-usage {
         color: var(--muted);
         font-size: 0.8125rem;
         font-variant-numeric: tabular-nums;
-        line-height: 1.35;
       }
 
       .tool {
@@ -1161,6 +1177,25 @@
       }
 
       @media (max-width: 640px) {
+        /* The description takes the full width, with the runs and the usage below it. */
+        #viewer-details {
+          flex-wrap: wrap;
+          row-gap: 0.375rem;
+        }
+
+        #viewer-about {
+          display: contents;
+        }
+
+        #viewer-description {
+          flex: 0 0 100%;
+          order: -1;
+        }
+
+        #viewer-usage {
+          flex: 1;
+        }
+
         .tool .label {
           position: absolute;
           width: 1px;
@@ -1228,7 +1263,10 @@
       </div>
       <div id="viewer-details">
         <nav id="runs" aria-label="Runs"></nav>
-        <p id="viewer-usage"></p>
+        <div id="viewer-about">
+          <p id="viewer-description"></p>
+          <p id="viewer-usage"></p>
+        </div>
       </div>
       <div id="stage">
         <div id="backdrop"></div>
@@ -2356,8 +2394,9 @@
           setModelPanelOpen(false);
           $("viewer-title").textContent = scene.model;
           const usage = [...usageParts(scene), scene.date && formatDate(scene.date)].filter(Boolean).join(" · ");
+          $("viewer-description").textContent = scene.description ?? "";
           $("viewer-usage").textContent = usage;
-          $("viewer-details").hidden = !usage && runs.length < 2;
+          $("viewer-details").hidden = !scene.description && !usage && runs.length < 2;
           renderRuns(runs);
           $("new-tab").href = scene.url;
           renderStrip(scene);

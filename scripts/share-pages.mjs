@@ -50,8 +50,9 @@ const pages = new Map();
 for (const { name, generations = {} } of models) {
   for (const [promptId, runs] of Object.entries(generations)) {
     const prompt = prompts.find((other) => other.id === promptId);
-    for (const { id, run, thumbnail = "thumbnail.jpg" } of runs) {
+    for (const { id, run, description, thumbnail = "thumbnail.jpg" } of runs) {
       if (!/^\d{4}$/.test(id) || pages.has(id)) throw new Error(`Invalid or duplicate id ${id}: ${name}, ${promptId}`);
+      if (!description) throw new Error(`Missing description for id ${id}: ${name}, ${promptId}`);
       const file = ["generations", name, promptId, `run-${run}`, ...thumbnail.split("/")];
       if (!existsSync(join(root, ...file))) throw new Error(`Missing thumbnail: ${file.join("/")}`);
       pages.set(
@@ -59,7 +60,7 @@ for (const { name, generations = {} } of models) {
         sharePage({
           id,
           title: [name, prompt?.title ?? promptId, runs.length > 1 && `run ${run}`].filter(Boolean).join(" · "),
-          description: prompt?.description ?? "The same prompt given to different AI coding models.",
+          description,
           image: SITE + file.map(encodeURIComponent).join("/"),
         }),
       );
