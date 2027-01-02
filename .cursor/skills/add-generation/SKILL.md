@@ -63,7 +63,7 @@ In `generations.js`, find the model in `models` and add the run to the list unde
 
 If the model is new, add it to `models`. Cards appear in the order of that list, best to worst as described in the comment at the top of the file, so put it in its place there and not simply at the end. Give it the next free two-digit `id`, whatever its place in the list. Filter links use it (`https://aivora.dev/?models=00,01`), so never change or reuse one.
 
-`id` and `run` are required for a run. The `id` is its link (`https://aivora.dev/#0000`): take the next free number, and never change or reuse one. `grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1` prints the highest one in use. For a second run, add one with `run: 2` directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
+`id` and `run` are required for a run. The `id` is its link (`https://aivora.dev/0000`): take the next free number, and never change or reuse one. `grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1` prints the highest one in use. For a second run, add one with `run: 2` directly below run 1, because the gallery shows runs in list order on one card. Include `entry` when the page is not `index.html`. Leave out `compactions` when it is unknown, because `0` means it never compacted. Include `conversation` only when a message count was recorded.
 
 If the prompt is new, add it to `prompts` with the prompt text from the root `README.md` and a one-sentence `description` of what it asks for.
 
@@ -77,6 +77,7 @@ Serve the repo root and open the gallery.
 - Opening it loads the scene, and the viewer shows the same usage.
 - The scene makes no request to another host: in DevTools, Network shows only localhost, and the console shows no failed module or font loads.
 - A new prompt gets its own section.
+- `node scripts/share-pages.mjs` runs without errors. The deployment runs it to give each link its own preview image, and fails if it does. Git ignores the pages it writes.
 - Existing cards still open.
 
 Do not commit or push unless asked.

@@ -7,7 +7,7 @@
 //   4. Give the run the next free `id`. This prints the highest one in use:
 //      grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
 //
-// The `id` is the run's link (https://aivora.dev/#0000), so never change or reuse one.
+// The `id` is the run's link (https://aivora.dev/0000), so never change or reuse one.
 // The same goes for a model's two-digit `id`, which filter links use (https://aivora.dev/?models=00,01).
 // A new model gets the next free one, wherever it goes in the list.
 // The model's `name`, the prompt id and `run` match the folder names (`run: 1` is the folder run-1).

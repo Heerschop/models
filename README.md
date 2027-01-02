@@ -16,6 +16,12 @@ Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can
 python3 -m http.server 8080
 ```
 
+### Deployment
+
+A push to `main` publishes the site with [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). In the repo settings, Pages > Source must be "GitHub Actions".
+
+The workflow also runs `scripts/share-pages.mjs`. It makes a small page for every run, so that <https://aivora.dev/0000> shows that run's thumbnail when someone shares it. Those pages are not in Git. Without them, such as on localhost, the gallery uses links like `/#0000`. These also work on the live site, but always show the default preview, because the part after `#` is never sent to the server.
+
 ### Add a generation
 
 1. Put the scene in `generations/<model>/<prompt>/run-1/`, or in `run-2/`, `run-3/` and so on if that model already has a scene for the prompt. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
@@ -33,7 +39,7 @@ python3 -m http.server 8080
 },
 ```
 
-`id` and `run` are required for a run. The `id` is its link, as in <https://aivora.dev/#0000>. Use the next free number, and never change or reuse one, so shared links keep working. This prints the highest one in use:
+`id` and `run` are required for a run. The `id` is its link, as in <https://aivora.dev/0000>. Use the next free number, and never change or reuse one, so shared links keep working. This prints the highest one in use:
 
 ```sh
 grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
