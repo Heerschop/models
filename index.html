@@ -2346,7 +2346,9 @@
         gallery.inert = Boolean(scene);
         document.body.classList.toggle("viewing", Boolean(scene));
         const runs = scene ? runsOf(scene) : [];
-        const titleParts = scene ? [scene.model, scene.prompt, runs.length > 1 && `run ${scene.run}`] : [pageTitle];
+        // Same title as the <title> that scripts/share-pages.mjs writes.
+        const promptTitle = sections.find((section) => section.id === scene?.prompt)?.title;
+        const titleParts = scene ? [scene.model, promptTitle, runs.length > 1 && `run ${scene.run}`, pageTitle] : [pageTitle];
         document.title = titleParts.filter(Boolean).join(" · ");
 
         if (scene) {
