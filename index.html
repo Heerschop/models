@@ -1192,7 +1192,7 @@
     <main id="gallery">
       <header class="topbar" id="topbar">
         <!-- Site version. .claude/skills/update-version/SKILL.md says when to raise it. -->
-        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.1</small></h1>
+        <h1><button id="reset-filters" type="button" title="Show all models and prompts"><span>Ai</span>vora</button> <small>v1.2</small></h1>
         <div class="topbar-end">
           <a class="tool github-link" href="https://github.com/Heerschop/models" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -1286,7 +1286,22 @@
 
       const randomFrom = (list) => list[Math.floor(Math.random() * list.length)];
 
-      const hashFor = (scene) => `#${scene.id}`;
+      const galleryPath = location.pathname;
+
+      // The live site has a page for each scene, made by scripts/share-pages.mjs during deployment. It gives the link its
+      // own preview image, which a #id can't: that part is never sent to the server. Elsewhere those pages don't exist.
+      const hasSharePages = location.hostname === "aivora.dev";
+      const linkFor = (scene, search = "") =>
+        hasSharePages ? `/${scene.id}${search}` : `${galleryPath}${search}#${scene.id}`;
+
+      // Opens the scene in this page. A click for a new tab or window still follows the link.
+      function onPlainClick(link, open) {
+        link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          open();
+        });
+      }
 
       function createThumb(...runs) {
         const thumb = element("div", { className: "thumb" });
@@ -1354,6 +1369,12 @@
 
         const card = element("a", { className: "card" }, thumb, caption);
         showRun(card, randomFrom(runs));
+        onPlainClick(card, () => {
+          const scene = runs.find((other) => other.id === card.dataset.scene);
+          history.pushState(null, "", linkFor(scene, location.search));
+          openedFromGallery = true;
+          sync();
+        });
         if (runs.length > 1) runCards.push(card);
         const item = element("li", {}, card);
         item.dataset.model = first.model;
@@ -1362,7 +1383,7 @@
       }
 
       function showRun(card, scene) {
-        card.href = hashFor(scene);
+        card.href = linkFor(scene);
         card.dataset.scene = scene.id;
         const order = runsOf(scene).map((other) => other.run);
         const active = order.indexOf(scene.run);
@@ -2253,8 +2274,10 @@
       let current = null;
       let openedFromGallery = false;
 
-      function sceneFromHash() {
-        return scenes.find((scene) => hashFor(scene) === location.hash) ?? null;
+      // The share pages and older links open a scene with #id.
+      function sceneFromUrl() {
+        const id = location.hash.slice(1) || /^\/(\d+)$/.exec(location.pathname)?.[1];
+        return scenes.find((scene) => scene.id === id) ?? null;
       }
 
       function onEscape(event) {
@@ -2285,13 +2308,12 @@
 
       // A link from the open scene to another one.
       function createSwitchLink(scene, ...children) {
-        const link = element("a", { href: hashFor(scene) }, ...children);
+        const link = element("a", { href: linkFor(scene) }, ...children);
         if (scene === current) link.setAttribute("aria-current", "true");
-        link.addEventListener("click", (event) => {
-          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        onPlainClick(link, () => {
           // Replace the history entry, so Back always returns to the gallery.
-          event.preventDefault();
-          if (scene !== current) location.replace(link.href);
+          history.replaceState(null, "", linkFor(scene, location.search));
+          sync();
         });
         return link;
       }
@@ -2321,7 +2343,8 @@
       }
 
       function sync() {
-        const scene = sceneFromHash();
+        const scene = sceneFromUrl();
+        if (scene && location.hash) history.replaceState(null, "", linkFor(scene, location.search));
         if (scene === current) return;
         const previous = current;
         current = scene;
@@ -2368,7 +2391,7 @@
           history.back();
         } else {
           // Reached by direct link, so there is no gallery entry to go back to.
-          history.replaceState(null, "", location.pathname + location.search);
+          history.replaceState(null, "", galleryPath + location.search);
           sync();
         }
       }
@@ -2395,7 +2418,7 @@
       });
       addEventListener("keydown", onEscape);
       addEventListener("hashchange", () => {
-        if (!current && sceneFromHash()) openedFromGallery = true;
+        if (!current && sceneFromUrl()) openedFromGallery = true;
         sync();
       });
       addEventListener("popstate", () => {

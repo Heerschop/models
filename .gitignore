@@ -1,2 +1,5 @@
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Share pages, made during deployment by scripts/share-pages.mjs.
+/[0-9][0-9][0-9][0-9].html
