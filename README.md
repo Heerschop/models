@@ -25,14 +25,23 @@ python3 -m http.server 8080
 
 ```js
 {
+  id: "06",
   name: "Grok 4.7",
   generations: {
-    dragon: [{ run: 1, effort: "high", tokens: "~110.9K" }],
+    dragon: [{ id: "0004", run: 1, effort: "high", tokens: "~110.9K" }],
   },
 },
 ```
 
-Only `run` is required for a run. The gallery shows the models in the order of `models`. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, add one with `run: 2` below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
+`id` and `run` are required for a run. The `id` is its link, as in <https://aivora.dev/#0000>. Use the next free number, and never change or reuse one, so shared links keep working. This prints the highest one in use:
+
+```sh
+grep -oP 'id: "\K\d{4}' generations.js | sort | tail -1
+```
+
+A model has its own two-digit `id`, used in filter links such as <https://aivora.dev/?models=00,01>. Give a new model the next free one, and never change or reuse one either.
+
+The gallery shows the models in the order of `models`. Set `entry` if the scene's page isn't called `index.html`. For another run of the same prompt, add one with `run: 2` below run 1. The gallery shows all runs of a model on one card. For a new prompt, also add it to `prompts` in the same file.
 
 ## Dragon
 
