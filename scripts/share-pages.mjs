@@ -1,8 +1,8 @@
 // Writes <id>.html in the repo root for every run in generations.js. GitHub Pages serves it as https://aivora.dev/<id>.
 // The deploy workflow runs this, so the pages are not in Git.
 //
-// Link previews are made by crawlers that don't run JavaScript and never receive the part of a URL after the #.
-// So each scene has a small page of its own, with its own thumbnail. It sends visitors on to the viewer.
+// Link previews are made by crawlers that don't run JavaScript, so the preview tags must be in the HTML itself.
+// Each page is a copy of index.html with the tags of that scene. The gallery in it opens the scene from the address.
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -19,41 +19,31 @@ const { prompts, models } = window.GALLERY;
 const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+const galleryPage = readFileSync(join(root, "index.html"), "utf8");
+
 function sharePage({ id, title, description, image }) {
-  const [safeTitle, safeDescription] = [title, description].map(escapeHtml);
-  return `<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Made by scripts/share-pages.mjs, don't edit. -->
-    <script>
-      location.replace("./" + location.search + "#${id}");
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="${safeDescription}" />
-    <meta name="theme-color" content="#0c0d0f" />
-    <meta property="og:site_name" content="Aivora" />
-    <meta property="og:title" content="${safeTitle}" />
-    <meta property="og:description" content="${safeDescription}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="${SITE}${id}" />
-    <meta property="og:image" content="${image}" />
-    <meta property="og:image:width" content="960" />
-    <meta property="og:image:height" content="540" />
-    <meta property="og:image:alt" content="${safeTitle}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>${safeTitle} · Aivora</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <style>
-      html { color-scheme: dark; background: #09090b; }
-      a { color: #f4f1ea; }
-    </style>
-  </head>
-  <body>
-    <noscript><a href="./#${id}">${safeTitle}</a></noscript>
-  </body>
-</html>
-`;
+  const tags = {
+    'name="description"': description,
+    'property="og:title"': title,
+    'property="og:description"': description,
+    'property="og:url"': SITE + id,
+    'property="og:image"': image,
+    'property="og:image:width"': "960",
+    'property="og:image:height"': "540",
+    'property="og:image:alt"': title,
+  };
+  let page = replaceOnce(galleryPage, /<title>.*<\/title>/g, `<title>${escapeHtml(title)} · Aivora</title>`);
+  for (const [name, content] of Object.entries(tags)) {
+    page = replaceOnce(page, new RegExp(`<meta ${name} content="[^"]*" />`, "g"), `<meta ${name} content="${escapeHtml(content)}" />`);
+  }
+  return page;
+}
+
+// Stops the deployment when index.html no longer has the tag, instead of publishing the wrong preview.
+function replaceOnce(text, pattern, replacement) {
+  const count = text.match(pattern)?.length ?? 0;
+  if (count !== 1) throw new Error(`Expected ${pattern} once in index.html, found ${count}`);
+  return text.replace(pattern, () => replacement);
 }
 
 const pages = new Map();

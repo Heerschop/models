@@ -10,17 +10,19 @@ Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can
 
 ## Gallery
 
-`index.html` shows every generation as a thumbnail and opens the scenes in a viewer. The homepage can be filtered by model and prompt. There is no build step. Serve the repo root, then open <http://localhost:8080>:
+`index.html` shows every generation as a thumbnail and opens the scenes in a viewer. The homepage can be filtered by model and prompt. There is no build step. Start the local server, then open <http://localhost:8080>:
 
 ```sh
-python3 -m http.server 8080
+python3 scripts/serve.py
 ```
+
+It also opens links to a scene, such as <http://localhost:8080/0000>. With `python3 -m http.server` the gallery works too, but reloading an open scene gives a 404. Opening `index.html` from disk shows the gallery, but not the scenes.
 
 ### Deployment
 
 A push to `main` publishes the site with [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). In the repo settings, Pages > Source must be "GitHub Actions".
 
-The workflow also runs `scripts/share-pages.mjs`. It makes a small page for every run, so that <https://aivora.dev/0000> shows that run's thumbnail when someone shares it. Those pages are not in Git. Without them, such as on localhost, the gallery uses links like `/#0000`. These also work on the live site, but always show the default preview, because the part after `#` is never sent to the server.
+The workflow also runs `scripts/share-pages.mjs`. It makes a copy of `index.html` for every run with that run's title and thumbnail in the preview tags, so that <https://aivora.dev/0000> shows them when someone shares it. Those pages are not in Git.
 
 ### Add a generation
 
