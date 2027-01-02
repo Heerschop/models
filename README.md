@@ -16,7 +16,7 @@ Generations live under `generations/<model>/<prompt>/run-<number>/`. A model can
 python3 scripts/serve.py
 ```
 
-It also opens links to a scene, such as <http://localhost:8080/0000>. With `python3 -m http.server` the gallery works too, but reloading an open scene gives a 404. Opening `index.html` from disk shows the gallery, but not the scenes.
+It also opens links to a scene, such as <http://localhost:8080/0000>, and shows `404.html` for missing pages, like the live site. With `python3 -m http.server` the gallery works too, but reloading an open scene gives a 404. Opening `index.html` from disk shows the gallery, but not the scenes.
 
 ### Deployment
 
