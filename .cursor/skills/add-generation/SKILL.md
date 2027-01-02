@@ -5,7 +5,7 @@ description: Adds generated scenes to this comparison gallery. Use when asked to
 
 # Add a generation
 
-A generation is one model's result for one prompt, stored at `generations/<model>/<prompt>/run-<number>/`. The first result is `run-1`. Another result of the same model for the same prompt is `run-2`, and so on. The number only tells runs apart, a later run is not a better one. The gallery reads `generations.js`. Do not change generated scene code except to fix paths that would break on GitHub Pages.
+A generation is one model's result for one prompt, stored at `generations/<model>/<prompt>/run-<number>/`. The first result is `run-1`. Another result of the same model for the same prompt is `run-2`, and so on. The number only tells runs apart, a later run is not a better one. The gallery reads `generations.js`. Do not change generated scene code except to fix paths that would break on GitHub Pages and to load Three.js and fonts from `shared/` instead of a CDN.
 
 ## Find what to add
 
@@ -21,6 +21,15 @@ The site is served from the repo root, including on GitHub Pages under `/models/
 - If the page is not `index.html`, keep the filename and set `entry` in the manifest. The gallery URL-encodes the name.
 - Leave usage screenshots, context charts, and other notes out of the gallery. Do not use them as thumbnails.
 
+## Load Three.js and fonts from shared/
+
+Scenes load nothing from the internet. Search the scene's HTML, JS and CSS for `cdn.jsdelivr.net`, `unpkg.com`, `fonts.googleapis.com` and `fonts.gstatic.com`. Ignore URLs inside comments.
+
+- Three.js: in the import map, replace the CDN prefix `https://cdn.jsdelivr.net/npm/three@<version>/` or `https://unpkg.com/three@<version>/` with `../../../../shared/three/<version>/`, and keep the rest of each entry. The exception is `build/three.module.js`: point it at `build/three.module.min.js` when the npm package ships that file, so each version is in `shared/` only once. If npm has no minified build (0.187.0 and 0.188.0), use `build/three.module.js`, even when the scene asked for `.min.js`.
+- Google Fonts: remove the `preconnect` links. Replace the stylesheet link, or a CSS `@import`, with one per face the URL asks for: `../../../../shared/fonts/<family>/<weight>[-italic].css`. Link only those faces, not all the family has, or the scene renders different weights.
+- If a version, addon, family or face is missing from `shared/`, add it as `shared/README.md` describes. Use the exact version the scene asked for.
+- Also move a Three.js copy or Google font the scene ships itself (a `vendor/` folder, for example) into `shared/` when it is an unmodified release file. Compare it with the npm package first, and leave custom bundles in the scene.
+
 ## Thumbnail
 
 Capture the running scene, not a title card, loader, or usage screenshot.
@@ -32,7 +41,7 @@ Capture the running scene, not a title card, loader, or usage screenshot.
 
 ## README
 
-Copy the structure of an existing file such as `generations/Grok 4.7/dragon/run-1/README.md`. The title is `# <model> · <prompt>`, with ` · run 2` added for a second run. Keep the serve command, then a Usage table with Effort, Tokens used, and Compactions.
+Copy the structure of an existing file such as `generations/Grok 4.7/dragon/run-1/README.md`. The title is `# <model> · <prompt>`, with ` · run 2` added for a second run. Keep the serve command, then a Usage table with Effort, Tokens used, and Compactions. If the scene uses `shared/`, write "Serve the repo root, then open <http://localhost:8080/generations/…/> in a browser:" with the scene's URL-encoded path (and its entry file when that isn't `index.html`), as in `generations/Claude Opus 5.6/dragon/run-1/README.md`.
 
 Compactions is how often the session was compacted. Tokens used counts every context window: the size before each compaction plus the final size. In a Claude Code transcript (`~/.claude/projects/<folder>/<session-id>.jsonl`), each compaction is a `compact_boundary` entry with the size before it in `preTokens`. Ignore a compaction after the last assistant message, it did not affect the result. Use `1+` when it compacted but the count is unknown.
 
@@ -65,6 +74,7 @@ Serve the repo root and open the gallery.
 
 - The new card shows its thumbnail, model name, and usage.
 - Opening it loads the scene, and the viewer shows the same usage.
+- The scene makes no request to another host: in DevTools, Network shows only localhost, and the console shows no failed module or font loads.
 - A new prompt gets its own section.
 - Existing cards still open.
 

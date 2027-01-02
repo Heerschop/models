@@ -19,8 +19,9 @@ python3 -m http.server 8080
 ### Add a generation
 
 1. Put the scene in `generations/<model>/<prompt>/run-1/`, or in `run-2/`, `run-3/` and so on if that model already has a scene for the prompt. Use relative paths for its files (`./assets/...`, not `/assets/...`), otherwise they won't load on GitHub Pages.
-2. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
-3. In `generations.js`, find the model in `models`, or add it, and add the run under its prompt:
+2. If the scene loads Three.js or Google Fonts from a CDN, point it at the copies in [`shared/`](shared/README.md), and add any version, addon or font that is missing there. That way scenes work offline and send no visitor data to a CDN. Such a scene then needs the repo root served, not just its folder.
+3. Add a 16:9 screenshot named `thumbnail.jpg` to that folder, about 960x540.
+4. In `generations.js`, find the model in `models`, or add it, and add the run under its prompt:
 
 ```js
 {

@@ -1,6 +1,6 @@
 # GPT-6 Sol · forest
 
-Serve this folder, then open the scene in a browser:
+Serve the repo root, then open <http://localhost:8080/generations/GPT-6%20Sol/forest/run-1/moon_stag_threejs.html> in a browser:
 
 ```sh
 python3 -m http.server 8080

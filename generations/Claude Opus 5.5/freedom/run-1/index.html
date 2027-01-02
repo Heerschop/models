@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tidewake</title>
 <meta name="claude:search" content="An interactive cinematic 3D scene rendered live in the browser: the camera drifts over a twilight ocean, through a colossal half-drowned stone ring and past giant glowing jellyfish floating in the sky beneath a ringed planet and an aurora. Viewers watch the automated flythrough, drag to look around, jump between four chapters and can turn on generative ambient music. Similar to a film title sequence, a WebGL demo or an ambient screensaver.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/300.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/300-italic.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/400-italic.css">
+<link rel="stylesheet" href="../../../../shared/fonts/inter/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/inter/500.css">
 <style>
 :root{color-scheme:dark;--bar:0px;--ink:#eef1f7;--dim:rgba(238,241,247,.64);--gold:#ffc58a}
 *{box-sizing:border-box;min-width:0}
@@ -81,7 +84,7 @@ button:disabled{opacity:.3;cursor:default}
 <div id="progress"><span></span></div>
 
 <script>setTimeout(function(){if(!window.__tw){var s=document.getElementById('status');if(s)s.textContent='The 3D engine could not load. Check your connection and reload the page.'}},25000)</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.170.0/build/three.module.min.js","three/addons/":"../../../../shared/three/0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';

@@ -5,9 +5,12 @@
 <title>The Hollowmere Requiem</title>
 <meta name="claude:search" content="An interactive, cinematic 3D ghost story in which you drift as a lost soul through an abandoned mansion at night: a rain-swept gate, a moonlit grand hall, a corridor of watching portraits, a ballroom of ghostly dancers and a child's attic room, ending above the clouds at dawn. Move to look around and hold to drift onward, with a generated score and ambient sound. Dark, candle-lit and dreamlike, in the spirit of a walking simulator or narrative art piece.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/500.css">
+<link rel="stylesheet" href="../../../../shared/fonts/cormorant-garamond/400-italic.css">
+<link rel="stylesheet" href="../../../../shared/fonts/im-fell-english/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/im-fell-english/400-italic.css">
+<link rel="stylesheet" href="../../../../shared/fonts/la-belle-aurore/400.css">
 <style>
 :root{color-scheme:dark;--ink:#ece6d8;--dim:#a99f8c;--gold:#d8b56e;--bar:clamp(0px,calc((100vh - 100vw / 2.39) / 2),13vh)}
 *{box-sizing:border-box;min-width:0}
@@ -63,7 +66,7 @@ body.nohud #intro,body.nohud #card,body.nohud #line,body.nohud #hud,body.nohud #
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){#card.on{animation-duration:5s}#bars i{transition:none}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.160.0/build/three.module.min.js","three/addons/":"../../../../shared/three/0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <canvas id="gl" aria-label="A moonlit mansion, seen through the eyes of a wandering soul"></canvas>

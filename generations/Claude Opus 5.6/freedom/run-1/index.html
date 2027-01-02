@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Mending</title>
 <meta name="claude:search" content="A two-minute real-time 3D film in Three.js with a live synthesised score. The sea is a sheet of silk; it tears one night, a giant needle sews it shut with red thread, and at dawn the scar flowers into embroidery and cranes. Press Begin to watch, move the pointer to ripple the silk, then drag to look around. Also: interactive short, WebGL cinematic, generative art, shader experience.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../shared/fonts/bodoni-moda/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/bodoni-moda/400-italic.css">
+<link rel="stylesheet" href="../../../../shared/fonts/bodoni-moda/500-italic.css">
 <style>
 :root{color-scheme:dark;--ink:#04090b;--pearl:#f1ece1;--red:#d3281a;--f:"Bodoni Moda","Bodoni 72",Didot,"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;margin:0}
@@ -70,7 +71,7 @@ h1{font:italic 500 clamp(40px,7.2vw,136px)/.92 var(--f);font-optical-sizing:none
 </div>
 <div id="msg"></div>
 <script>addEventListener('error',e=>{if(!window.film&&(e.target===window||e.target.tagName==='SCRIPT')){const m=document.getElementById('msg');m.style.display='grid';m.textContent='This film needs WebGL 2 and a connection to load Three.js. Try a current version of Chrome, Edge, Firefox or Safari.'}},true)</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.180.0/build/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
 

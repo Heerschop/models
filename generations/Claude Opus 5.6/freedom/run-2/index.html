@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tonewood</title>
 <meta name="claude:search" content="A cinematic 3D short film in the browser, made with Three.js. Sunbeams cross a vast wooden hall that turns out to be the inside of a cello; music shakes the dust into Chladni figures, a tiny forest grows along them, and the camera climbs out through an f-hole. Press Begin to watch for about two and a half minutes with sound, then look around and play the strings. Also: WebGL demo, demoscene, music visualiser, interactive art.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+Double+Pica:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../shared/fonts/im-fell-double-pica/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/im-fell-double-pica/400-italic.css">
 <style>
 :root{color-scheme:dark;--ink:#f3e6cc;--dim:#cdbb9a}
 *{box-sizing:border-box}
@@ -38,7 +38,7 @@ nav .f[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
 #tip.on{opacity:1}
 @media(prefers-reduced-motion:reduce){canvas,.veil,.say,nav,#tip{transition-duration:.01s}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.187.0/build/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="c" aria-label="A film inside a cello"></canvas>

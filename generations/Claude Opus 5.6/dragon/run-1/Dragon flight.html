@@ -5,7 +5,8 @@
 <title>Dragon flight</title>
 <meta name="claude:search" content="A real-time cinematic 3D scene in Three.js: a red and black dragon with glowing, translucent wings flies through a mountain fjord at sunset, over water, mist, forests and rock arches. The viewer watches an automatic film camera, orbits around the dragon, or steers it and makes it breathe fire. Also: WebGL dragon animation, fantasy flight demo, dragon flying simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../../shared/fonts/marcellus/400.css">
+<link rel="stylesheet" href="../../../../shared/fonts/figtree/500.css">
 <style>
 :root{color-scheme:dark;--ink:#fff3e4;--glow:#ff9a4d;--bg:#0b1119}
 *{box-sizing:border-box}
@@ -36,7 +37,7 @@ body.idle #ui,body.idle #hint{opacity:0}
 body.idle canvas{cursor:none}
 @media(max-width:480px){#ui button{padding:0 11px;font-size:14px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"../../../../shared/three/0.180.0/build/three.module.min.js","three/addons/":"../../../../shared/three/0.180.0/examples/jsm/"}}</script>
 </head>
 <body class="film">
 <canvas id="c" aria-label="A dragon flying through a mountain fjord at sunset"></canvas>
