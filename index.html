@@ -63,6 +63,15 @@
         overflow: hidden;
       }
 
+      /* A link straight to a scene: the gallery stays out of sight until the viewer closes, so it doesn't flash first. */
+      .opens-scene body {
+        background: var(--bg);
+      }
+
+      .opens-scene #gallery {
+        opacity: 0;
+      }
+
       a {
         color: inherit;
         text-decoration: none;
@@ -1223,6 +1232,10 @@
         }
       }
     </style>
+    <script>
+      // Runs before the first paint. sync() removes the class when there is no scene to show.
+      if (/\/\d{4}$/.test(location.pathname)) document.documentElement.classList.add("opens-scene");
+    </script>
   </head>
   <body>
     <main id="gallery">
@@ -2376,6 +2389,7 @@
 
       function sync() {
         const scene = sceneFromUrl();
+        if (!scene) document.documentElement.classList.remove("opens-scene");
         if (scene === current) return;
         const previous = current;
         current = scene;
